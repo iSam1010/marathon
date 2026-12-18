@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.7</title>
+<meta charset="utf-8"><title>Darts Marathon V2.8</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -61,9 +61,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 var qrcode = function() {
 
-//---------------------------------------------------------------------
 // qrcode
-//---------------------------------------------------------------------
 
 /**
 * qrcode
@@ -774,9 +772,7 @@ context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
 return _this;
 };
 
-//---------------------------------------------------------------------
 // qrcode.stringToBytes
-//---------------------------------------------------------------------
 
 qrcode.stringToBytesFuncs = {
 'default' : function(s) {
@@ -791,9 +787,7 @@ return bytes;
 
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
 
-//---------------------------------------------------------------------
 // qrcode.createStringToBytes
-//---------------------------------------------------------------------
 
 /**
 * @param unicodeData base64 string of byte array.
@@ -861,9 +855,7 @@ return bytes;
 };
 };
 
-//---------------------------------------------------------------------
 // QRMode
-//---------------------------------------------------------------------
 
 var QRMode = {
 MODE_NUMBER :    1 << 0,
@@ -872,9 +864,7 @@ MODE_8BIT_BYTE : 1 << 2,
 MODE_KANJI :     1 << 3
 };
 
-//---------------------------------------------------------------------
 // QRErrorCorrectionLevel
-//---------------------------------------------------------------------
 
 var QRErrorCorrectionLevel = {
 L : 1,
@@ -883,9 +873,7 @@ Q : 3,
 H : 2
 };
 
-//---------------------------------------------------------------------
 // QRMaskPattern
-//---------------------------------------------------------------------
 
 var QRMaskPattern = {
 PATTERN000 : 0,
@@ -898,9 +886,7 @@ PATTERN110 : 6,
 PATTERN111 : 7
 };
 
-//---------------------------------------------------------------------
 // QRUtil
-//---------------------------------------------------------------------
 
 var QRUtil = function() {
 
@@ -1169,9 +1155,7 @@ return lostPoint;
 return _this;
 }();
 
-//---------------------------------------------------------------------
 // QRMath
-//---------------------------------------------------------------------
 
 var QRMath = function() {
 
@@ -1219,9 +1203,7 @@ return EXP_TABLE[n];
 return _this;
 }();
 
-//---------------------------------------------------------------------
 // qrPolynomial
-//---------------------------------------------------------------------
 
 function qrPolynomial(num, shift) {
 
@@ -1288,9 +1270,7 @@ return qrPolynomial(num, 0).mod(e);
 return _this;
 };
 
-//---------------------------------------------------------------------
 // QRRSBlock
-//---------------------------------------------------------------------
 
 var QRRSBlock = function() {
 
@@ -1597,9 +1577,7 @@ return list;
 return _this;
 }();
 
-//---------------------------------------------------------------------
 // qrBitBuffer
-//---------------------------------------------------------------------
 
 var qrBitBuffer = function() {
 
@@ -1644,9 +1622,7 @@ _length += 1;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // qrNumber
-//---------------------------------------------------------------------
 
 var qrNumber = function(data) {
 
@@ -1701,9 +1677,7 @@ throw 'illegal char :' + c;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // qrAlphaNum
-//---------------------------------------------------------------------
 
 var qrAlphaNum = function(data) {
 
@@ -1764,9 +1738,7 @@ throw 'illegal char :' + c;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // qr8BitByte
-//---------------------------------------------------------------------
 
 var qr8BitByte = function(data) {
 
@@ -1793,9 +1765,7 @@ buffer.put(_bytes[i], 8);
 return _this;
 };
 
-//---------------------------------------------------------------------
 // qrKanji
-//---------------------------------------------------------------------
 
 var qrKanji = function(data) {
 
@@ -1863,9 +1833,7 @@ return _this;
 // GIF Support etc.
 //
 
-//---------------------------------------------------------------------
 // byteArrayOutputStream
-//---------------------------------------------------------------------
 
 var byteArrayOutputStream = function() {
 
@@ -1916,9 +1884,7 @@ return s;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // base64EncodeOutputStream
-//---------------------------------------------------------------------
 
 var base64EncodeOutputStream = function() {
 
@@ -1986,9 +1952,7 @@ return _base64;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // base64DecodeInputStream
-//---------------------------------------------------------------------
 
 var base64DecodeInputStream = function(str) {
 
@@ -2049,9 +2013,7 @@ throw 'c:' + c;
 return _this;
 };
 
-//---------------------------------------------------------------------
 // gifImage (B/W)
-//---------------------------------------------------------------------
 
 var gifImage = function(width, height) {
 
@@ -2067,12 +2029,10 @@ _data[y * _width + x] = pixel;
 
 _this.write = function(out) {
 
-//---------------------------------
 // GIF Signature
 
 out.writeString('GIF87a');
 
-//---------------------------------
 // Screen Descriptor
 
 out.writeShort(_width);
@@ -2082,7 +2042,6 @@ out.writeByte(0x80); // 2bit
 out.writeByte(0);
 out.writeByte(0);
 
-//---------------------------------
 // Global Color Map
 
 // black
@@ -2095,7 +2054,6 @@ out.writeByte(0xff);
 out.writeByte(0xff);
 out.writeByte(0xff);
 
-//---------------------------------
 // Image Descriptor
 
 out.writeString(',');
@@ -2105,10 +2063,8 @@ out.writeShort(_width);
 out.writeShort(_height);
 out.writeByte(0);
 
-//---------------------------------
 // Local Color Map
 
-//---------------------------------
 // Raster Data
 
 var lzwMinCodeSize = 2;
@@ -2128,7 +2084,6 @@ out.writeByte(raster.length - offset);
 out.writeBytes(raster, offset, raster.length - offset);
 out.writeByte(0x00);
 
-//---------------------------------
 // GIF Terminator
 out.writeString(';');
 };
@@ -2284,7 +2239,6 @@ base64.flush();
 return 'data:image/gif;base64,' + base64;
 };
 
-//---------------------------------------------------------------------
 // returns qrcode function.
 
 return qrcode;
@@ -2415,7 +2369,7 @@ html:fullscreen{overflow:auto}
 <dialog id="clock"><form id="clockForm"><h2>Marathon clock</h2><p class="small"><span id="clockHint"></span></p><label id="shareLine"><input type="checkbox" id="shareClock"> Share this clock with the whole event</label><label>Start time<input type="datetime-local" required id="when"></label><label>Duration in hours<input type="number" step=".25" min=".25" max="168" required id="hours" value="12"></label><div class="row"><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="secondary" id="now">Start now</button><button>Save</button></div></form></dialog>
 <section id="scoring" class="grid">
 <div class="card scorepad"><div id="desk"><small>Team progress</small><div><strong id="deskTotal"></strong> <small id="deskGoal"></small></div><div class="progress"><div id="deskProgress"></div></div><small id="deskRemaining"></small><div id="trail27" title="Last three visits on this device"></div></div>
-<div class="throwline"><div id="portrait"></div><div class="identity"><label for="thrower">At the oche</label><select id="thrower"></select><button id="boardLink">Board players</button></div><div class="average"><small>3-dart avg</small><b id="playerAvg">–</b></div><button class="secondary" id="skip">Skip ▸</button></div>
+<div class="throwline"><div id="choose28"><div id="portrait"></div><strong id="who28"></strong><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><select id="thrower" aria-label="Choose thrower"></select></div><button id="boardLink" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20v-1a7 5 0 0 1 14 0v1M17 4q6 4 0 8m2 3q3 1 3 5"/></svg><span id="label28"></span></button><div class="average"><small>3-dart avg</small><b id="playerAvg">–</b></div><button class="secondary" id="skip"><span id="pass28">Skip</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button></div>
 <div class="queue"><small id="upnext"></small><small id="personal"></small></div>
 <div class="surface"><div class="toggles"><button id="single">Single</button><button>Double</button><button>Treble</button></div>
 <div id="segGrid" class="seg-grid"></div><div id="bullRow" class="bulls-row"></div>
@@ -3290,9 +3244,10 @@ function refreshPlayer(){
  el('personal').textContent=p?fmt(p.score)+' pts · '+fmt(p.darts)+' darts':'';
  el('portrait').replaceChildren(p?avatar(p):elem('span','?','avatar'));
  el('playerAvg').textContent=p?.darts?threeDA(p).toFixed(1):'–';
- el('boardLink').textContent=Object.keys(players).length?'Board players':'＋ Add player';
- if(!rosterIds().length)el('skip').textContent='Set up';else if(!currentThrowerId)el('skip').textContent='Start';
- else el('skip').textContent='Skip ▸';
+ el('who28').textContent=p?p.name:rosterIds().length?'Select player':'No players';
+ el('label28').textContent=Object.keys(players).length?'Board players ('+rosterIds().length+')':'Add player';
+ if(!rosterIds().length)el('pass28').textContent='Set up';else if(!currentThrowerId)el('pass28').textContent='Start';
+ else el('pass28').textContent='Skip';
 }
 function lineup(){
  const list=el('lineup');list.replaceChildren();
@@ -4085,6 +4040,41 @@ body.broadcastMode main{padding:0;max-width:none}
  #scoring .scorepad .surface{height:350px;flex:none}
 }
 
+
+#scoring .scorepad .throwline{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,30%);grid-template-areas:"who avg" "board skip";gap:6px 8px;padding:0;background:none;border:none}
+#choose28,#scoring #boardLink,#scoring #skip{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid #79aef578;background:var(--panel);border-radius:11px;color:var(--blue);padding:0 9px;justify-content:center;height:40px;font-size:14px;font-weight:700}
+#scoring #boardLink{grid-area:board}
+#scoring #skip{grid-area:skip;color:var(--text)}
+#scoring .scorepad .average{grid-area:avg;text-align:center}
+#choose28{grid-area:who;position:relative;height:48px;justify-content:flex-start;padding:4px 8px;color:var(--text);gap:10px;background:var(--card)}
+#choose28 svg{flex:none;color:var(--blue)}
+#who28{font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:-.3px}
+#scoring #choose28 #portrait{display:flex;flex:none}
+#scoring #choose28 .avatar{width:34px;height:34px;margin:0;font-size:16px;box-shadow:none}
+#scoring #choose28 #thrower{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;z-index:1}
+#choose28:focus-within,#scoring #boardLink:focus-visible,#scoring #skip:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+#choose28:active,#scoring #boardLink:active,#scoring #skip:active{filter:brightness(1.25)}
+@media(orientation:portrait) and (min-width:600px){
+ #scoring .scorepad .throwline{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"who avg board skip";gap:14px}
+ #scoring #boardLink,#scoring #skip,#choose28{height:52px}
+}
+@media(orientation:landscape) and (min-height:581px){
+ #scoring #boardLink,#scoring #skip{height:46px}
+ #choose28{height:58px}
+ #scoring #choose28 .avatar{width:41px;height:41px}
+ #who28{font-size:22px}
+}
+@media(orientation:landscape) and (max-height:580px),(orientation:portrait) and (max-height:750px){
+ #scoring .scorepad .throwline{gap:4px;grid-template-columns:minmax(0,1fr) 70px}
+ #scoring #boardLink,#scoring #skip{height:33px;font-size:12px;gap:4px;padding:0 3px}
+ #choose28{height:39px;gap:5px;padding:3px 6px}
+ #who28{font-size:16px}
+ #scoring #choose28 .avatar{height:28px;width:28px}
+ #scoring .scorepad .average b{font-size:16px}
+}
+@media(orientation:portrait) and (max-width:599px){
+ #scoring .surface .dm-face{margin-top:0}
+}
 `;document.head.append(skin);
 const side=button('',()=>el('undo').click(),'secondary');
 side.id='sideUndo';
@@ -4183,7 +4173,7 @@ el('awake').onclick=()=>{save('dm_awake_v2',!get('dm_awake_v2',false));wake()};
 document.addEventListener('visibilitychange',wake);
 wake();prefLabels();upNext();
 
-el('portrait').onclick=()=>currentThrowerId?profile(currentThrowerId):el('thrower').focus();
+
 el('station').onclick=()=>el('manage').click();
 el('filterPeople').oninput=lineup;
 el('pause').onclick=()=>{
