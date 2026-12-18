@@ -1,28 +1,39 @@
 {
+  "id": "/marathon/darts.html",
   "name": "Darts Marathon",
   "short_name": "Darts Marathon",
-  "description": "Cloud synced darts marathon scoring for multiple boards.",
+  "description": "Live multi-board darts scoring, synchronised leaderboards, player statistics and marathon progress tracking.",
+  "lang": "en-GB",
+  "dir": "ltr",
   "start_url": "./darts.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "background_color": "#080e1b",
+  "theme_color": "#080e1b",
+  "categories": [
+    "sports",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "media/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "media/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "media/icons/icon-1024.png",
       "sizes": "1024x1024",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
