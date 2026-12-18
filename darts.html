@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.12</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.14</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2386,11 +2386,45 @@ html.ipad2912 :is(#appFull,#mini299,#full){display:none!important}
 const ipad2910=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(ipad2910){
  document.documentElement.classList.add('ipad2912');
+ if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)
+   document.documentElement.classList.add('home2913');
  const matchBar=()=>document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#070e1c';
  new MutationObserver(matchBar).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  document.addEventListener('DOMContentLoaded',matchBar);
 }
-</script></head>
+</script><style>
+/* Keep the system status area outside the scrolling presentation. */
+html.ipad2912 body.broadcastMode{
+ --showInset:max(env(safe-area-inset-top,0px),0px);
+ background:var(--bg);
+}
+html.ipad2912.home2913 body.broadcastMode{
+ --showInset:max(48px,calc(env(safe-area-inset-top,0px) + 24px));
+}
+html.ipad2912 body.broadcastMode main{
+ padding:var(--showInset) 0 0;
+ background:var(--bg);
+}
+html.ipad2912 body.broadcastMode #tv.casting{
+ height:calc(100dvh - var(--showInset));
+ background:var(--bg);box-shadow:none;
+ padding-top:12px;
+ padding-bottom:max(var(--frame),env(safe-area-inset-bottom,0px));
+}
+html.ipad2912 #tv.casting .tv-title{background:var(--bg)}
+html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
+</style><style>
+#tv:not(.casting) :is(#stats2914,#clock2914),#tv.casting:not(.clock2914) .tvTime{display:none!important}
+#tv.casting .tv-title>.row{flex-wrap:wrap;gap:clamp(5px,.65vw,22px)}
+#tv.casting .tv-title{flex-wrap:wrap;gap:8px}
+#tv.casting .tv-title button[aria-pressed=true]{color:var(--green);background:var(--chip);border:1px solid var(--green)}
+#tv.casting.quiet .tv-title>.row:hover,#tv.casting.quiet .tv-title>.row:focus-within{opacity:1}
+@media(max-width:700px){
+ #tv.casting .tv-title>.row{width:100%}
+ #tv.casting .tv-title button:not(#full){padding:8px 7px;font-size:12px;min-height:38px;flex:auto}
+ #tv.casting:not(.clock2914) .tvHero>div:first-child{grid-column:1/-1}
+}
+</style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
@@ -2425,7 +2459,7 @@ if(ipad2910){
 <div class="scroll"><table><thead><tr id="inlineHead"></tr></thead><tbody id="ptable"></tbody></table></div>
 <p class="small empty">Add a player to start scoring.</p></div>
 </dialog>
-<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div>
+<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button type="button" id="stats2914" class="secondary" aria-pressed="false">Stats off</button><button type="button" id="clock2914" class="secondary" aria-pressed="false">Clock off</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div>
 <div class="tvHero"><div><small>Team score</small><div class="tv-score"></div></div><div class="tvDetail"><strong id="percentage"></strong><div id="tvpace"></div><small id="screenMeta"></small></div><div class="tvTime"><small id="screenCaption"></small><strong id="screenTime"></strong></div></div><div id="ticker"></div><div class="progress"><div></div></div><div class="small summary"></div>
 <div id="broadcast" hidden></div><div class="tv-grid-wrap"><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
 <section hidden id="preferences">
@@ -2690,7 +2724,7 @@ function enter(id,offline=false){
  ['Sam','Alex','Jo','Chris','Charlie','Morgan'].forEach((name,i)=>{
  const [score,darts,tonPlus,oneEighties]=[[4260,228,8,1],[3890,180,10,2],[3472,213,5,0],[3240,162,8,1],[2776,150,4,0],[2400,144,2,0]][i];
  players['p'+i]={name,score,darts,tonPlus,oneEighties,photo:null};throwOrder.push('p'+i)});
- active29={name:stationName,ids:throwOrder.slice(),next:'p0'};ready=true;showExtra=true;currentThrowerId='';badge('Practice · Sample scores · No cloud writes');render();return;
+ active29={name:stationName,ids:throwOrder.slice(),next:'p0'};ready=true;showExtra=get('dm_demoColumns2914',true);currentThrowerId='';badge('Practice · Sample scores · No cloud writes');render();return;
  }
  badge('Connecting · '+id,'#eab308');
  const cache=get(baseKey(),{});
@@ -3150,7 +3184,7 @@ function render(){
  const pool=rosterIds(),sel=el('thrower');
  sel.replaceChildren(new Option(pool.length?'Select player…':'No players on board',''),...pool.map(id=>new Option(players[id].name,id)));sel.value=currentThrowerId;
  el('count').textContent=pool.length+' on board · '+throwOrder.length+' registered';
- el('extra').checked=showExtra;if(document.activeElement!==el('goal'))el('goal').value=goal;
+ el('extra').checked=showExtra;syncStats2914();if(document.activeElement!==el('goal'))el('goal').value=goal;
  const team=Object.values(players),score=team.reduce((s,p)=>s+(p.score||0),0),darts=team.reduce((s,p)=>s+(p.darts||0),0);
  const pct=Math.min(100,100*score/goal),avg=threeDA({score,darts}).toFixed(1);
  all('.progress div').forEach(b=>b.style.width=pct+'%');
@@ -3160,7 +3194,7 @@ function render(){
  renderStandings();renderOrder();upNext();dashboard();lineup()
 }
 el('edit').onclick=()=>{editing=!editing;el('edit').textContent=editing?'Done':'Edit';renderStandings()};
-el('extra').onchange=()=>{showExtra=el('extra').checked;save('dm_columns_'+code,showExtra);persist();render()};
+el('extra').onchange=()=>{showExtra=el('extra').checked;save(practice?'dm_demoColumns2914':'dm_columns_'+code,showExtra);persist();render()};
 function applyTarget(n){if(Number.isSafeInteger(n)&&n>0){trace=[];finishAt=0;goal=n;update({goal});persist()}el('goal').value=goal;render()};
 el('goal').onchange=()=>{const n=Number(el('goal').value);el('goal').value=goal;if(n!==goal)protect(()=>applyTarget(n))};
 let draft26=[];
@@ -4473,7 +4507,27 @@ function teamPace(on){
 for(const id of ['paceHere','paceSetting'])el(id).onchange=e=>{
  teamPace(e.target.checked);save(pref23('pace'),e.target.checked);dashboard()
 };
+function syncStats2914(){
+ const b=el('stats2914');
+ b.textContent=showExtra?'Stats on':'Stats off';b.setAttribute('aria-pressed',String(showExtra));
+ b.title='Show darts, 100+, 180s and three-dart averages'
+}
+function setClock2914(on){
+ const b=el('clock2914');
+ el('tv').classList.toggle('clock2914',on);
+ b.textContent=on?'Clock on':'Clock off';b.setAttribute('aria-pressed',String(on));
+ b.title='Show the marathon clock on this display'
+}
+el('stats2914').onclick=()=>{
+ showExtra=!showExtra;save(practice?'dm_demoColumns2914':'dm_columns_'+code,showExtra);render();showTools()
+};
+el('clock2914').onclick=()=>{
+ const on=!el('tv').classList.contains('clock2914');
+ setClock2914(on);save(pref23('clockVisible'),on);showTools();
+ if(on&&!clockData)notice('No marathon clock set yet. It will appear when configured.')
+};
 function displayPrefs(){
+ setClock2914(get(pref23('clockVisible'),false));
  teamPace(get(pref23('pace'),true));
 for(const [id,fallback] of [['interval','0'],['sponsor',''],['raised','']]){
  el(id).value=get(pref23(id),fallback);
@@ -4482,7 +4536,7 @@ for(const [id,fallback] of [['interval','0'],['sponsor',''],['raised','']]){
 displayLabels();}
 displayPrefs();
 function showMode(on){
- showing=on;showTools();
+ showing=on;syncStats2914();showTools();
  const sec=+el('interval').value;
  el('paceTV').textContent=sec?'Pace · '+sec+'s':'Pace off';
  el('paceTV').setAttribute('aria-pressed',String(!!sec));
