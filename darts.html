@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.2</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.4</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2357,7 +2357,8 @@ html:fullscreen{overflow:auto}
 #boardFoot button{flex:1;min-height:45px}
 #boardFoot #save{flex:1.5}
 @media(max-width:360px){#board{padding:10px}.member26 .avatar{display:none}#boardTools button{font-size:12px}}
-</style></head>
+</style><style>#start{max-height:94dvh;overflow:auto}#start [hidden]{display:none!important}#admin293{margin:10px 0;width:100%}#scanOptions293 button{flex:1}</style>
+<script defer src="./jsQR.js"></script></head>
 <body>
 <header><small id="live">Connecting</small><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
@@ -2410,7 +2411,11 @@ html:fullscreen{overflow:auto}
 <section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
 <div class="card"><div class="row"><button id="add">Add player</button><button class="warn" id="reset">Reset all scores</button></div><label>Throw order (top throws first)</label><div id="order"></div></div></section>
 </main><footer><button data-page="scoring"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12 22 2 M17 7V3 M17 7H21"/></svg>Scoring</button><button data-page="tv"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 21V11H9V21 M9 21V4H15V21 M15 21V14H21V21 M2 21H22"/></svg>Leaderboard</button><button data-page="marathon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 17a10 10 0 1 1 18 0 M12 15l5-6 M5 20h14"/></svg>Marathon</button><button data-page="players"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 14q4 1 3 6"/></svg>Players</button><button data-page="preferences"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2 M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Settings</button></footer>
-<dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus><div class="row"><button id="goEvent">Join event</button><button type="button" id="backEvent" hidden class="secondary">Cancel</button><button type="button" class="secondary" id="practice">Try practice mode</button></div><p id="issue"></p></form></dialog>
+<dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus>
+<input type="password" id="admin293" autocomplete="off" placeholder="Admin password" aria-label="Admin password" hidden>
+<div id="scanOptions293" style="margin:12px 0"><div class="row"><button type="button" class="secondary" id="scan293">Scan QR code</button><button class="secondary" type="button" id="image293">Choose QR image</button></div>
+<input type="file" accept="image/*" hidden id="file293">
+<div id="scanner293" hidden><video id="camera293" muted playsinline style="width:100%;max-height:30dvh"></video><button type="button" class="secondary" id="stop293">Stop camera</button></div></div><div class="row"><button id="goEvent">Join event</button><button type="button" id="backEvent" hidden class="secondary">Cancel</button><button type="button" class="secondary" id="practice">Try practice mode</button></div><p id="issue"></p></form></dialog>
 <dialog id="password"><form id="unlock"><h3>Captain password</h3><input type="password" id="pw" placeholder="Password" required><p id="bad"></p><div class="row"><button>Unlock</button><button type="button" class="secondary" data-close>Cancel</button></div></form></dialog>
 <dialog id="newPlayer"><form id="newForm"><h3>Add player</h3><label>Name</label><input id="name" placeholder="Player name" required maxlength="64"><label>Photo (recommended)</label><input type="file" accept="image/*" id="photo"><div id="preview" class="row"></div><p id="photoError"></p><div class="row"><button type="button" data-close class="secondary">Cancel</button><button id="addConfirm">Add player</button></div></form></dialog>
 <dialog id="hub29" aria-label="Board management">
@@ -2420,9 +2425,7 @@ html:fullscreen{overflow:auto}
 <div id="actions29"><button id="line29">Board players &amp; order</button>
 <div class="pair29"><button id="rename29" class="secondary">Rename</button><button id="lock29" class="secondary"></button></div>
 <button class="secondary" id="release29">Release this device</button></div>
-<button id="resume29"></button><label for="pick292">Board on this device</label>
-<select id="pick292"><option value="">Select a board…</option><option>Board 1</option><option>Board 2</option><option>Board 3</option><option>Board 4</option><option>Board 5</option><option>Board 6</option><option>Board 7</option><option>Board 8</option><option>Board 9</option><option>Board 10</option><option>Board 11</option><option>Board 12</option><option value="custom">Other number or name…</option></select>
-<button id="new29" disabled>Use board</button><button class="secondary" id="exit292">Leave event</button>
+<button id="resume29"></button><button id="new29" disabled>Use board</button><button class="secondary" id="exit292">Leave event</button>
 <small id="note29"></small></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row spread"><h2 id="boardTitle">Board players</h2><small id="boardTotal" aria-live="polite"></small></div>
 <small id="boardName"></small><p class="small">Tick to join, untick to leave. Scores stay in the event. Arrows change the throw order on this device only.</p>
@@ -2656,7 +2659,7 @@ function enter(id,offline=false){
  ['Sam','Alex','Jo','Chris','Charlie','Morgan'].forEach((name,i)=>{
  const [score,darts,tonPlus,oneEighties]=[[4260,228,8,1],[3890,180,10,2],[3472,213,5,0],[3240,162,8,1],[2776,150,4,0],[2400,144,2,0]][i];
  players['p'+i]={name,score,darts,tonPlus,oneEighties,photo:null};throwOrder.push('p'+i)});
- active29={name:stationName,ids:throwOrder.slice(),next:'p0',locked:false};ready=true;showExtra=true;currentThrowerId='p0';badge('Practice · Sample scores · No cloud writes');render();return;
+ active29={name:stationName,ids:throwOrder.slice(),next:'p0',locked:false};ready=true;showExtra=true;currentThrowerId='';badge('Practice · Sample scores · No cloud writes');render();return;
  }
  badge('Connecting · '+id,'#eab308');
  const cache=get(baseKey(),{});
@@ -2696,7 +2699,6 @@ function enter(id,offline=false){
  if(customBoard&&!snap.metadata.hasPendingWrites)boardPlayers=boardPlayers.filter(x=>Object.hasOwn(players,x));
  ready=true;boot29();
  }
- if(active29&&!currentThrowerId&&active29.next&&rosterIds().includes(active29.next))currentThrowerId=active29.next;
  if(currentThrowerId&&!rosterIds().includes(currentThrowerId)){currentThrowerId='';visit=[];renderVisit()}
  const pending=snap.metadata.hasPendingWrites||snap.metadata.fromCache;
  badge('Cloud: '+id+' · '+(snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Cached · waiting for server':'Synced'),pending?'#eab308':'var(--green)');
@@ -2705,7 +2707,54 @@ function enter(id,offline=false){
  }catch(e){fail(e)}
 }
 let creatingEvent=false,checking=false;
+let stream293,session293=0;
+function stop293(){
+ session293++;stream293?.getTracks().forEach(t=>t.stop());stream293=null;
+ el('camera293').srcObject=null;el('scanner293').hidden=true
+}
+function read293(img){
+ const w=img.videoWidth||img.width,h=img.videoHeight||img.height;
+ if(!w||!h)return;
+ const c=document.createElement('canvas'),ratio=Math.min(1,960/Math.max(w,h));
+ c.width=w*ratio;c.height=h*ratio;
+ const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
+ const qr=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+ if(!qr)return false;
+ let u;try{u=new URL(qr.data)}catch{}
+ const id=u?.origin===location.origin&&new URLSearchParams(u.hash.slice(1)).get('score');
+ if(!id||id.includes('/')||!id.trim()||id.length>512){el('issue').textContent='Use the scorer QR code for this event.';return false}
+ stop293();el('startCode').value=id;el('joinForm').requestSubmit();return true
+}
+el('scan293').onclick=async()=>{if(typeof window.jsQR!=='function'){el('issue').textContent='QR reader unavailable. Enter the event code or reload the page.';return}
+ stop293();const key=session293,v=el('camera293');
+ el('scanner293').hidden=false;el('issue').textContent='Point the camera at a scorer QR code.';
+ try{
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+ if(key!==session293){s.getTracks().forEach(t=>t.stop());return}
+ stream293=s;v.srcObject=s;await v.play();
+ function frame(){
+ if(key!==session293)return;
+ try{if(v.readyState>=2&&read293(v))return}catch{}
+ setTimeout(frame,200)
+ }
+ frame()
+ }catch{if(key===session293){stop293();el('issue').textContent='Camera unavailable. Choose a QR image or enter the code.'}}
+};
+el('stop293').onclick=stop293;
+el('image293').onclick=()=>{if(typeof window.jsQR!=='function'){el('issue').textContent='QR reader unavailable. Enter the event code or reload the page.';return}stop293();el('file293').click()};
+el('file293').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ const key=session293,img=new Image(),url=URL.createObjectURL(file);
+ try{img.src=url;await img.decode();if(key===session293&&!read293(img)&&!el('issue').textContent)el('issue').textContent='No scorer QR found. Try a clearer image.'}
+ catch{el('issue').textContent='Unable to read image.'}finally{URL.revokeObjectURL(url)}
+};
+el('start').addEventListener('close',()=>{stop293();el('admin293').value=''});
+window.addEventListener('pagehide',stop293);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream293)stop293()});
 function eventMode(create){
+ stop293();el('scanOptions293').hidden=create;
+ const pass=el('admin293');pass.hidden=!create;pass.required=create;pass.value='';
+
  creatingEvent=create;
  el('existing').setAttribute('aria-pressed',String(!create));
  el('fresh').setAttribute('aria-pressed',String(create));
@@ -2726,7 +2775,9 @@ el('practice').onclick=()=>enter('practice',true);
 el('joinForm').onsubmit=async e=>{
  e.preventDefault();if(checking)return;
  const id=el('startCode').value.trim().toLowerCase(),create=creatingEvent;
- const issue=el('issue');
+ const issue=el('issue');stop293();
+ if(create&&el('admin293').value!=='fatboys1'){issue.textContent='Incorrect admin password.';el('admin293').select();return}
+ el('admin293').value='';
  if(!id||id.includes('/')||id==='.'||id==='..'){issue.textContent='Enter a valid code without slashes.';return}
  if(!window.firebase?.firestore){issue.textContent='Firebase is unavailable. Check your connection.';return}
  if(create&&!confirm('Create a new marathon with event code “'+id+'”?'))return;
@@ -2789,10 +2840,12 @@ let replaceDart=-1;
 function stateControls(){
  const full=visit.length===3,editingDart=replaceDart>=0;
  const valid=ready&&!!active29&&rosterIds().includes(currentThrowerId);
+ el('skip').disabled=!valid;
+ const target293=$('.dm-face>canvas');if(target293)target293.style.pointerEvents=valid?'':'none';
  el('submit').disabled=!valid||!full||editingDart;
  el('submit').textContent=!valid?'Select a player':editingDart?'Replace dart '+(replaceDart+1):'Submit visit';
  el('undo').disabled=!ready||(!visit.length&&!actionStack.length);
- all('.dm-shot button,.seg,.toggles button').forEach(b=>b.disabled=!active29||full&&!editingDart);
+ all('.dm-shot button,.seg,.toggles button').forEach(b=>b.disabled=!valid||full&&!editingDart);
  all('.chip').forEach((b,i)=>{
  b.disabled=!visit[i];b.classList.toggle('target',i===replaceDart||(!editingDart&&i===visit.length));
  b.classList.toggle('filled',!!visit[i]);b.setAttribute('aria-pressed',String(i===replaceDart));
@@ -3129,7 +3182,7 @@ el('save').onclick=()=>{
  const before=rosterIds(),pos=before.indexOf(currentThrowerId);
  customBoard=true;boardPlayers=ids;
  if(!ids.includes(currentThrowerId)){
- currentThrowerId=(pos>=0?[...before.slice(pos+1),...before.slice(0,pos)].find(id=>ids.includes(id)):null)||ids[0]||'';
+ currentThrowerId='';
  visit=[];setMult(1);renderVisit()
  }
  el('board').close();persist();render();if(ids.length)callScore('gameon');else notice('Board cleared. Event scores kept.')
@@ -3211,7 +3264,7 @@ el('newForm').onsubmit=e=>{
  const p=players[id]={name,score:0,darts:0,tonPlus:0,oneEighties:0,photo,lastUpdated:Date.now()};
  throwOrder.push(id);
  if(!practice)update({['players.'+id]:p,throwOrder:firebase.firestore.FieldValue.arrayUnion(id)});
- if(!currentThrowerId&&rosterIds().includes(id))currentThrowerId=id;
+ 
  el('newPlayer').close();persist();render();notice(customBoard?'Player registered. Tick them in Board players to join.':'Player added to this board')
 };
 function changePlayer(id,k,v){
@@ -3266,7 +3319,7 @@ function refreshPlayer(){
  el('playerAvg').textContent=p?.darts?threeDA(p).toFixed(1):'–';
  el('who28').textContent=!active29?'Unassigned':p?p.name:rosterIds().length?'Select player':'No players';
  el('label28').textContent=!active29?'Assign board':Object.keys(players).length?'Board players ('+rosterIds().length+')':'Add player';
- if(!rosterIds().length)el('pass28').textContent='Set up';else if(!currentThrowerId)el('pass28').textContent='Start';
+ if(!rosterIds().length)el('pass28').textContent='Set up';else if(!currentThrowerId)el('pass28').textContent='Skip';
  else el('pass28').textContent='Skip';
 }
 function lineup(){
@@ -4207,7 +4260,7 @@ wake();prefLabels();upNext();
 
 function save29(){
  if(!active29||watchOnly||practice||tabLost||get(own29(),token29)!==token29)return;
- active29.ids=rosterIds();active29.next=currentThrowerId;
+ active29.ids=rosterIds();active29.all=!customBoard;active29.next='';
  save(key29(),active29)
 }
 function lose29(){
@@ -4223,21 +4276,19 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&active29&&!practice&&get
 function boot29(){
  if(started29||watchOnly||practice)return;
  started29=true;
- const old=get('dm_profiles29_'+code,[]);
- if(get(key29(),null)===null){
- const previous=old.length===1?old[0]:!old.length&&(customBoard||get('dm_station_'+code,''))?{name:stationName,ids:rosterIds(),next:'',locked:false}:false;
- save(key29(),previous)
- }
- stationName='Unassigned';customBoard=true;boardPlayers=[];currentThrowerId='';
- queueMicrotask(()=>{if(ready&&!watchOnly)hub29()})
+ const p=get(key29(),null);
+ const owner=get(own29(),null);
+ if(owner&&owner!==token29&&!confirm('Another tab may be scoring. Take over here?')){tabLost=true;stationName='Unassigned';return}
+ save(own29(),token29);
+ if(get(own29(),null)!==token29){tabLost=true;notice('Enable browser storage to score.');return}
+ customBoard=!!p&&p.all!==true;
+ boardPlayers=customBoard?p.ids.filter(id=>Object.hasOwn(players,id)):[];
+ stationName=p?.name||'Board 1';
+ active29=saved29={name:stationName,ids:rosterIds(),locked:!!p?.locked,next:'',all:!customBoard};
+ currentThrowerId='';visit=[];renderVisit()
 }
 el('hub29').addEventListener('cancel',e=>{if(!active29)e.preventDefault()});
 el('exit292').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
-el('pick292').onchange=()=>{
- const v=el('pick292').value;
- el('new29').disabled=!v;
- el('new29').textContent=v==='custom'?'Enter board name':v?'Use '+v:'Use board'
-};
 function hub29(){
  if(!ready||watchOnly)return notice('Wait for the event to connect.');
  if(!practice)saved29=get(key29(),false);
@@ -4251,9 +4302,7 @@ function hub29(){
  panel.querySelector('h2').textContent=active29?'Board management':'Select your board';
  panel.querySelector('[data-close]').hidden=!active29;
  el('exit292').hidden=!!active29;
- el('pick292').value='';
- for(const opt of el('pick292').options)opt.disabled=!!saved29&&opt.textContent.toLowerCase()===saved29.name.toLowerCase();
- el('pick292').onchange();
+ el('new29').disabled=false;el('new29').textContent=active29?'Change board':'Use another board';
  el('note29').textContent=active29?'Renaming keeps the line-up. Reassigning or releasing clears it on this device. Event scores stay saved.':'This browser remembers one board per event. It cannot detect scorers on other devices.';
  if(!panel.open)panel.showModal()
 }
@@ -4269,7 +4318,7 @@ function activate29(resume){
  let p=practice?saved29:get(key29(),false);
  if(resume&&!p)return hub29();
  if(!resume){
- const choice=el('pick292').value; const name=choice==='custom'?prompt('Board name on this device','')?.trim():choice;
+ const name=prompt('Enter board number or name','')?.trim().replace(/^([0-9]+)$/,'Board $1');
  if(!name)return;
  if(name.length>20)return alert('Use up to 20 characters.');
  if(p&&p.name.toLowerCase()===name.toLowerCase())return alert('Use Resume to keep the saved line-up or enter a different board name.');
@@ -4282,7 +4331,7 @@ function activate29(resume){
  'Start scoring on '+p.name+'? Confirm no other device is scoring this board.'))return;
  if(!practice){save(own29(),token29);if(get(own29(),null)!==token29)return alert('Cannot save assignment. Check browser storage.')}
  tabLost=false;active29=saved29=p;stationName=p.name;customBoard=true;boardPlayers=p.ids.filter(id=>Object.hasOwn(players,id));
- currentThrowerId=boardPlayers.includes(p.next)?p.next:boardPlayers[0]||'';
+ currentThrowerId='';
  actionStack=[];seenVisits=seenVisits.filter(v=>!v.local);visit=[];setMult(1);renderVisit();save29();render();
  el('hub29').close();swapView('scoring');
  if(!boardPlayers.length&&throwOrder.length&&!p.locked)openBoard29();
