@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.7</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.8</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2403,9 +2403,8 @@ html:fullscreen{overflow:auto}
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h6m-3 0v3m6 2 2-2M12 13l3-4M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Marathon</h3><div class="row spread"><b id="goalLabel"></b><button id="targetBtn" class="secondary">Edit target</button></div><small id="clockLabel"></small><div id="timeSlot"></div><label class="paceOption"><input type="checkbox" role="switch" id="paceSetting"> Show team pace and forecast</label><small>Marathon tab on this device</small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20v-1a7 5 0 0 1 14 0v1M17 4q6 4 0 8m2 3q3 1 3 5"/></svg>Players</h3><small id="rosterLabel"></small><div class="row"><button id="addHere">Add player</button><button class="secondary" id="chooseHere">Board players</button></div><button class="secondary" id="peopleHere">Photos, names &amp; throw order</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20H6zM10 19h4"/></svg>This device</h3><button class="secondary" id="boardSettings">Select or rename board</button><label for="inputMode">Scoring preference</label><select id="inputMode"><option value="board">Dartboard</option><option value="keys">Keypad</option></select><fieldset id="precision296"><legend>Dartboard aiming</legend>
-<label><input type="checkbox" id="lens296"> Show magnifier</label>
-<div id="options296"><label for="hand296">Scoring hand</label><select id="hand296"><option value="right">Right · zoom at top left</option><option value="left">Left · zoom at top right</option></select>
-<label for="scale296">Magnification</label><select id="scale296"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+<label for="lens296">Magnifier position</label><select id="lens296"><option value="float">Floating · follow finger</option><option value="left">Fixed left</option><option value="right">Fixed right</option><option value="off">Off</option></select>
+<div id="options296"><label for="scale296">Magnification</label><select id="scale296"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
 <label id="buzzLabel296"><input type="checkbox" id="buzz296"> Vibrate on segment changes</label>
 <small>Tap to score or hold and drag to aim. Slide past the numbers to cancel.</small></fieldset><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M12 3v18M15 7v10m3-7v4"/></svg>Appearance</h3><label><input type="checkbox" id="splitStats"> Show visits and team share in detailed tables</label><div id="themeSlot"></div><button class="secondary" id="large">Large leaderboard text</button><button class="secondary" data-view="tv">Open leaderboard</button></div>
@@ -3448,6 +3447,9 @@ function dmMountBoard(){
     #scope296 canvas{display:block;width:100%;height:auto;border-radius:50%;border:3px solid #61edc5;background:#101625}
     #scope296 b{display:block;margin:4px auto 0;background:#081322;color:#6af1c7;text-align:center;border:1px solid #61edc589;border-radius:24px;font-size:clamp(17px,2.8vmin,25px);padding:5px 0;font-variant-numeric:tabular-nums}
     @media(orientation:landscape){#scope296{width:min(17vmin,158px)}#scope296 b{position:absolute;top:0;left:calc(100% + 8px);white-space:nowrap;padding:4px 12px;font-size:clamp(15px,2.3vmin,21px)}#scope296.right b{left:auto;right:calc(100% + 8px)}}
+    #scope296.floating{width:clamp(110px,21vmin,182px);top:0;left:0;right:auto;will-change:transform}
+    #scope296.floating b{position:absolute;top:auto;bottom:calc(100% + 3px);left:50%;right:auto;transform:translateX(-50%);padding:3px 10px;font-size:clamp(15px,2.4vmin,21px);white-space:nowrap}
+    #scope296.floating.tight b{bottom:auto;top:0}
     @media(prefers-reduced-motion:reduce){#scope296{transition:none}}
   `;
   document.head.append(style);
@@ -3478,16 +3480,40 @@ function dmMountBoard(){
   const scope=document.createElement('div'),caption=document.createElement('b');
   scope.id='scope296';scope.setAttribute('aria-hidden','true');
   scope.append(zoom.canvas,caption);lens.remove();document.body.append(scope);
-  const enabled=el('lens296'),hand=el('hand296'),scale=el('scale296'),buzz=el('buzz296');
-  enabled.checked=get('dm_scope296',true);hand.value=get('dm_hand296','right');scale.value=get('dm_scale296','3');buzz.checked=get('dm_buzz296',false);
+  const enabled=el('lens296'),scale=el('scale296'),buzz=el('buzz296');
+  enabled.value=get('dm_position298',get('dm_scope296',true)?'float':'off');
+  scale.value=get('dm_scale296','3');buzz.checked=get('dm_buzz296',false);
   el('buzzLabel296').hidden=typeof navigator.vibrate!=='function';
   function preferences(){
-    scope.classList.toggle('right',hand.value==='left');el('options296').hidden=!enabled.checked
+    scope.classList.toggle('right',enabled.value==='right');
+    scope.classList.toggle('floating',enabled.value==='float');
+    scope.style.cssText='';el('options296').hidden=enabled.value==='off'
   }
-  for(const control of [enabled,hand,scale,buzz])control.onchange=()=>{
-    save('dm_scope296',enabled.checked);save('dm_hand296',hand.value);save('dm_scale296',scale.value);save('dm_buzz296',buzz.checked);preferences()
+  for(const control of [enabled,scale,buzz])control.onchange=()=>{
+    save('dm_position298',enabled.value);save('dm_scale296',scale.value);save('dm_buzz296',buzz.checked);preferences()
   };
   preferences();
+  function outline(g,hit,x,y,unit){
+    if(!hit.base)return;
+    g.save();g.beginPath();
+    if(hit.bull){
+      g.arc(0,0,8,0,2*Math.PI);
+      if(hit.base===25){g.moveTo(17,0);g.arc(0,0,17,0,2*Math.PI)}
+    }else{
+      const [inner,outer]=hit.mult===2?[159,170]:hit.mult===3?[96,107]:Math.hypot(x,y)<96?[17,96]:[107,159];
+      const mid=(18*dmSectors.indexOf(hit.base)-90)*rad;
+      g.arc(0,0,outer,mid-9*rad,mid+9*rad);g.arc(0,0,inner,mid+9*rad,mid-9*rad,true);g.closePath()
+    }
+    g.lineJoin='round';g.strokeStyle='#08112385';g.lineWidth=unit*2.65;g.stroke();
+    g.strokeStyle='#fff';g.lineWidth=unit*1.65;g.stroke();g.restore()
+  }
+  function follow(e){
+    const w=scope.offsetWidth,gap=Math.min(46,w*.27);
+    const top=Math.max(6,e.clientY-w-gap);
+    const left=Math.max(10,Math.min(innerWidth-w-10,e.clientX-w/2));
+    scope.classList.toggle('tight',top<42);
+    scope.style.transform='translate3d('+left+'px,'+top+'px,0)'
+  }
   window.addEventListener('blur',()=>{if(pointer!==null)cancel()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&pointer!==null)cancel()});
   
@@ -3527,20 +3553,26 @@ function dmMountBoard(){
   panel.querySelector('.dm-shot button').onclick=()=>score({base:0,mult:1});
   function aim(e){
     const box=face.getBoundingClientRect(),x=(e.clientX-box.left)*420/box.width-210,y=(e.clientY-box.top)*420/box.height-210;
+    draw();
     if(Math.hypot(x,y)>210){
       scope.classList.remove('show');status.textContent='Release to cancel';lastHit='';return null
     }
     const hit=dmBoardHit(x,y);
     const label=hit.base===0?'MISS':hit.bull?(hit.base===50?'Bull · 50':'Outer · 25'):['','S','D','T'][hit.mult]+hit.base+' · '+hit.base*hit.mult;
+    outline(ctx,hit,x,y,420/box.width);
     status.textContent=label;
     if(tracking&&lastHit&&lastHit!==label&&buzz.checked&&performance.now()-lastPulse>65){
       lastPulse=performance.now();try{navigator.vibrate?.(9)}catch{}
     }
     lastHit=label;
-    if(tracking&&enabled.checked){
+    if(tracking&&enabled.value!=='off'){
+      if(enabled.value==='float')follow(e);
       const src=1260*zoom.canvas.clientWidth/(box.width*Number(scale.value));
       zoom.fillStyle='#101625';zoom.fillRect(0,0,300,300);
       zoom.drawImage(surface,630+x*3-src/2,630+y*3-src/2,src,src,0,0,300,300);
+      const z=900/src;
+      zoom.save();zoom.setTransform(z,0,0,z,150-x*z,150-y*z);
+      outline(zoom,hit,x,y,300/(z*zoom.canvas.clientWidth));zoom.restore();
       zoom.beginPath();zoom.arc(150,150,12,0,Math.PI*2);
       for(let a=0;a<4;a++){
         const dx=Math.cos(a*Math.PI/2),dy=Math.sin(a*Math.PI/2);
@@ -3557,11 +3589,15 @@ function dmMountBoard(){
   face.onpointerdown=e=>{
     if(!active||!ready||!currentThrowerId||pointer!==null||e.button!==0||!e.isPrimary||(visit.length>=3&&replaceDart<0))return;
     e.preventDefault();face.setPointerCapture(e.pointerId);pointer=e.pointerId;
+    if(enabled.value!=='float'){
     // Anchor once per gesture. Keep the score above the board.
     const tabs=keys.getBoundingClientRect(),bounds=face.getBoundingClientRect();
     const wide=matchMedia('(orientation:landscape)').matches;
     const y296=wide?Math.min(64,innerHeight*.065):innerWidth>=650?Math.max(10,Math.min(tabs.top+tabs.height/2-scope.offsetWidth*.55,bounds.top+scope.offsetWidth*.32-scope.offsetHeight)):Math.min(tabs.top+tabs.height*.65-scope.offsetWidth,bounds.top-scope.offsetHeight-3);
     scope.style.top='max(calc(env(safe-area-inset-top,0px) + 10px), '+Math.round(y296)+'px)';
+    }else{
+      scope.style.width=Math.min(Math.max(110,Math.min(innerWidth,innerHeight)*.21),182,Math.max(76,face.getBoundingClientRect().top+face.offsetWidth*0.095-26))+'px';
+    }
     origin=latest=e;aim(e);
     hold=setTimeout(()=>{if(pointer===e.pointerId){tracking=true;aim(latest)}},180)
   };
