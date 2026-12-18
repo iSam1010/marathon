@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.5</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.7</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2402,7 +2402,12 @@ html:fullscreen{overflow:auto}
 <div class="card"><div class="eventHead"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Event</h3><small class="badge" role="status"></small></div><div class="row"><button id="changeEvent">Switch event</button><button id="copyCode" class="secondary">Copy code</button></div><button class="secondary" id="share">Share links &amp; QR codes</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h6m-3 0v3m6 2 2-2M12 13l3-4M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Marathon</h3><div class="row spread"><b id="goalLabel"></b><button id="targetBtn" class="secondary">Edit target</button></div><small id="clockLabel"></small><div id="timeSlot"></div><label class="paceOption"><input type="checkbox" role="switch" id="paceSetting"> Show team pace and forecast</label><small>Marathon tab on this device</small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20v-1a7 5 0 0 1 14 0v1M17 4q6 4 0 8m2 3q3 1 3 5"/></svg>Players</h3><small id="rosterLabel"></small><div class="row"><button id="addHere">Add player</button><button class="secondary" id="chooseHere">Board players</button></div><button class="secondary" id="peopleHere">Photos, names &amp; throw order</button></div>
-<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20H6zM10 19h4"/></svg>This device</h3><button class="secondary" id="boardSettings">Select or rename board</button><label for="inputMode">Scoring preference</label><select id="inputMode"><option value="board">Dartboard</option><option value="keys">Keypad</option></select><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
+<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20H6zM10 19h4"/></svg>This device</h3><button class="secondary" id="boardSettings">Select or rename board</button><label for="inputMode">Scoring preference</label><select id="inputMode"><option value="board">Dartboard</option><option value="keys">Keypad</option></select><fieldset id="precision296"><legend>Dartboard aiming</legend>
+<label><input type="checkbox" id="lens296"> Show magnifier</label>
+<div id="options296"><label for="hand296">Scoring hand</label><select id="hand296"><option value="right">Right · zoom at top left</option><option value="left">Left · zoom at top right</option></select>
+<label for="scale296">Magnification</label><select id="scale296"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+<label id="buzzLabel296"><input type="checkbox" id="buzz296"> Vibrate on segment changes</label>
+<small>Tap to score or hold and drag to aim. Slide past the numbers to cancel.</small></fieldset><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M12 3v18M15 7v10m3-7v4"/></svg>Appearance</h3><label><input type="checkbox" id="splitStats"> Show visits and team share in detailed tables</label><div id="themeSlot"></div><button class="secondary" id="large">Large leaderboard text</button><button class="secondary" data-view="tv">Open leaderboard</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Audio</h3><div id="voiceSlot"></div><button class="secondary" id="taps"></button><button class="secondary" id="testAudio">Test score call · 180</button><small id="audioHint"></small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2zM12 17v3m-5 0h10"/></svg>Spectator display</h3><label>Pace rotation on this display<select id="interval"><option value="0">Off · Standings only</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Event or sponsor name<input type="text" id="sponsor" maxlength="56" placeholder="Optional"></label><label>Amount raised (£)<input id="raised" type="number" min="0" step="0.01" placeholder="Optional"></label><small>For this display only. Updated manually.</small><button id="showNow">Launch show mode</button></div><div class="card sensitive"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Administration</h3><small>Score corrections, player removal and score resets. Captains only. Score changes, submitted visit undos, shared settings and permanent removal need the password.</small><button id="adminAccess" class="secondary">Captain controls</button></div>
@@ -3432,6 +3437,18 @@ function dmMountBoard(){
     .dm-board{user-select:none}
     .dm-lens{pointer-events:none;position:absolute;width:32%;aspect-ratio:1;border:3px solid #fff;box-shadow:0 3px 15px #0009;border-radius:50%;background:#111;overflow:hidden}
     .dm-lens[hidden]{display:none}
+    #precision296{min-width:0;margin:16px 0;border:1px solid var(--border);border-radius:14px;padding:12px}
+    #precision296 legend{font-weight:750;padding:0 6px}
+    #precision296 label{display:flex;align-items:center;gap:8px;margin:10px 0}
+    #precision296 input{width:20px;height:20px;accent-color:var(--green)}
+    #precision296 [hidden]{display:none!important}
+    #scope296{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);width:min(clamp(118px,24vmin,208px),36dvh);pointer-events:none;z-index:99999;opacity:0;visibility:hidden;transition:opacity .09s,visibility 0s .09s;filter:drop-shadow(0 5px 9px #0008)}
+    #scope296.right{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px)}
+    #scope296.show{opacity:1;visibility:visible;transition-delay:0s}
+    #scope296 canvas{display:block;width:100%;height:auto;border-radius:50%;border:3px solid #61edc5;background:#101625}
+    #scope296 b{display:block;margin:4px auto 0;background:#081322;color:#6af1c7;text-align:center;border:1px solid #61edc589;border-radius:24px;font-size:clamp(17px,2.8vmin,25px);padding:5px 0;font-variant-numeric:tabular-nums}
+    @media(orientation:landscape){#scope296{width:min(17vmin,158px)}#scope296 b{position:absolute;top:0;left:calc(100% + 8px);white-space:nowrap;padding:4px 12px;font-size:clamp(15px,2.3vmin,21px)}#scope296.right b{left:auto;right:calc(100% + 8px)}}
+    @media(prefers-reduced-motion:reduce){#scope296{transition:none}}
   `;
   document.head.append(style);
   const controls=document.createElement('div'),panel=document.createElement('div');
@@ -3457,7 +3474,23 @@ function dmMountBoard(){
   }
   disc(17,'#008855');disc(8,'#d62d40');
   const positions=new WeakMap();
-  let pointer=null,active=false;
+  let pointer=null,active=false,hold,origin,latest,tracking=false,lastHit='',lastPulse=-Infinity;
+  const scope=document.createElement('div'),caption=document.createElement('b');
+  scope.id='scope296';scope.setAttribute('aria-hidden','true');
+  scope.append(zoom.canvas,caption);lens.remove();document.body.append(scope);
+  const enabled=el('lens296'),hand=el('hand296'),scale=el('scale296'),buzz=el('buzz296');
+  enabled.checked=get('dm_scope296',true);hand.value=get('dm_hand296','right');scale.value=get('dm_scale296','3');buzz.checked=get('dm_buzz296',false);
+  el('buzzLabel296').hidden=typeof navigator.vibrate!=='function';
+  function preferences(){
+    scope.classList.toggle('right',hand.value==='left');el('options296').hidden=!enabled.checked
+  }
+  for(const control of [enabled,hand,scale,buzz])control.onchange=()=>{
+    save('dm_scope296',enabled.checked);save('dm_hand296',hand.value);save('dm_scale296',scale.value);save('dm_buzz296',buzz.checked);preferences()
+  };
+  preferences();
+  window.addEventListener('blur',()=>{if(pointer!==null)cancel()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&pointer!==null)cancel()});
+  
   function draw(){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1260,1260);ctx.drawImage(surface,0,0);
     ctx.setTransform(3,0,0,3,630,630);
@@ -3470,7 +3503,7 @@ function dmMountBoard(){
     status.textContent=replaceDart>=0?'Replace '+(replaceDart+1):visit.length===3?'Visit ready':'Dart '+(visit.length+1);
   }
   function cancel(){
-    pointer=null;lens.hidden=true;draw();
+    clearTimeout(hold);pointer=null;tracking=false;lastHit='';scope.classList.remove('show');draw();
   }
   function mode(on){
     if(!on&&active)setMult(1);
@@ -3494,30 +3527,53 @@ function dmMountBoard(){
   panel.querySelector('.dm-shot button').onclick=()=>score({base:0,mult:1});
   function aim(e){
     const box=face.getBoundingClientRect(),x=(e.clientX-box.left)*420/box.width-210,y=(e.clientY-box.top)*420/box.height-210;
-    if(Math.hypot(x,y)>210){lens.hidden=true;status.textContent='Cancel';return null}
+    if(Math.hypot(x,y)>210){
+      scope.classList.remove('show');status.textContent='Release to cancel';lastHit='';return null
+    }
     const hit=dmBoardHit(x,y);
-    status.textContent=hit.base===0?'MISS':hit.bull?(hit.base===50?'Bull · 50':'25'):['','','D','T'][hit.mult]+hit.base+(hit.mult>1?' · '+hit.mult*hit.base:'');
-    lens.hidden=false;
-    zoom.fillStyle='#101625';zoom.fillRect(0,0,300,300);
-    zoom.drawImage(surface,630+x*3-72,630+y*3-72,144,144,0,0,300,300);
-    zoom.strokeStyle='#ffde45';zoom.lineWidth=5;zoom.beginPath();zoom.arc(150,150,13,0,2*Math.PI);zoom.stroke();
-    zoom.fillStyle='#fff';zoom.fillRect(147,147,6,6);
+    const label=hit.base===0?'MISS':hit.bull?(hit.base===50?'Bull · 50':'Outer · 25'):['','S','D','T'][hit.mult]+hit.base+' · '+hit.base*hit.mult;
+    status.textContent=label;
+    if(tracking&&lastHit&&lastHit!==label&&buzz.checked&&performance.now()-lastPulse>65){
+      lastPulse=performance.now();try{navigator.vibrate?.(9)}catch{}
+    }
+    lastHit=label;
+    if(tracking&&enabled.checked){
+      const src=1260*zoom.canvas.clientWidth/(box.width*Number(scale.value));
+      zoom.fillStyle='#101625';zoom.fillRect(0,0,300,300);
+      zoom.drawImage(surface,630+x*3-src/2,630+y*3-src/2,src,src,0,0,300,300);
+      zoom.beginPath();zoom.arc(150,150,12,0,Math.PI*2);
+      for(let a=0;a<4;a++){
+        const dx=Math.cos(a*Math.PI/2),dy=Math.sin(a*Math.PI/2);
+        zoom.moveTo(150+dx*12,150+dy*12);zoom.lineTo(150+dx*45,150+dy*45)
+      }
+      zoom.strokeStyle='#071124';zoom.lineWidth=6;zoom.stroke();
+      zoom.strokeStyle='#ffdf55';zoom.lineWidth=3;zoom.stroke();
+      zoom.fillStyle='#071124';zoom.fillRect(146,146,8,8);zoom.fillStyle='#fff';zoom.fillRect(148,148,4,4);
+      caption.textContent=label;scope.classList.add('show')
+    }
     return {hit,point:{x,y}};
   }
   face.oncontextmenu=e=>e.preventDefault();
   face.onpointerdown=e=>{
-    if(!active||pointer!==null||e.button!==0||!e.isPrimary||(visit.length>=3&&replaceDart<0))return;
+    if(!active||!ready||!currentThrowerId||pointer!==null||e.button!==0||!e.isPrimary||(visit.length>=3&&replaceDart<0))return;
     e.preventDefault();face.setPointerCapture(e.pointerId);pointer=e.pointerId;
-    // Choose once per dart. Crossing the centre never moves the magnifier.
-    const rect=face.getBoundingClientRect();
-    lens.style.left=e.clientX>=rect.left+rect.width/2?'0%':'68%';
-    lens.style.top=e.clientY>=rect.top+rect.height/2?'0%':'68%';
-    aim(e);
+    // Anchor once per gesture. Keep the score above the board.
+    const tabs=keys.getBoundingClientRect(),bounds=face.getBoundingClientRect();
+    const wide=matchMedia('(orientation:landscape)').matches;
+    const y296=wide?Math.min(64,innerHeight*.065):innerWidth>=650?Math.max(10,Math.min(tabs.top+tabs.height/2-scope.offsetWidth*.55,bounds.top+scope.offsetWidth*.32-scope.offsetHeight)):Math.min(tabs.top+tabs.height*.65-scope.offsetWidth,bounds.top-scope.offsetHeight-3);
+    scope.style.top='max(calc(env(safe-area-inset-top,0px) + 10px), '+Math.round(y296)+'px)';
+    origin=latest=e;aim(e);
+    hold=setTimeout(()=>{if(pointer===e.pointerId){tracking=true;aim(latest)}},180)
   };
-  face.onpointermove=e=>{if(pointer===e.pointerId)aim(e)};
+  face.onpointermove=e=>{
+    if(pointer!==e.pointerId)return;
+    if(!tracking&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>=4){clearTimeout(hold);tracking=true}
+    latest=e;
+    aim(e)
+  };
   face.onpointerup=e=>{
     if(pointer!==e.pointerId)return;
-    const p=aim(e);cancel();if(p){save('dm_aimed',true);score(p.hit,p.point)}
+    tracking=false;const p=aim(e);cancel();if(p){save('dm_aimed',true);score(p.hit,p.point)}
   };
   face.onlostpointercapture=face.onpointercancel=e=>{if(pointer===e.pointerId)cancel()};
   const original=renderVisit;
