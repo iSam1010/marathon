@@ -1,11 +1,10 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.11</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.12</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Darts Marathon">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="media/icons/icon-1024.png">
@@ -2378,7 +2377,20 @@ html:fullscreen{overflow:auto}
   html[data-theme=dark] header img.mask2910{filter:none;background:#fff;object-position:200vw 0;-webkit-mask: url("media/images/logo.png") center/contain no-repeat;mask:url("media/images/logo.png") center/contain no-repeat}
  }
 }
-</style></head>
+</style><style>
+html.ipad2912,html.ipad2912 body,html.ipad2912 body>header{background:var(--bg);box-shadow:none}
+html.ipad2912 #scoring>.scorepad{background:var(--card);box-shadow:none}
+html.ipad2912 :is(#appFull,#mini299,#full){display:none!important}
+</style>
+<script>
+const ipad2910=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ipad2910){
+ document.documentElement.classList.add('ipad2912');
+ const matchBar=()=>document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#070e1c';
+ new MutationObserver(matchBar).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ document.addEventListener('DOMContentLoaded',matchBar);
+}
+</script></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
@@ -4572,7 +4584,6 @@ if(window.ResizeObserver){
 }
 window.addEventListener('resize',fit27);requestAnimationFrame(fit27);
 
-const ipad2910=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const logo2910=document.querySelector('header img');
 if(ipad2910&&CSS.supports('-webkit-mask-image','url("media/images/logo.png")')){
  const useLogo=()=>{if(logo2910.naturalWidth)logo2910.classList.add('mask2910')};
@@ -4594,7 +4605,7 @@ function methods2910(){
 function syncFull(){
  const active=!!fullElement2910();
  for(const id of ['appFull','full','mini299']){
- const btn=el(id);btn.hidden=!active&&!ipad2910&&(!methods2910().length||matchMedia('(display-mode: fullscreen)').matches);
+ const btn=el(id);btn.hidden=ipad2910||!active&&(!methods2910().length||matchMedia('(display-mode: fullscreen)').matches);
  btn.setAttribute('aria-pressed',String(active));
  btn.title=active?'Exit full screen':'Enter full screen';
  btn.setAttribute('aria-label',btn.title);
@@ -4602,13 +4613,9 @@ function syncFull(){
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>' 
  }
 }
-function unavailable2910(){
- if(ipad2910)alert(navigator.standalone||matchMedia('(display-mode: standalone)').matches?
- 'iPadOS hasn’t allowed full screen from the Home Screen app. Try opening this page in Safari and tapping full screen there.':
- 'Full screen is unavailable in this window. Try opening the app in its own Safari tab on the iPad.');
- else notice('Full screen unavailable')
-}
+function unavailable2910(){notice('Full screen unavailable')}
 el('mini299').onclick=el('appFull').onclick=el('full').onclick=async()=>{
+ if(ipad2910)return;
  const [enter,leave]=methods2910();
  try{
   if(fullElement2910()){
