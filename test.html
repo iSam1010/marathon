@@ -1,7 +1,7 @@
 <!-- Copyright © [17/11/2025]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon</title>
+<meta charset="utf-8"><title>Darts Marathon V2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,18 +23,31 @@ button,input,select{font:inherit;border:1px solid var(--border);background:var(-
 #order .row,#boardList label{padding:9px;background:var(--row);margin:6px 0;border-radius:10px}#order button{padding:8px 10px}#boardList label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:1rem}#boardList input{width:19px;height:19px}#boardList{max-height:55vh;overflow:auto}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e40af;color:white;padding:11px 17px;border-radius:16px;z-index:30;text-align:center;width:max-content;max-width:95%}
 #big180{position:fixed;inset:0;background:#0007;display:grid;place-items:center;pointer-events:none;font-size:min(35vw,180px);font-weight:900;color:#ff3030;text-shadow:0 0 35px red;animation:wobble180 .55s ease-in-out 4 alternate;z-index:99}@keyframes wobble180{to{transform:scale(1.08) rotate(-4deg)}}[hidden]{display:none!important}
 @media(max-width:1080px){.grid{grid-template-columns:1fr}}@media(max-width:720px){header{min-height:calc(48px + env(safe-area-inset-top))}header strong{font-size:16px}main{padding:9px}.card{padding:12px}.row button{padding:10px;font-size:.8rem}.tools{gap:5px}.tools button{flex:1;white-space:nowrap;padding-inline:5px}h2{font-size:1.16rem}.visit{gap:5px}.tv-title{gap:2px}}
+header{display:grid;grid-template-columns:1fr auto 1fr}header #menu{justify-self:start}#swap{justify-self:end;padding:10px;font-size:.8rem}
+header img{max-width:min(40vw,180px);object-fit:contain}header strong{font-size:clamp(13px,3.6vw,20px)}
+@media(max-width:520px){header{grid-template-columns:47px 1fr auto;gap:4px}header img,header strong{justify-self:center}#swap{font-size:12px;padding:10px 8px}}
+#cropper{max-width:420px}#cropper .frame{position:relative;width:min(100%,48dvh);margin:auto;overflow:hidden;border-radius:13px}
+.frame canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.frame:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 300px #050916b8,inset 0 0 0 2px white;pointer-events:none}
+#zoom{width:100%;accent-color:var(--accent);padding:0;height:30px}
+#cropper .row{justify-content:space-between}#useCrop{flex:1}
+#preview .avatar{width:68px;height:68px}
+#upnext{float:right;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#undo{white-space:nowrap;padding-inline:9px;font-size:.87rem}
+.dm-face .dm-lens{box-shadow:0 3px 12px #0009;z-index:2}
+#tv:fullscreen{overflow:auto;border-radius:0}
 </style></head>
 <body>
 <header><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden>Darts Marathon</strong>
-<button id="swap" class="secondary">TV</button>
+<button id="swap" class="secondary">Leaderboard</button>
 <nav hidden><button data-view="scoring">Scoring</button><button data-view="tv">Leaderboard</button><button class="secondary" id="settings">⚙　Setup</button><button class="secondary" id="refresh">↻　Refresh</button><button class="secondary" id="voice"></button><button class="secondary" id="theme">Light mode</button></nav></header>
 <main>
 <section id="scoring" class="grid">
 <div class="card">
 <div class="row spread"><h2>Scoreboard</h2><small id="count"></small></div>
 <div class="row tools"><button id="manage">Board Players</button><button class="secondary" id="skip">Skip Player</button><button class="secondary" id="quick">Add Player</button></div>
-<label for="thrower">Thrower</label><select id="thrower"></select>
+<label for="thrower">Thrower<small id="upnext"></small></label><select id="thrower"></select>
 <div class="toggles"><button id="single">Single</button><button>Double</button><button>Treble</button></div>
 <div id="segGrid" class="seg-grid"></div><div id="bullRow" class="bulls-row"></div>
 <div class="visit"><span class="chip"></span><span class="chip"></span><span class="chip"></span><strong id="total"></strong></div>
@@ -46,7 +59,7 @@ button,input,select{font:inherit;border:1px solid var(--border);background:var(-
 <div class="scroll"><table><thead><tr id="inlineHead"></tr></thead><tbody id="ptable"></tbody></table></div>
 <p class="small empty">Add a player to start scoring.</p></div>
 </section>
-<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><label><input type="checkbox" id="extra"> Show extra stats</label></div>
+<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="full">Full screen</button></div></div>
 <div class="tv-score"></div><div class="progress"><div></div></div><div class="small summary"></div>
 <div class="tv-grid-wrap"><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
 <section hidden id="setup" class="grid"><div class="card"><h2>Setup</h2><small class="badge"></small><label>Event code</label><input id="code"><div class="row" style="margin:10px 0"><button id="join">Join event</button><button data-view="scoring" class="secondary">Back to scoring</button></div>
@@ -103,7 +116,7 @@ function update(fields){
 }
 function swapView(view){
  for(const id of ['setup','tv','scoring'])el(id).hidden=id!==view;
- el('swap').textContent=view==='scoring'?'TV':'Score';$('nav').hidden=true;window.scrollTo(0,0)
+ el('swap').textContent=view==='scoring'?'Leaderboard':'Scoring';$('nav').hidden=true;window.scrollTo(0,0)
 }
 function enter(id,offline=false){
  id=id.trim().toLowerCase();
@@ -188,6 +201,7 @@ function callScore(value){
 }
 function setMult(m){mult=m;all('.toggles button').forEach((b,i)=>b.classList.toggle('active',m===i+1))}
 function renderVisit(){
+ upNext();
  all('.chip').forEach((e,i)=>{const d=visit[i];e.textContent=!d?'–':!d.base?'MISS':d.isBull?d.base:['','','D','T'][d.mult]+d.base});
  el('total').textContent='Total: '+visit.reduce((n,d)=>n+d.score,0)
 }
@@ -204,7 +218,12 @@ function advance(){
  visit=[];setMult(1);renderVisit();el('thrower').value=currentThrowerId
 }
 el('skip').onclick=()=>{if(!visit.length||confirm('Discard these darts and skip?'))advance()};
-el('thrower').onchange=()=>currentThrowerId=el('thrower').value;
+function upNext(){
+ const pool=rosterIds(),next=pool[(pool.indexOf(currentThrowerId)+1)%pool.length];
+ el('upnext').textContent=currentThrowerId&&pool.length>1?'Next · '+players[next].name:'';
+ el('undo').textContent=visit.length?'Undo dart':actionStack.length?'Undo visit':'Undo';
+}
+el('thrower').onchange=()=>{currentThrowerId=el('thrower').value;upNext()};
 function applyVisit(a,sign){
  const p=players[a.playerId],diff={score:a.total,darts:a.dartsUsed,tonPlus:+a.plus100,oneEighties:+a.max180},fields={};
  if(!p||Object.entries(diff).some(([k,v])=>(p[k]||0)+sign*v<0)){notice('Cannot undo this visit. Check the player totals.');return false}
@@ -401,7 +420,7 @@ function render(){
  all('.summary').forEach(e=>e.textContent=(e.closest('#tv')?'':'Team: '+fmt(score)+' pts · ')+pct.toFixed(1)+'% of '+fmt(goal)+(showExtra||!e.closest('#tv')?' · '+fmt(darts)+' darts · Avg '+avg:''));
  $('.tv-score').textContent=fmt(score)+' pts';
  for(const id of ['quick','manage','submit','add','reset','goal','extra','edit','undo'])el(id).disabled=!ready;
- renderStandings();renderOrder()
+ renderStandings();renderOrder();upNext()
 }
 el('edit').onclick=()=>{editing=!editing;el('edit').textContent=editing?'Done':'Edit';renderStandings()};
 el('extra').onchange=()=>{showExtra=el('extra').checked;update({showExtra});persist();render()};
@@ -421,17 +440,59 @@ el('save').onclick=()=>{
 };
 async function compressed(f){
  const img=new Image(),url=URL.createObjectURL(f);
- try{img.src=url;await img.decode();const c=elem('canvas'),scale=Math.min(1,256/Math.max(img.width,img.height));
- c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
- c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)
- }finally{URL.revokeObjectURL(url)}
+ try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+ return cropImage(img)
+}
+function cropImage(img){
+ return new Promise(resolve=>{
+ const dlg=elem('dialog');dlg.id='cropper';
+ dlg.innerHTML='<h3>Frame your photo</h3><p class="small">Drag to move. Pinch or use the slider to zoom.</p><div class="frame"><canvas width="640" height="640" aria-label="Photo crop"></canvas></div><label for="zoom">Zoom <output></output></label><input id="zoom" type="range" min="1" max="5" step=".01" value="1"><div class="row"><button class="secondary" id="cancelCrop">Cancel</button><button class="secondary" id="resetCrop">Reset</button><button id="useCrop">Use photo</button></div>';
+ document.body.append(dlg);
+ const canvas=dlg.querySelector('canvas'),c=canvas.getContext('2d'),slider=dlg.querySelector('input'),points=new Map();
+ const fit=640/Math.min(img.naturalWidth,img.naturalHeight);
+ let z=1,x=0,y=0,result=null;
+ function paint(){
+ const w=img.naturalWidth*fit*z,h=img.naturalHeight*fit*z;
+ const clamp=(v,s)=>Math.max((640-s)/2,Math.min((s-640)/2,v));
+ x=clamp(x,w);y=clamp(y,h);
+ c.fillStyle='#111935';c.fillRect(0,0,640,640);
+ c.drawImage(img,(640-w)/2+x,(640-h)/2+y,w,h);
+ slider.value=z;dlg.querySelector('output').textContent=z.toFixed(2)+'×'
+ }
+ function resize(value,from=[0,0],to=from){
+ const n=Math.min(5,Math.max(1,value));
+ x=to[0]+(x-from[0])*n/z;y=to[1]+(y-from[1])*n/z;z=n;paint()
+ }
+ function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*640/r.width-320,(e.clientY-r.top)*640/r.height-320]}
+ function gesture(){
+ const [a,b]=points.values();
+ return b?{mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],size:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))}:{mid:a,size:1}
+ }
+ canvas.onpointerdown=e=>{if(points.size>=2)return;canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,point(e))};
+ canvas.onpointermove=e=>{
+ if(!points.has(e.pointerId))return;
+ const before=gesture();points.set(e.pointerId,point(e));const after=gesture();
+ resize(z*after.size/before.size,before.mid,after.mid)
+ };
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>points.delete(e.pointerId);
+ slider.oninput=()=>resize(+slider.value);
+ dlg.querySelector('#resetCrop').onclick=()=>{x=y=0;z=1;paint()};
+ dlg.querySelector('#cancelCrop').onclick=()=>dlg.close();
+ dlg.querySelector('#useCrop').onclick=()=>{
+ const out=elem('canvas');out.width=out.height=256;
+ const dest=out.getContext('2d');dest.imageSmoothingQuality='high';dest.drawImage(canvas,0,0,256,256);
+ result=out.toDataURL('image/jpeg',.7);dlg.close()
+ };
+ dlg.onclose=()=>{dlg.remove();resolve(result)};
+ paint();dlg.showModal()
+ })
 }
 let photo=null,photoSeq=0;
 function clearPhoto(){photoSeq++;photo=null;el('preview').replaceChildren();el('photo').value='';el('photoError').textContent='';el('addConfirm').disabled=false}
 el('photo').onchange=async()=>{
  const file=el('photo').files[0];if(!file)return clearPhoto();
  const seq=++photoSeq;el('addConfirm').disabled=true;
- try{const data=await compressed(file);if(seq!==photoSeq)return;photo=data;el('preview').replaceChildren(avatar({photo}),button('Remove',clearPhoto,'warn'));el('photoError').textContent=''}
+ try{const data=await compressed(file);if(seq!==photoSeq)return;el('photo').value='';if(!data)return;photo=data;el('preview').replaceChildren(avatar({photo}),button('Remove',clearPhoto,'warn'));el('photoError').textContent=''}
  catch{if(seq===photoSeq){clearPhoto();el('photoError').textContent='Could not read this photo.'}}
  finally{if(seq===photoSeq)el('addConfirm').disabled=false}
 };
@@ -461,7 +522,7 @@ function renderOrder(){
  }
  function pick(){
  const file=elem('input');file.type='file';file.accept='image/*';const ref=eventRef;
- file.onchange=async()=>{if(!file.files[0])return;try{const data=await compressed(file.files[0]);if(eventRef===ref)changePlayer(id,'photo',data)}catch{notice('Could not read image')}};file.click()
+ file.onchange=async()=>{if(!file.files[0])return;try{const data=await compressed(file.files[0]);if(data&&eventRef===ref)changePlayer(id,'photo',data)}catch{notice('Could not read image')}};file.click()
  }
  const who=person(p);who.onclick=pick;
  row.append(who,button('↑',()=>move(-1)),button('↓',()=>move(1)),button('Rename',()=>{const n=prompt('Edit player name',p.name)?.trim();if(n)changePlayer(id,'name',n)}),button('Photo',pick));
@@ -514,7 +575,7 @@ function dmMountBoard(){
   const controls=document.createElement('div'),panel=document.createElement('div');
   controls.className='dm-switch';panel.className='dm-board';
   controls.innerHTML='<button type="button">Keypad</button><button type="button">Dartboard</button>';
-  panel.innerHTML='<div class="dm-aim"><span>Tap or drag to aim · Release to score</span><strong aria-live="polite">Ready</strong></div><div class="dm-face"><canvas width="1260" height="1260" aria-label="Dartboard. Use Keypad for keyboard scoring."></canvas><div class="dm-lens" hidden><canvas width="300" height="300"></canvas></div></div><div class="dm-shot"><button class="secondary" type="button">MISS</button><button class="secondary" type="button">25</button><button type="button">Bull 50</button></div>';
+  panel.innerHTML='<div class="dm-aim"><span>Drag to aim · Release to score</span><strong aria-live="polite">Ready</strong></div><div class="dm-face"><canvas width="1260" height="1260" aria-label="Dartboard. Use Keypad for keyboard scoring."></canvas><div class="dm-lens" hidden><canvas width="300" height="300"></canvas></div></div><div class="dm-shot"><button class="secondary" type="button">MISS</button></div>';
   keypad[0].before(controls,panel);
   const [keys,board]=controls.children,face=panel.querySelector('canvas'),ctx=face.getContext('2d'),lens=panel.querySelector('.dm-lens'),zoom=lens.firstChild.getContext('2d'),status=panel.querySelector('strong');
   const surface=document.createElement('canvas');surface.width=surface.height=1260;
@@ -565,13 +626,13 @@ function dmMountBoard(){
     if(point)positions.set(visit[visit.length-1],point);
     setMult(1);draw();
   }
-  panel.querySelectorAll('.dm-shot button').forEach((btn,i)=>btn.onclick=()=>score({base:[0,25,50][i],mult:1,bull:i>0}));
+  panel.querySelector('.dm-shot button').onclick=()=>score({base:0,mult:1});
   function aim(e){
     const box=face.getBoundingClientRect(),x=(e.clientX-box.left)*420/box.width-210,y=(e.clientY-box.top)*420/box.height-210;
     if(Math.hypot(x,y)>210){lens.hidden=true;status.textContent='Cancel';return null}
     const hit=dmBoardHit(x,y);
     status.textContent=hit.base===0?'MISS':hit.bull?(hit.base===50?'Bull · 50':'25'):['','','D','T'][hit.mult]+hit.base+(hit.mult>1?' · '+hit.mult*hit.base:'');
-    lens.hidden=false;lens.style.left=x>0?'0%':'68%';lens.style.top=y<0?'68%':'0%';
+    lens.hidden=false;
     zoom.fillStyle='#101625';zoom.fillRect(0,0,300,300);
     zoom.drawImage(surface,630+x*3-72,630+y*3-72,144,144,0,0,300,300);
     zoom.strokeStyle='#ffde45';zoom.lineWidth=5;zoom.beginPath();zoom.arc(150,150,13,0,2*Math.PI);zoom.stroke();
@@ -581,7 +642,12 @@ function dmMountBoard(){
   face.oncontextmenu=e=>e.preventDefault();
   face.onpointerdown=e=>{
     if(!active||pointer!==null||e.button!==0||!e.isPrimary||visit.length>=3)return;
-    e.preventDefault();face.setPointerCapture(e.pointerId);pointer=e.pointerId;aim(e);
+    e.preventDefault();face.setPointerCapture(e.pointerId);pointer=e.pointerId;
+    // Choose once per dart. Crossing the centre never moves the magnifier.
+    const rect=face.getBoundingClientRect();
+    lens.style.left=e.clientX>=rect.left+rect.width/2?'0%':'68%';
+    lens.style.top=e.clientY>=rect.top+rect.height/2?'0%':'68%';
+    aim(e);
   };
   face.onpointermove=e=>{if(pointer===e.pointerId)aim(e)};
   face.onpointerup=e=>{
@@ -597,6 +663,12 @@ function dmMountBoard(){
 }
 dmMountBoard();
 
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await el('tv').requestFullscreen()}
+ catch{notice('Full screen unavailable')}
+};
+document.addEventListener('fullscreenchange',()=>el('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
 el('start').showModal();
 </script></body></html>
 <!-- Copyright © [17/11/2025]. [Sam Harper]. All rights reserved. -->
