@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.15</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.17</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2468,7 +2468,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <dialog id="boardRanks" aria-labelledby="title27">
 <div class="row spread"><h2 id="title27">Board standings</h2><button class="secondary" data-close>Done</button></div>
 <div id="rankInfo"></div>
-<small>Event totals for the players selected on this device. The current thrower is highlighted.</small>
+<small>Event totals for the players on this board. The current thrower is highlighted.</small>
 <label>Rank by<select id="rankBy"><option value="score">Score</option><option value="avg">3-dart average</option><option value="darts">Darts thrown</option><option value="tonPlus">100+ visits</option><option value="oneEighties">180s</option></select></label>
 <div class="scroll"><table><thead><tr id="columns27"></tr></thead><tbody id="local27"></tbody></table></div>
 <p id="no27">No players selected. Open Board players to choose your line-up.</p>
@@ -2499,7 +2499,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2zM12 17v3m-5 0h10"/></svg>Spectator display</h3><label>Pace rotation on this display<select id="interval"><option value="0">Off · Standings only</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Event or sponsor name<input type="text" id="sponsor" maxlength="56" placeholder="Optional"></label><label>Amount raised (£)<input id="raised" type="number" min="0" step="0.01" placeholder="Optional"></label><small>For this display only. Updated manually.</small><button id="showNow">Launch show mode</button></div><div class="card sensitive"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Administration</h3><small>Score corrections, player removal and score resets. Captains only. Score changes, submitted visit undos, shared settings and permanent removal need the password.</small><button id="adminAccess" class="secondary">Captain controls</button></div>
 </div></section>
 <dialog id="undoCheck"><h2>Undo visit?</h2><p id="undoWho"></p><div id="undoThrows"></div><p class="small">A captain must approve changes to a submitted visit in a live event.</p><div class="row"><button class="secondary" data-close autofocus>Keep score</button><button class="warn" id="confirmUndo">Undo visit</button></div></dialog>
-<section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><h3>Boards on this device</h3><div id="delete15"></div><small>Keep at least one board. Removing a board keeps all event scores.</small><hr><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
+<section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><h3>Event boards</h3><div id="delete15"></div><small>Keep at least one board. Removing a board keeps all event scores.</small><hr><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
 <div class="card"><div class="row"><button id="add">Add player</button><button class="warn" id="reset">Reset all scores</button></div><label>Throw order (top throws first)</label><div id="order"></div></div></section>
 </main><footer><button data-page="scoring"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12 22 2 M17 7V3 M17 7H21"/></svg>Scoring</button><button data-page="tv"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 21V11H9V21 M9 21V4H15V21 M15 21V14H21V21 M2 21H22"/></svg>Leaderboard</button><button data-page="marathon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 17a10 10 0 1 1 18 0 M12 15l5-6 M5 20h14"/></svg>Marathon</button><button data-page="players"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 14q4 1 3 6"/></svg>Players</button><button data-page="preferences"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2 M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Settings</button><button id="mini299" hidden></button></footer>
 <dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus>
@@ -2515,11 +2515,11 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <p class="small">Split uses one column on narrow screens to keep stats readable. Saved for this event on this device.</p></dialog>
 <dialog id="hub29" aria-labelledby="board295">
 <div class="row spread"><h2 id="board295">Select board</h2><button data-close class="secondary">Done</button></div>
-<small>Saved on this device for this event</small><div id="choices15"></div>
+<small><span id="scope17"></span></small><button id="publish17" hidden>Share these boards with event</button><div id="choices15"></div>
 <div class="row"><button id="new29">+ Add board</button><button id="rename29" class="secondary">Rename current</button></div>
 <form id="form15" hidden><label for="name15">Board name</label><input id="name15" maxlength="20" required><button id="accept15"></button><small id="error15" role="alert"></small></form></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row spread"><h2 id="boardTitle">Board players</h2><small id="boardTotal" aria-live="polite"></small></div>
-<small id="boardName"></small><p class="small">Tick players to include them. Use the arrows to set the throw order. Removing a player here keeps their scores.</p>
+<small id="boardName"></small><p class="small">Tick players to join this board. Players already on another board will move here. Use the arrows to set the throw order. Removing a player here keeps their scores.</p>
 <input id="findBoard" type="search" placeholder="Find a player…" aria-label="Find a board player">
 <div class="row" id="boardTools"><button id="all26" autofocus class="secondary">Select all</button><button class="secondary" id="clear">Clear all</button><button class="secondary" id="default26">Event order</button></div>
 <div id="boardList"></div><small id="boardNote" role="status"></small>
@@ -2560,7 +2560,7 @@ let saved29=null,active29=null,started29=false,boardFilter=false,tabLost=false;
 const token29=Date.now()+'-'+Math.random();
 const key29=()=> 'dm_single291_'+code;
 const own29=()=> 'dm_scoring29_'+code;
-function reset29(){demoBoards15=[];
+function reset29(){demoBoards15=[];shared17=null;busy17=false;for(const id of ["save","accept15","publish17"])el(id).disabled=false;
  saved29=active29=null;started29=tabLost=boardFilter=false
 }
 let players={},throwOrder=[],boardPlayers=[],goal=100000,showExtra=false,currentThrowerId='',actionStack=[],visit=[],mult=1,editing=false,practice=false,eventRef=null,code='',unsubscribe=null,ready=false;
@@ -2788,7 +2788,7 @@ function enter(id,offline=false){
  boardPlayers=throwOrder.filter(x=>(!boardPlayers.length||boardPlayers.includes(x))&&!legacyBreak.includes(x));customBoard=true;legacyBreak=[]
  }
  if(customBoard&&!snap.metadata.hasPendingWrites)boardPlayers=boardPlayers.filter(x=>Object.hasOwn(players,x));
- ready=true;boot29();
+ ready=true;boot29();if(!snap.metadata.hasPendingWrites)apply17(data.boards17);
  }
  if(currentThrowerId&&!rosterIds().includes(currentThrowerId)){currentThrowerId='';visit=[];renderVisit()}
  const pending=snap.metadata.hasPendingWrites||snap.metadata.fromCache;
@@ -2881,7 +2881,7 @@ el('joinForm').onsubmit=async e=>{
  await db.runTransaction(async tx=>{
  const snapshot=await tx.get(ref);
  if(snapshot.exists)throw Error('code-in-use');
- tx.set(ref,{goal:100000,players:{},throwOrder:[],currentIndex:0,showExtra:false,updated:Date.now()})
+ tx.set(ref,{boards17:{rev:fresh17(),list:[{id:fresh17(),name:"Board 1",ids:[],all:true}]},goal:100000,players:{},throwOrder:[],currentIndex:0,showExtra:false,updated:Date.now()})
  })
  }else{
  const snapshot=await ref.get({source:'server'});
@@ -2912,15 +2912,53 @@ el('settings').onclick=()=>protect(()=>swapView('setup'));
 let voiceOn=get('dm_voice_on',true),audio=null,ctx=null;
 function voiceLabel(){el('voice').textContent='Score announcements · '+(voiceOn?'On':'Off')}
 voiceLabel();
-el('voice').onclick=()=>{voiceOn=!voiceOn;save('dm_voice_on',voiceOn);voiceLabel();if(!voiceOn){audio?.pause();window.speechSynthesis?.cancel()}};
+el('voice').onclick=()=>{voiceOn=!voiceOn;save('dm_voice_on',voiceOn);voiceLabel();if(!voiceOn){stopGameOn();audio?.pause();window.speechSynthesis?.cancel()}};
 function playTap(){
  if(!get('dm_tap_v2',true))return;
  try{ctx ||= new (window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=550;g.gain.setValueAtTime(.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.035);osc.connect(g);g.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.04)}catch{}
 }
 const SOUND_PATH='media/sounds/';
+let gameClip=null,gameSource=null,gameRun=0;
+function prepareGameOn(){
+ if(gameClip)return gameClip;
+ try{
+  ctx ||= new (window.AudioContext||window.webkitAudioContext)();
+  gameClip=fetch(SOUND_PATH+'gameon.mp3').then(r=>{
+   if(!r.ok)throw Error('Game on unavailable');
+   return r.arrayBuffer()
+  }).then(bytes=>ctx.decodeAudioData(bytes)).catch(()=>{gameClip=null;return null});
+  return gameClip
+ }catch{return null}
+}
+function stopGameOn(){
+ gameRun++;
+ if(gameSource){try{gameSource.stop()}catch{}gameSource=null}
+}
+async function announceGameOn(){
+ const run=gameRun;
+ const fallback=()=>{
+  if(run!==gameRun||!voiceOn||practice)return;
+  const a=audio=new Audio(SOUND_PATH+'gameon.mp3');
+  a.play().catch(()=>{})
+ };
+ try{
+  const clip=prepareGameOn();
+  if(!clip)return fallback();
+  await ctx.resume();
+  const buffer=await clip;
+  if(run!==gameRun||!voiceOn||practice)return;
+  if(!buffer)return fallback();
+  const source=ctx.createBufferSource();
+  source.buffer=buffer;source.connect(ctx.destination);
+  source.onended=()=>{source.disconnect();if(gameSource===source)gameSource=null};
+  gameSource=source;
+  source.start(ctx.currentTime+0.45,0)
+ }catch{fallback()}
+}
 function callScore(value,test=false){
  if(!test&&(!voiceOn||practice))return;
- audio?.pause();window.speechSynthesis?.cancel();
+ stopGameOn();audio?.pause();window.speechSynthesis?.cancel();
+ if(value==='gameon')return announceGameOn();
  const a=audio=new Audio(SOUND_PATH+value+'.mp3');let spoken=false;
  const fallback=()=>{if(spoken||(!voiceOn&&!test)||a!==audio||typeof value!=='number'||!window.speechSynthesis)return;spoken=true;
  const msg=new SpeechSynthesisUtterance(String(value));msg.lang='en-GB';speechSynthesis.speak(msg)};
@@ -3256,7 +3294,9 @@ function drawBoard(focusId,action){
  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
 }
 function openBoard29(){
+ if(voiceOn&&!practice)prepareGameOn();
  if(!ready)return notice('Wait for the event to connect.');
+ draftStamp17=shared17?.rev||'';draftBoard17=stationName;
  draft26=rosterIds();el('boardName').textContent=stationName;el('findBoard').value='';
  el('board').showModal();drawBoard();el('boardList').scrollTop=0;el('all26').focus({preventScroll:true})
 };
@@ -3264,12 +3304,24 @@ el('findBoard').oninput=()=>drawBoard();
 el('all26').onclick=()=>{draft26=[...new Set([...draft26,...throwOrder])];drawBoard()};
 el('clear').onclick=()=>{draft26=[];drawBoard()};
 el('default26').onclick=()=>{draft26=throwOrder.filter(id=>draft26.includes(id));drawBoard()};
-el('save').onclick=()=>{
+el('save').onclick=async()=>{
  if(!ready){el('boardNote').textContent='Waiting for the event to reconnect.';return}
  const ids=draft26.filter(id=>Object.hasOwn(players,id));
  if(ids.length!==draft26.length){drawBoard();el('boardNote').textContent='The event roster changed. Check the list and save again.';return}
  if(visit.length&&!ids.includes(currentThrowerId)&&!confirm('Discard the unsubmitted darts and change the board?'))return;
  if(!active29||lose29())return;
+ if(!practice){
+  if(draftStamp17!==(shared17?.rev||'')||draftBoard17!==stationName){alert('Boards changed. Close and reopen Board players.');return}
+  const next=copy17(),moving=[];
+  for(const b of next){
+   if(b.name===stationName){b.ids=ids;b.all=false}
+   else b.ids=b.ids.filter(id=>{if(!ids.includes(id))return true;moving.push(players[id].name+' from '+b.name);return false})
+  }
+  if(moving.length&&!confirm('Move to '+stationName+'?\n'+moving.join('\n')))return;
+  if(ids.length&&voiceOn){prepareGameOn();ctx?.resume().catch(()=>{})}
+  if(!await commit17(next))return;
+  el('board').close();if(ids.length)callScore('gameon');else notice('Board cleared. Event scores kept.');return
+ }
  const before=rosterIds(),pos=before.indexOf(currentThrowerId);
  customBoard=true;boardPlayers=ids;
  if(!ids.includes(currentThrowerId)){
@@ -4370,7 +4422,7 @@ el('peopleHere').onclick=()=>{swapView('players');el('manageRoster').click()};
 el('adjust').onclick=()=>{editing=true;renderStandings();el('corrections').showModal()};
 const rosterButton=button('Captain · Profiles & event order',()=>protect(()=>{el('rosterModal').showModal();renderOrder()}));rosterButton.id='manageRoster';
 const rosterModal=elem('dialog');rosterModal.id='rosterModal';
-rosterModal.innerHTML='<div class="row spread"><h2>Throw order</h2><button type="button">Done</button></div><small>Default order for the event. Saved local line-ups keep their own order.</small><div id="plainOrder"></div>';
+rosterModal.innerHTML='<div class="row spread"><h2>Throw order</h2><button type="button">Done</button></div><small>Default order for the event. Saved board line-ups keep their own order.</small><div id="plainOrder"></div>';
 rosterModal.querySelector('button').onclick=()=>rosterModal.close();
 document.body.append(rosterModal);
 el('peopleHere').after(rosterButton);el('peopleHere').hidden=true;
@@ -4442,6 +4494,7 @@ wake();prefLabels();upNext();
 
 function save29(){
  if(!active29||watchOnly||tabLost||(!practice&&get(own29(),token29)!==token29))return;
+ if(shared17){save(key29(),{...active29,ids:rosterIds()});return}
  active29.ids=rosterIds();active29.all=!customBoard;active29.next='';
  const list=boards15();list[list.findIndex(x=>x.name===active29.name)]={...active29};store15(list);
  if(!practice)save(key29(),active29)
@@ -4467,11 +4520,77 @@ function boot29(){
  customBoard=!!p&&p.all!==true;
  boardPlayers=customBoard?p.ids.filter(id=>Object.hasOwn(players,id)):[];
  stationName=p?.name||'Board 1';
- active29=saved29={name:stationName,ids:rosterIds(),next:'',all:!customBoard};
+ active29=saved29={id:p?.id||'',name:stationName,ids:rosterIds(),next:'',all:!customBoard};
  currentThrowerId='';visit=[];renderVisit()
 }
 let demoBoards15=[];
+let shared17=null,busy17=false,draftStamp17='',draftBoard17='';
+const fresh17=()=>Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+function initial17(){
+ const local=boards15();
+ const list=local.map(b=>({id:fresh17(),name:b.name,ids:b.all?throwOrder.slice():[...b.ids],all:false}));
+ const used=new Set();
+ const priority=list.slice().reverse().sort((a,b)=>Number(b.name===stationName)-Number(a.name===stationName));
+ priority.sort((a,b)=>Number(local.find(x=>x.name===a.name).all)-Number(local.find(x=>x.name===b.name).all));
+ for(const b of priority)b.ids=b.ids.filter(id=>Object.hasOwn(players,id)&&!used.has(id)&&used.add(id));
+ return list
+}
+function apply17(next){
+ if(practice||watchOnly||!next||next.rev===shared17?.rev)return;
+ if(!Array.isArray(next.list)||!next.list.length||!next.rev||next.list.some(b=>!b.id||!b.name||!Array.isArray(b.ids))){
+  notice('Unable to read shared boards. Check the event.');return
+ }
+ const old=shared17;shared17=next;
+ if(active29){
+  const found=next.list.find(b=>b.id===active29.id)||(!old&&next.list.find(b=>b.name===stationName));
+  const b=found||next.list[0];
+  if(!found||currentThrowerId&&!b.all&&!b.ids.includes(currentThrowerId)){
+   if(visit.length)notice('Board changed. Unsubmitted darts cleared. Check the thrower.');
+   currentThrowerId='';visit=[];setMult(1);renderVisit()
+  }
+  if(!found)actionStack=[];
+  else if(!b.all)actionStack=actionStack.filter(v=>b.ids.includes(v.playerId));
+  stationName=b.name;customBoard=!b.all;boardPlayers=b.ids.slice();
+  active29=saved29={...b,ids:b.ids.slice(),next:''};save29()
+ }
+ list15();
+ if(el('hub29').open)el('form15').hidden=true;
+ if(el('board').open&&draftStamp17!==next.rev)el('boardNote').textContent='Boards changed. Reopen Board players before saving.'
+}
+async function commit17(list){
+ if(busy17||!active29||lose29()||!canSync17())return false;
+ if(!shared17&&!confirm('Share these boards with everyone in this event? Use the device with the correct line-ups first. Other devices will use this list.\n\n'+list.map(b=>b.name+' · '+b.ids.length+' players').join('\n')))return false;
+ const ref=eventRef,expected=shared17?.rev,next={rev:fresh17(),list};
+ busy17=true;
+ const controls=['save','accept15','publish17'].map(el);
+ for(const ctl of controls)ctl.disabled=true;
+ try{
+  await firebase.firestore().runTransaction(async tx=>{
+   const snap=await tx.get(ref),data=snap.data();
+   if(!snap.exists||ref!==eventRef||data.boards17?.rev!==expected||(!expected&&data.boards17)||lose29())throw Error('changed');
+   const roster=data.players||{};
+   if(list.some(b=>b.ids.some(id=>!Object.hasOwn(roster,id))))throw Error('changed');
+   tx.update(ref,{boards17:next})
+  });
+  if(ref!==eventRef)return false;
+  if(shared17?.rev===expected)apply17(next);
+  render();return shared17?.rev===next.rev
+ }catch(err){
+  if(ref===eventRef)alert(err.message==='changed'?'The event changed. Reopen the board and check the line-up.':'Board changes could not be saved. Check the connection and Firestore permissions. '+(err.code||''));
+  return false
+ }finally{if(ref===eventRef){busy17=false;for(const ctl of controls)ctl.disabled=false}}
+}
+function canSync17(){
+ if(!ready||!eventRef||!navigator.onLine||el('live').textContent!=='Live'){alert('Wait for Live before editing boards.');return false}
+ return true
+}
+function copy17(){
+ return shared17?shared17.list.map(b=>({...b,ids:b.ids.filter(id=>Object.hasOwn(players,id))})):initial17()
+}
+el('publish17').onclick=async()=>{if(!shared17&&await commit17(initial17()))notice('Boards shared with the event')};
 function boards15(){
+ if(shared17)return shared17.list;
+
  const list=practice?demoBoards15:get('dm_boards15_'+code,[]);
  const current=active29||(!practice&&get(key29(),null));
  if(current&&!list.some(p=>p.name===current.name))list.push({...current,all:current.all??!customBoard,ids:current.ids||[]});
@@ -4481,6 +4600,8 @@ function store15(list){
  if(practice)demoBoards15=list;else save('dm_boards15_'+code,list)
 }
 function list15(){
+ el('scope17').textContent=practice?'Practice only':shared17?'Shared line-ups · Select the board for this device':'Local boards · Share from the device with the correct line-ups first.';
+ el('publish17').hidden=practice||!!shared17||!active29;
  const picker=el('choices15'),setup=el('delete15');
  picker.replaceChildren();setup.replaceChildren();
  const list=boards15();
@@ -4488,13 +4609,14 @@ function list15(){
   const here=active29?.name===item.name;
   const b=button(item.name+(here?'  ✓':''),()=>choose15(item),here?'':'secondary');
   b.setAttribute('aria-pressed',String(here));picker.append(b);
-  const row=elem('div','','row spread'),remove=button('Delete',()=>protect(()=>{
+  const row=elem('div','','row spread'),remove=button('Delete',()=>protect(async()=>{
     const fresh=boards15();
     if(!active29||lose29()||fresh.length<=1)return;
     const current=active29.name===item.name;
     if(current&&!canMove29())return;
-    if(!confirm('Delete '+item.name+' and its saved line-up from this device?'+(current?' You will switch to '+fresh.find(x=>x.name!==item.name).name+'.':'')+' Event scores are kept.'))return;
+    if(!confirm('Delete '+item.name+' and its line-up for this event?'+(current?' You will switch to '+fresh.find(x=>x.name!==item.name).name+'.':'')+' Event scores are kept.'))return;
     const kept=fresh.filter(x=>x.name!==item.name);
+    if(!practice){await commit17(copy17().filter(x=>x.name!==item.name));return}
     store15(kept);
     if(current)load15(kept[0]);
     list15()
@@ -4504,12 +4626,14 @@ function list15(){
  }
 }
 function load15(item){
+ if(shared17)item=shared17.list.find(x=>x.id===item.id)||shared17.list[0];
  stationName=item.name;customBoard=!item.all;
  boardPlayers=(item.ids||[]).filter(id=>Object.hasOwn(players,id));
- active29=saved29={name:stationName,ids:rosterIds(),next:'',all:!customBoard};
+ active29=saved29={id:item.id||'',name:stationName,ids:rosterIds(),next:'',all:!customBoard};
  currentThrowerId='';actionStack=[];seenVisits=seenVisits.filter(v=>!v.local);visit=[];setMult(1);renderVisit();save29();render()
 }
 function choose15(item){
+ if(busy17)return;
  if(active29?.name===item.name){el('hub29').close();return}
  if(!canMove29())return;
  const owner=get(own29(),null);
@@ -4525,6 +4649,7 @@ function hub29(){
  if(!el('hub29').open)el('hub29').showModal()
 }
 function canMove29(){
+ if(busy17)return false;
  if(visit.length){alert('Finish or clear the current darts first.');return false}
  if(!practice&&(!ready||el('live').textContent!=='Live'||!navigator.onLine)){alert('Wait until the event shows Live and scores are synced.');return false}
  return true
@@ -4536,12 +4661,25 @@ function edit15(rename){
  while(names.includes('board '+i))i++;
  form.hidden=false;el('error15').textContent='';el('accept15').textContent=rename?'Save name':'Add & select';
  input.value=rename?stationName:'Board '+i;input.focus();input.select();
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault();
   const name=input.value.trim().replace(/^([0-9]+)$/,'Board $1');
   const list=boards15();
   if(!name||name.length>20||list.some(p=>p.name.toLowerCase()===name.toLowerCase()&&(!rename||p.name!==stationName))){
    el('error15').textContent='Choose a unique board name of up to 20 characters.';return
+  }
+  if(!practice){
+   if(!active29||!canMove29())return;
+   const next=copy17();
+   if(rename){
+    next.find(b=>b.name===stationName).name=name;
+    await commit17(next)
+   }else{
+    for(const b of next)if(b.all){b.ids=throwOrder.slice();b.all=false}
+    const item={name,id:fresh17(),ids:[],all:false};
+    if(await commit17([...next,item]))choose15(item)
+   }
+   return
   }
   if(rename){
    if(!active29||lose29())return;
