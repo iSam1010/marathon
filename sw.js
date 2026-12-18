@@ -1,55 +1,152 @@
-// sw.js - very simple "app shell" cache
+// Darts Marathon V2.3
+// Service Worker
+// Copyright © Sam Harper. All rights reserved.
 
-const CACHE_NAME = 'darts-marathon-v1';
+const base = self.registration.scope;
+const cacheName = 'darts-marathon-shell-' + base;
 
-const APP_SHELL = [
-  './',
-  './darts.html',
-  './media/images/logo.png',
-  './media/sounds/gameon.mp3',
-  // add any other local assets you want offline by default
-  'https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js',
-  'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js'
-];
+const app = new URL('darts.html', base).href;
+const media = new URL('media/', base).href;
+const manifest = new URL('manifest.json', base).href;
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
-  );
-  self.skipWaiting();
-});
+// Firebase SDK files
+const sdk = new Set([
+  'app',
+  'firestore'
+].map(name =>
+  'https://www.gstatic.com/firebasejs/9.23.0/firebase-' +
+  name + '-compat.js'
+));
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
+// Save successful responses to cache
+async function remember(key, response) {
+  if (
+    response.status !== 200 ||
+    response.redirected ||
+    /no-store/i.test(
+      response.headers.get('Cache-Control') || ''
     )
-  );
-  self.clients.claim();
+  ) return;
+
+  const cache = await caches.open(cacheName);
+  await cache.put(key, response.clone());
+}
+
+// INSTALL
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+
+    // Missing optional files won't prevent installation
+    await Promise.allSettled([
+      app,
+      manifest,
+      media + 'images/logo.png',
+      media + 'sounds/gameon.mp3',
+      ...sdk
+    ].map(async url => {
+      const res = await fetch(url, {
+        cache: 'no-cache'
+      });
+
+      await remember(url, res);
+    }));
+
+    await self.skipWaiting();
+
+  })());
 });
 
+// ACTIVATE
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+
+    await self.clients.claim();
+
+    // Remove the legacy V1 cache only when
+    // replacement HTML has been cached successfully
+    const cache = await caches.open(cacheName);
+
+    if (await cache.match(app)) {
+      await caches.delete('darts-marathon-v1');
+    }
+
+  })());
+});
+
+// NETWORK FIRST
+// Always attempt to retrieve the latest version.
+// Fall back to cache if the network is unavailable.
+
+async function networkFirst(req, key) {
+  let response;
+
+  try {
+    response = await fetch(req, {
+      cache: 'no-cache'
+    });
+  } catch {}
+
+  // Network failure or server error
+  if (!response || response.status >= 500) {
+    try {
+      const cache = await caches.open(cacheName);
+      const saved = await cache.match(key);
+
+      if (saved) return saved;
+    } catch {}
+
+    return response || Response.error();
+  }
+
+  // Update cached copy
+  try {
+    await remember(key, response);
+  } catch {}
+
+  return response;
+}
+
+// FETCH
 self.addEventListener('fetch', event => {
   const req = event.request;
 
-  // App shell for navigations
+  // Ignore non-GET requests and media range requests
+  if (
+    req.method !== 'GET' ||
+    req.headers.has('range')
+  ) return;
+
+  const url = new URL(req.url);
+
+  // Support spectator and scorer QR links
+  url.hash = '';
+
+  const key = url.href;
+
+  // App navigation
   if (req.mode === 'navigate') {
-    event.respondWith(
-      caches.match('./darts.html').then(resp => resp || fetch(req))
-    );
+    url.search = '';
+
+    if (url.href === app) {
+      event.respondWith(
+        networkFirst(req, app)
+      );
+    }
+
     return;
   }
 
-  // Cache-first for same-origin static assets
-  if (new URL(req.url).origin === self.location.origin) {
+  // Manifest, images, sounds and Firebase SDK
+  if (
+    key === manifest ||
+    key.startsWith(media) ||
+    sdk.has(key)
+  ) {
     event.respondWith(
-      caches.match(req).then(resp => resp || fetch(req))
+      networkFirst(req, key)
     );
-    return;
   }
 
-  // Let Firestore and other third-party requests go straight to network
+  // All other requests, including live Firestore
+  // communication, pass through untouched.
 });
