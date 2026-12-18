@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.14</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.15</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2424,6 +2424,27 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
  #tv.casting .tv-title button:not(#full){padding:8px 7px;font-size:12px;min-height:38px;flex:auto}
  #tv.casting:not(.clock2914) .tvHero>div:first-child{grid-column:1/-1}
 }
+</style><style>
+#choices15,#delete15{display:grid;gap:8px;margin:14px 0}
+#choices15 button{min-height:46px;text-align:left}
+#delete15 .row{padding:7px;background:var(--chip);border-radius:10px}
+#form15 input{width:100%;margin-bottom:10px}
+#tv:not(.casting) :is(#wall15,#layoutBtn15,#page15),#tv.casting .tv-grid,#tv.slide #page15,#page15[hidden]{display:none!important}
+#wall15{display:grid;align-items:start;gap:1.2vw}
+#wall15 table{margin:0;min-width:0;font-size:var(--sz);border-spacing:0 3px}
+#wall15 td,#wall15 th{white-space:nowrap;padding:0 .28em;width:1%;font-size:.8em}
+#wall15 th{position:sticky;top:0;z-index:1;background:var(--bg);height:max(30px,4vh);font-size:.68em}
+#wall15 .dm-sort{padding:3px 0;font-size:inherit}
+#wall15 td{height:calc(var(--rh) - 3px)}
+#wall15 td:nth-child(-n+3){font-size:1em}
+#wall15 td:first-child{min-width:1.95em}
+#wall15 :is(td,th):nth-child(2){width:auto}
+#wall15 td:nth-child(2){max-width:0}
+#wall15 .person{gap:.35em;font-weight:650}
+#wall15 .avatar{height:1.46em;width:1.46em;flex:none}
+#wall15 .name15{overflow:hidden;text-overflow:ellipsis}
+#page15{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-weight:bold;font-size:clamp(14px,1vw,32px)}
+#page15 button{padding:2px 14px;font-size:1.3em}
 </style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
@@ -2459,9 +2480,9 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <div class="scroll"><table><thead><tr id="inlineHead"></tr></thead><tbody id="ptable"></tbody></table></div>
 <p class="small empty">Add a player to start scoring.</p></div>
 </dialog>
-<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button type="button" id="stats2914" class="secondary" aria-pressed="false">Stats off</button><button type="button" id="clock2914" class="secondary" aria-pressed="false">Clock off</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div>
+<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button class="secondary" id="layoutBtn15">Layout</button><button type="button" id="stats2914" class="secondary" aria-pressed="false">Stats off</button><button type="button" id="clock2914" class="secondary" aria-pressed="false">Clock off</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div>
 <div class="tvHero"><div><small>Team score</small><div class="tv-score"></div></div><div class="tvDetail"><strong id="percentage"></strong><div id="tvpace"></div><small id="screenMeta"></small></div><div class="tvTime"><small id="screenCaption"></small><strong id="screenTime"></strong></div></div><div id="ticker"></div><div class="progress"><div></div></div><div class="small summary"></div>
-<div id="broadcast" hidden></div><div class="tv-grid-wrap"><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
+<div id="broadcast" hidden></div><div id="page15" hidden><button id="prev15" class="secondary" aria-label="Previous page">‹</button><span id="range15"></span><button id="next15" class="secondary" aria-label="Next page">›</button></div><div class="tv-grid-wrap"><div id="wall15"></div><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
 <section hidden id="preferences">
 <div class="row spread"><h2>Settings</h2></div>
 <div class="prefgrid">
@@ -2478,7 +2499,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2zM12 17v3m-5 0h10"/></svg>Spectator display</h3><label>Pace rotation on this display<select id="interval"><option value="0">Off · Standings only</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Event or sponsor name<input type="text" id="sponsor" maxlength="56" placeholder="Optional"></label><label>Amount raised (£)<input id="raised" type="number" min="0" step="0.01" placeholder="Optional"></label><small>For this display only. Updated manually.</small><button id="showNow">Launch show mode</button></div><div class="card sensitive"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Administration</h3><small>Score corrections, player removal and score resets. Captains only. Score changes, submitted visit undos, shared settings and permanent removal need the password.</small><button id="adminAccess" class="secondary">Captain controls</button></div>
 </div></section>
 <dialog id="undoCheck"><h2>Undo visit?</h2><p id="undoWho"></p><div id="undoThrows"></div><p class="small">A captain must approve changes to a submitted visit in a live event.</p><div class="row"><button class="secondary" data-close autofocus>Keep score</button><button class="warn" id="confirmUndo">Undo visit</button></div></dialog>
-<section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
+<section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><h3>Boards on this device</h3><div id="delete15"></div><small>Keep at least one board. Removing a board keeps all event scores.</small><hr><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
 <div class="card"><div class="row"><button id="add">Add player</button><button class="warn" id="reset">Reset all scores</button></div><label>Throw order (top throws first)</label><div id="order"></div></div></section>
 </main><footer><button data-page="scoring"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12 22 2 M17 7V3 M17 7H21"/></svg>Scoring</button><button data-page="tv"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 21V11H9V21 M9 21V4H15V21 M15 21V14H21V21 M2 21H22"/></svg>Leaderboard</button><button data-page="marathon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 17a10 10 0 1 1 18 0 M12 15l5-6 M5 20h14"/></svg>Marathon</button><button data-page="players"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 14q4 1 3 6"/></svg>Players</button><button data-page="preferences"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2 M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Settings</button><button id="mini299" hidden></button></footer>
 <dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus>
@@ -2488,10 +2509,15 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <div id="scanner293" hidden><video id="camera293" muted playsinline style="width:100%;max-height:30dvh"></video><button type="button" class="secondary" id="stop293">Stop camera</button></div></div><div class="row"><button id="goEvent">Join event</button><button type="button" id="backEvent" hidden class="secondary">Cancel</button><button type="button" class="secondary" id="practice">Try practice mode</button></div><p id="issue"></p></form></dialog>
 <dialog id="password"><form id="unlock"><h3>Captain password</h3><input type="password" id="pw" placeholder="Password" required><p id="bad"></p><div class="row"><button>Unlock</button><button type="button" class="secondary" data-close>Cancel</button></div></form></dialog>
 <dialog id="newPlayer"><form id="newForm"><h3>Add player</h3><label>Name</label><input id="name" placeholder="Player name" required maxlength="64"><label>Photo (recommended)</label><input type="file" accept="image/*" id="photo"><div id="preview" class="row"></div><p id="photoError"></p><div class="row"><button type="button" data-close class="secondary">Cancel</button><button id="addConfirm">Add player</button></div></form></dialog>
+<dialog id="display15"><div class="row spread"><h2>Show layout</h2><button data-close>Done</button></div>
+<label for="layout15">Player layout</label><select id="layout15"><option value="auto">Auto · fit players</option><option value="large">Large</option><option value="compact">Compact</option><option value="split">Split · two columns</option></select>
+<label for="flow15">When players overflow</label><select id="flow15"><option value="pages">Turn pages every 12 seconds</option><option value="scroll">Auto-scroll</option><option value="manual">Manual pages</option></select>
+<p class="small">Split uses one column on narrow screens to keep stats readable. Saved for this event on this device.</p></dialog>
 <dialog id="hub29" aria-labelledby="board295">
-<div class="row spread"><h2 id="board295"></h2><button data-close class="secondary">Done</button></div>
-<button id="new29">Select board</button>
-<button id="rename29" class="secondary">Rename board</button></dialog>
+<div class="row spread"><h2 id="board295">Select board</h2><button data-close class="secondary">Done</button></div>
+<small>Saved on this device for this event</small><div id="choices15"></div>
+<div class="row"><button id="new29">+ Add board</button><button id="rename29" class="secondary">Rename current</button></div>
+<form id="form15" hidden><label for="name15">Board name</label><input id="name15" maxlength="20" required><button id="accept15"></button><small id="error15" role="alert"></small></form></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row spread"><h2 id="boardTitle">Board players</h2><small id="boardTotal" aria-live="polite"></small></div>
 <small id="boardName"></small><p class="small">Tick players to include them. Use the arrows to set the throw order. Removing a player here keeps their scores.</p>
 <input id="findBoard" type="search" placeholder="Find a player…" aria-label="Find a board player">
@@ -2534,7 +2560,7 @@ let saved29=null,active29=null,started29=false,boardFilter=false,tabLost=false;
 const token29=Date.now()+'-'+Math.random();
 const key29=()=> 'dm_single291_'+code;
 const own29=()=> 'dm_scoring29_'+code;
-function reset29(){
+function reset29(){demoBoards15=[];
  saved29=active29=null;started29=tabLost=boardFilter=false
 }
 let players={},throwOrder=[],boardPlayers=[],goal=100000,showExtra=false,currentThrowerId='',actionStack=[],visit=[],mult=1,editing=false,practice=false,eventRef=null,code='',unsubscribe=null,ready=false;
@@ -2567,7 +2593,7 @@ function update(fields){
  const ref=eventRef;
  ref.update({...fields,updated:Date.now()}).catch(e=>{if(ref===eventRef)fail(e)});
 }
-function swapView(view){
+function swapView(view){if(view==='setup')list15();
  for(const id of ['setup','tv','scoring','players','marathon','preferences'])el(id).hidden=id!==view;
  all('footer button').forEach(b=>b.classList.toggle('selected',b.dataset.page===(view==='setup'?'preferences':view)));
  if(view!=='tv'&&showing)showMode(false);document.body.dataset.view=view;
@@ -3147,7 +3173,7 @@ function correct(id,add){
 }
 function renderStandings(){
  const arr=Object.entries(players).map(([id,p])=>({...p,id,score:p.score||0,darts:p.darts||0,tonPlus:p.tonPlus||0,oneEighties:p.oneEighties||0})).sort(dmRanks.compare);
- const previous=new Map(all('tbody tr').map(r=>[r.parentNode.id+r.dataset.id,r.getBoundingClientRect().top]));
+ const previous=new Map(all('tbody tr').filter(r=>!r.closest('#wall15')).map(r=>[r.parentNode.id+r.dataset.id,r.getBoundingClientRect().top]));
  const labels=['#','Name','Score','Darts','100+','180','Avg'];
  for(const tv of [false,true]){
  const head=tv?tvHeadRow:el('inlineHead'),body=tv?tvBody:ptable;
@@ -3162,7 +3188,7 @@ function renderStandings(){
  })
  }
  dmRanks.finish(arr);
- for(const r of all('tbody tr')){
+ for(const r of all('tbody tr')){if(r.closest('#wall15'))continue;
  const y=previous.get(r.parentNode.id+r.dataset.id),diff=y-r.getBoundingClientRect().top;
  if(r.offsetHeight&&Math.abs(diff)>20&&Math.abs(diff)<600&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.animate([{transform:'translateY('+diff+'px)'},{transform:'translateY(0)'}],{duration:380,easing:'ease-out'})
  }
@@ -3178,7 +3204,7 @@ function renderStandings(){
  }
  }
  }
- all('.empty').forEach(e=>e.hidden=!!arr.length);if(el('boardRanks').open)paint27()
+ all('.empty').forEach(e=>e.hidden=!!arr.length);if(el('boardRanks').open)paint27();if(showing)redraw15()
 }
 function render(){
  const pool=rosterIds(),sel=el('thrower');
@@ -3470,8 +3496,9 @@ el('auto').onclick=()=>{
  if(!scrollOn)wrap.scrollTop=0
 };
 setInterval(()=>{
+ if(showing&&(flow15.value!=='scroll'||document.querySelector('dialog[open]')))return;
  if(!scrollOn||el('tv').hidden||slide||wrap.scrollHeight<=wrap.clientHeight)return;
- wrap.scrollTo({top:wrap.scrollTop+wrap.clientHeight>=wrap.scrollHeight-2?0:wrap.scrollTop+Math.max(50,wrap.clientHeight-(wrap.querySelector('thead').offsetHeight+wrap.querySelector('tbody tr')?.offsetHeight||90)),behavior:'smooth'})
+ wrap.scrollTo({top:wrap.scrollTop+wrap.clientHeight>=wrap.scrollHeight-2?0:wrap.scrollTop+Math.max(50,wrap.clientHeight-(wrap.querySelector(showing?'#wall15 thead':'.tv-grid thead')?.offsetHeight+wrap.querySelector(showing?'#wall15 tbody tr':'.tv-grid tbody tr')?.offsetHeight||90)),behavior:'smooth'})
 },6500);
 
 setMult(1);renderVisit();render();badge('Cloud: not connected');
@@ -4414,9 +4441,10 @@ wake();prefLabels();upNext();
 
 
 function save29(){
- if(!active29||watchOnly||practice||tabLost||get(own29(),token29)!==token29)return;
+ if(!active29||watchOnly||tabLost||(!practice&&get(own29(),token29)!==token29))return;
  active29.ids=rosterIds();active29.all=!customBoard;active29.next='';
- save(key29(),active29)
+ const list=boards15();list[list.findIndex(x=>x.name===active29.name)]={...active29};store15(list);
+ if(!practice)save(key29(),active29)
 }
 function lose29(){
  if(!active29||practice||watchOnly||get(own29(),token29)===token29)return false;
@@ -4442,10 +4470,58 @@ function boot29(){
  active29=saved29={name:stationName,ids:rosterIds(),next:'',all:!customBoard};
  currentThrowerId='';visit=[];renderVisit()
 }
+let demoBoards15=[];
+function boards15(){
+ const list=practice?demoBoards15:get('dm_boards15_'+code,[]);
+ const current=active29||(!practice&&get(key29(),null));
+ if(current&&!list.some(p=>p.name===current.name))list.push({...current,all:current.all??!customBoard,ids:current.ids||[]});
+ return list
+}
+function store15(list){
+ if(practice)demoBoards15=list;else save('dm_boards15_'+code,list)
+}
+function list15(){
+ const picker=el('choices15'),setup=el('delete15');
+ picker.replaceChildren();setup.replaceChildren();
+ const list=boards15();
+ for(const item of list){
+  const here=active29?.name===item.name;
+  const b=button(item.name+(here?'  ✓':''),()=>choose15(item),here?'':'secondary');
+  b.setAttribute('aria-pressed',String(here));picker.append(b);
+  const row=elem('div','','row spread'),remove=button('Delete',()=>protect(()=>{
+    const fresh=boards15();
+    if(!active29||lose29()||fresh.length<=1)return;
+    const current=active29.name===item.name;
+    if(current&&!canMove29())return;
+    if(!confirm('Delete '+item.name+' and its saved line-up from this device?'+(current?' You will switch to '+fresh.find(x=>x.name!==item.name).name+'.':'')+' Event scores are kept.'))return;
+    const kept=fresh.filter(x=>x.name!==item.name);
+    store15(kept);
+    if(current)load15(kept[0]);
+    list15()
+  }),'warn');
+  remove.disabled=list.length<2||!active29;
+  row.append(elem('span',item.name+(here?' · Current':'')),remove);setup.append(row)
+ }
+}
+function load15(item){
+ stationName=item.name;customBoard=!item.all;
+ boardPlayers=(item.ids||[]).filter(id=>Object.hasOwn(players,id));
+ active29=saved29={name:stationName,ids:rosterIds(),next:'',all:!customBoard};
+ currentThrowerId='';actionStack=[];seenVisits=seenVisits.filter(v=>!v.local);visit=[];setMult(1);renderVisit();save29();render()
+}
+function choose15(item){
+ if(active29?.name===item.name){el('hub29').close();return}
+ if(!canMove29())return;
+ const owner=get(own29(),null);
+ if(!practice&&owner&&owner!==token29&&!confirm('Another tab may be scoring. Take over here?'))return;
+ if(!practice){save(own29(),token29);if(get(own29(),null)!==token29)return alert('Check browser storage.')}
+ tabLost=false;save29();load15(item);
+ el('hub29').close();swapView('scoring');
+ if(!rosterIds().length&&throwOrder.length)openBoard29()
+}
 function hub29(){
  if(!ready||watchOnly)return notice('Wait for the event to connect.');
- el('board295').textContent=active29?stationName:'Select board';
- el('rename29').hidden=!active29;
+ list15();el('rename29').hidden=!active29;el('form15').hidden=true;
  if(!el('hub29').open)el('hub29').showModal()
 }
 function canMove29(){
@@ -4453,31 +4529,28 @@ function canMove29(){
  if(!practice&&(!ready||el('live').textContent!=='Live'||!navigator.onLine)){alert('Wait until the event shows Live and scores are synced.');return false}
  return true
 }
-el('new29').onclick=()=>{
- if(!canMove29())return;
- const name=prompt('Enter board number or name','')?.trim().replace(/^([0-9]+)$/,'Board $1');
- if(!name)return;
- if(name.length>20)return alert('Use up to 20 characters.');
- if(active29&&name.toLowerCase()===stationName.toLowerCase()){el('hub29').close();return}
- const saved=practice?saved29:get(key29(),null);
- const previous=saved?.name?.toLowerCase()===name.toLowerCase()?saved:null;
- const owner=get(own29(),null);
- if(!practice&&owner&&owner!==token29&&!confirm('Another tab may be scoring. Take over here?'))return;
- if(!previous&&saved&&!confirm('Switch to '+name+' and choose a new line-up? Event scores are kept.'))return;
- if(!practice){save(own29(),token29);if(get(own29(),null)!==token29)return alert('Check browser storage.')}
- tabLost=false;stationName=name;customBoard=previous?.all!==true;boardPlayers=(previous?.ids||[]).filter(id=>Object.hasOwn(players,id));
- active29=saved29={name,ids:rosterIds(),next:'',all:!customBoard};
- currentThrowerId='';actionStack=[];seenVisits=seenVisits.filter(v=>!v.local);visit=[];setMult(1);renderVisit();save29();render();
- el('hub29').close();swapView('scoring');
- if(!rosterIds().length&&throwOrder.length)openBoard29()
-};
-el('rename29').onclick=()=>{
- if(!active29||lose29())return;
- const name=prompt('Rename this board and keep the line-up',stationName)?.trim();
- if(!name)return;
- if(name.length>20)return alert('Use up to 20 characters.');
- active29.name=stationName=name;save29();render();el('hub29').close()
-};
+function edit15(rename){
+ const form=el('form15'),input=el('name15');
+ if(!rename&&!canMove29())return;
+ const names=boards15().map(p=>p.name.toLowerCase());let i=1;
+ while(names.includes('board '+i))i++;
+ form.hidden=false;el('error15').textContent='';el('accept15').textContent=rename?'Save name':'Add & select';
+ input.value=rename?stationName:'Board '+i;input.focus();input.select();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const name=input.value.trim().replace(/^([0-9]+)$/,'Board $1');
+  const list=boards15();
+  if(!name||name.length>20||list.some(p=>p.name.toLowerCase()===name.toLowerCase()&&(!rename||p.name!==stationName))){
+   el('error15').textContent='Choose a unique board name of up to 20 characters.';return
+  }
+  if(rename){
+   if(!active29||lose29())return;
+   const target=list.find(p=>p.name===stationName);target.name=name;
+   active29.name=stationName=name;store15(list);save29();render();form.hidden=true;list15()
+  }else choose15({name,ids:[],all:false})
+ }
+}
+el('new29').onclick=()=>edit15(false);el('rename29').onclick=()=>edit15(true);
 el('station').onclick=el('boardSettings').onclick=hub29;
 el('manage').onclick=()=>{if(!active29)return hub29();openBoard29()};
 for(const id of ['everyone29','here29'])el(id).onclick=()=>{boardFilter=id==='here29';lineup()};
@@ -4492,7 +4565,7 @@ el('pause').onclick=()=>{
 };
 function slideState(){
  el('tv').classList.toggle('slide',slide&&showing);
- el('broadcast').hidden=!slide||!showing;dashboard()
+ el('broadcast').hidden=!slide||!showing;dashboard();redraw15()
 }
 const banner=elem('div','','banner');el('tv').querySelector('.tvHero').before(banner);
 function displayLabels(){
@@ -4526,7 +4599,68 @@ el('clock2914').onclick=()=>{
  setClock2914(on);save(pref23('clockVisible'),on);showTools();
  if(on&&!clockData)notice('No marathon clock set yet. It will appear when configured.')
 };
+const wall=el('wall15'),layout15=el('layout15'),flow15=el('flow15');
+let page15=0,pages15=1,frame15=0,lastStep15=0;
+function redraw15(){
+ cancelAnimationFrame(frame15);
+ frame15=requestAnimationFrame(paint15)
+}
+function paint15(){
+ if(!showing||slide||!wrap.clientWidth||!wrap.clientHeight)return;
+ const rows=Array.from(tvBody.rows),n=rows.length,w=wrap.clientWidth,h=wrap.clientHeight;
+ const mode=layout15.value,count=tvHeadRow.cells.length;
+ const wide=w>= (count>7?1560:count>=7?1190:920);
+ const split=n>1&&wide&&(mode==='split'||mode==='auto'&&n>14);
+ const cols=split?2:1,span=w/cols;
+ const maxRows=mode==='large'?7:mode==='compact'?18:split?10:14;
+ const cap=Math.max(1,Math.min(maxRows,Math.floor((h-35)/Math.max(33,innerHeight*(mode==='large'?.083:.043)))));
+ const per=cols*cap,scroll=flow15.value==='scroll';
+ pages15=scroll?1:Math.max(1,Math.ceil(n/per));page15=Math.min(page15,pages15-1);
+ const start=page15*per,end=scroll?n:Math.min(start+per,n);
+ const size=Math.ceil((end-start)/cols);
+ const height=Math.floor((h-Math.max(33,innerHeight*.045)-5)/Math.max(1,Math.min(cap,Math.ceil(n/cols))));
+ const big=el('tv').classList.contains('bigText');
+ const font=Math.max(15,Math.floor(Math.min(span/(count>7?39:count>=7?31:22),height*(big?.54:.47),innerHeight*(mode==='large'||big?.051:mode==='compact'?.03:.041))));
+ wall.style.setProperty('--sz',font+'px');
+ wall.style.setProperty('--rh',Math.max(32,Math.min(height,Math.floor(font*2.4)))+'px');
+ wall.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+ const parts=[];
+ for(let col=0;col<cols&&size;col++){
+  const table=elem('table'),head=table.createTHead(),body=table.createTBody();
+  const tr=tvHeadRow.cloneNode(true);tr.removeAttribute('id');head.append(tr);
+  Array.from(tr.cells).forEach((cell,i)=>{
+   const b=cell.querySelector('button');
+   if(b)b.onclick=()=>{page15=0;wrap.scrollTop=0;tvHeadRow.cells[i].querySelector('button').click()}
+  });
+  for(const source of rows.slice(start+col*size,Math.min(end,start+(col+1)*size))){
+   const r=source.cloneNode(true),who=r.cells[1].firstChild;
+   const name=who.lastChild.textContent;who.lastChild.replaceWith(elem('span',name,'name15'));who.title=name;
+   who.onclick=()=>profile(source.dataset.id);
+   who.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();who.click()}};
+   body.append(r)
+  }
+  parts.push(table)
+ }
+ wall.replaceChildren(...parts);
+ el('page15').hidden=pages15<2;
+ el('range15').textContent=(start+1)+'–'+end+' of '+n+' · '+(page15+1)+'/'+pages15;
+}
+function turn15(dir){
+ page15=(page15+dir+pages15)%pages15;lastStep15=Date.now();wrap.scrollTop=0;redraw15()
+}
+el('prev15').onclick=()=>turn15(-1);el('next15').onclick=()=>turn15(1);
+el('layoutBtn15').onclick=()=>el('display15').showModal();
+for(const ctl of [layout15,flow15])ctl.onchange=()=>{
+ save(pref23(ctl.id),ctl.value);page15=0;wrap.scrollTop=0;lastStep15=Date.now();redraw15()
+};
+if(window.ResizeObserver)new ResizeObserver(redraw15).observe(wrap);
+window.addEventListener('resize',redraw15);
+setInterval(()=>{
+ if(!showing||slide||document.hidden||document.querySelector('dialog[open]')||Date.now()-lastStep15<12000)return;
+ if(flow15.value==='pages'&&pages15>1)turn15(1)
+},500);
 function displayPrefs(){
+ layout15.value=get(pref23('layout15'),'auto');flow15.value=get(pref23('flow15'),'pages');
  setClock2914(get(pref23('clockVisible'),false));
  teamPace(get(pref23('pace'),true));
 for(const [id,fallback] of [['interval','0'],['sponsor',''],['raised','']]){
@@ -4536,7 +4670,7 @@ for(const [id,fallback] of [['interval','0'],['sponsor',''],['raised','']]){
 displayLabels();}
 displayPrefs();
 function showMode(on){
- showing=on;syncStats2914();showTools();
+ page15=0;lastStep15=Date.now();wrap.scrollTop=0;wall.replaceChildren();showing=on;syncStats2914();showTools();
  const sec=+el('interval').value;
  el('paceTV').textContent=sec?'Pace · '+sec+'s':'Pace off';
  el('paceTV').setAttribute('aria-pressed',String(!!sec));
