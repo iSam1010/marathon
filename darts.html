@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.1</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2420,7 +2420,9 @@ html:fullscreen{overflow:auto}
 <div id="actions29"><button id="line29">Board players &amp; order</button>
 <div class="pair29"><button id="rename29" class="secondary">Rename</button><button id="lock29" class="secondary"></button></div>
 <button class="secondary" id="release29">Release this device</button></div>
-<button id="resume29"></button><button id="new29">Assign board</button>
+<button id="resume29"></button><label for="pick292">Board on this device</label>
+<select id="pick292"><option value="">Select a board…</option><option>Board 1</option><option>Board 2</option><option>Board 3</option><option>Board 4</option><option>Board 5</option><option>Board 6</option><option>Board 7</option><option>Board 8</option><option>Board 9</option><option>Board 10</option><option>Board 11</option><option>Board 12</option><option value="custom">Other number or name…</option></select>
+<button id="new29" disabled>Use board</button><button class="secondary" id="exit292">Leave event</button>
 <small id="note29"></small></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row spread"><h2 id="boardTitle">Board players</h2><small id="boardTotal" aria-live="polite"></small></div>
 <small id="boardName"></small><p class="small">Tick to join, untick to leave. Scores stay in the event. Arrows change the throw order on this device only.</p>
@@ -4213,7 +4215,7 @@ function lose29(){
  active29=null;tabLost=true;stationName='Unassigned';boardPlayers=[];customBoard=true;currentThrowerId='';
  visit=[];actionStack=[];setMult(1);renderVisit();render();
  for(const id of ['board','hub29','undoCheck'])if(el(id).open)el(id).close();
- notice('Scoring stopped. Another tab took over this event.');return true
+ hub29();notice('Scoring stopped. Another tab took over this event.');return true
 }
 window.addEventListener('storage',e=>{if(e.key===own29())lose29()});
 window.addEventListener('pageshow',lose29);
@@ -4229,6 +4231,13 @@ function boot29(){
  stationName='Unassigned';customBoard=true;boardPlayers=[];currentThrowerId='';
  queueMicrotask(()=>{if(ready&&!watchOnly)hub29()})
 }
+el('hub29').addEventListener('cancel',e=>{if(!active29)e.preventDefault()});
+el('exit292').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
+el('pick292').onchange=()=>{
+ const v=el('pick292').value;
+ el('new29').disabled=!v;
+ el('new29').textContent=v==='custom'?'Enter board name':v?'Use '+v:'Use board'
+};
 function hub29(){
  if(!ready||watchOnly)return notice('Wait for the event to connect.');
  if(!practice)saved29=get(key29(),false);
@@ -4239,8 +4248,12 @@ function hub29(){
  el('hint29').textContent=active29?'Use Skip for a missed turn. Change the line-up here when someone joins or leaves.':'One scorer per board. Check the other device has stopped before starting.';
  el('resume29').hidden=!!active29||!saved29;
  el('resume29').textContent=saved29?'Resume '+saved29.name:'Resume';
- el('new29').textContent=active29||saved29?'Assign a different board':'Assign board';
- el('new29').className=active29||saved29?'secondary':'';
+ panel.querySelector('h2').textContent=active29?'Board management':'Select your board';
+ panel.querySelector('[data-close]').hidden=!active29;
+ el('exit292').hidden=!!active29;
+ el('pick292').value='';
+ for(const opt of el('pick292').options)opt.disabled=!!saved29&&opt.textContent.toLowerCase()===saved29.name.toLowerCase();
+ el('pick292').onchange();
  el('note29').textContent=active29?'Renaming keeps the line-up. Reassigning or releasing clears it on this device. Event scores stay saved.':'This browser remembers one board per event. It cannot detect scorers on other devices.';
  if(!panel.open)panel.showModal()
 }
@@ -4250,13 +4263,13 @@ function canMove29(){
  return true
 }
 function activate29(resume){
- if(!canMove29())return;
- protect(()=>{
+
+
  if(!canMove29())return;
  let p=practice?saved29:get(key29(),false);
  if(resume&&!p)return hub29();
  if(!resume){
- const name=prompt('Board name on this device',active29||p?'':'Board 1')?.trim();
+ const choice=el('pick292').value; const name=choice==='custom'?prompt('Board name on this device','')?.trim():choice;
  if(!name)return;
  if(name.length>20)return alert('Use up to 20 characters.');
  if(p&&p.name.toLowerCase()===name.toLowerCase())return alert('Use Resume to keep the saved line-up or enter a different board name.');
@@ -4274,7 +4287,7 @@ function activate29(resume){
  el('hub29').close();swapView('scoring');
  if(!boardPlayers.length&&throwOrder.length&&!p.locked)openBoard29();
  else notice('Scoring on '+stationName)
- })
+
 }
 el('new29').onclick=()=>activate29(false);
 el('resume29').onclick=()=>activate29(true);
@@ -4290,7 +4303,7 @@ el('release29').onclick=()=>protect(()=>{
  if(!active29||lose29()||!canMove29()||!confirm('Stop scoring and forget '+stationName+' and its line-up on this device? Event scores are kept.'))return;
  if(!practice){save(key29(),false);save(own29(),null)}
  active29=saved29=null;stationName='Unassigned';boardPlayers=[];customBoard=true;currentThrowerId='';actionStack=[];visit=[];setMult(1);
- el('hub29').close();renderVisit();render();swapView('tv');notice('Released. This device is no longer scoring.')
+ el('hub29').close();renderVisit();render();swapView('tv');hub29();notice('Released. This device is no longer scoring.')
 });
 el('line29').onclick=()=>{el('hub29').close();el('manage').click()};
 el('station').onclick=el('boardSettings').onclick=hub29;
