@@ -1,11 +1,11 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.9</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.11</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Darts Marathon">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="media/icons/icon-1024.png">
@@ -2369,6 +2369,15 @@ html:fullscreen{overflow:auto}
  body[data-view=scoring] #mini299:not([hidden]){display:grid;place-items:center;color:var(--blue);padding:0;flex:0 0 38px}
  #mini299 svg{width:21px;height:21px}
 }
+</style><style>
+@supports (-webkit-touch-callout:none){
+ header{background-color:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
+ @media(min-width:600px){
+  header img{height:42px;width:auto;max-height:42px;object-fit:contain}
+  header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  html[data-theme=dark] header img.mask2910{filter:none;background:#fff;object-position:200vw 0;-webkit-mask: url("media/images/logo.png") center/contain no-repeat;mask:url("media/images/logo.png") center/contain no-repeat}
+ }
+}
 </style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
@@ -3493,7 +3502,7 @@ function dmMountBoard(){
   scope.append(zoom.canvas,caption);lens.remove();document.body.append(scope);
   const enabled=el('lens296'),scale=el('scale296'),buzz=el('buzz296');
   enabled.value=get('dm_position298',get('dm_scope296',true)?'float':'off');
-  scale.value=get('dm_scale296','3');buzz.checked=get('dm_buzz296',false);
+  scale.value=get('dm_scale296','2');buzz.checked=get('dm_buzz296',false);
   el('buzzLabel296').hidden=typeof navigator.vibrate!=='function';
   function preferences(){
     scope.classList.toggle('right',enabled.value==='right');
@@ -4476,7 +4485,7 @@ el('paceTV').onclick=()=>{
  sel.value=+sel.value?'0':get(pref23('lastInterval'),'20');sel.onchange()
 };
 el('cast').onclick=()=>showMode(!showing);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showing&&!watchOnly&&!document.fullscreenElement&&!document.querySelector('dialog[open]'))showMode(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showing&&!watchOnly&&!fullElement2910()&&!document.querySelector('dialog[open]'))showMode(false)});
 let quietTimer;
 function showTools(){
  el('tv').classList.remove('quiet');
@@ -4563,21 +4572,57 @@ if(window.ResizeObserver){
 }
 window.addEventListener('resize',fit27);requestAnimationFrame(fit27);
 
+const ipad2910=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const logo2910=document.querySelector('header img');
+if(ipad2910&&CSS.supports('-webkit-mask-image','url("media/images/logo.png")')){
+ const useLogo=()=>{if(logo2910.naturalWidth)logo2910.classList.add('mask2910')};
+ logo2910.addEventListener('load',useLogo);useLogo()
+}
+function fullElement2910(){
+ return document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||document.webkitIsFullScreen
+}
+function methods2910(){
+ const root=document.documentElement;
+ const normal=typeof root.requestFullscreen==='function'&&typeof document.exitFullscreen==='function';
+ const webkit=root.webkitRequestFullscreen||root.webkitRequestFullScreen;
+ const exit=document.webkitExitFullscreen||document.webkitCancelFullScreen;
+ const apple=typeof webkit==='function'&&typeof exit==='function';
+ if(normal&&document.fullscreenEnabled!==false)return [root.requestFullscreen,document.exitFullscreen];
+ if(apple&&document.webkitFullscreenEnabled!==false)return [webkit,exit];
+ return []
+}
 function syncFull(){
- const active=!!document.fullscreenElement;
+ const active=!!fullElement2910();
  for(const id of ['appFull','full','mini299']){
- const btn=el(id);btn.hidden=!document.fullscreenEnabled||(!active&&matchMedia('(display-mode: fullscreen)').matches);
+ const btn=el(id);btn.hidden=!active&&!ipad2910&&(!methods2910().length||matchMedia('(display-mode: fullscreen)').matches);
+ btn.setAttribute('aria-pressed',String(active));
  btn.title=active?'Exit full screen':'Enter full screen';
  btn.setAttribute('aria-label',btn.title);
  const path=active?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6';
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>' 
  }
 }
+function unavailable2910(){
+ if(ipad2910)alert(navigator.standalone||matchMedia('(display-mode: standalone)').matches?
+ 'iPadOS hasn’t allowed full screen from the Home Screen app. Try opening this page in Safari and tapping full screen there.':
+ 'Full screen is unavailable in this window. Try opening the app in its own Safari tab on the iPad.');
+ else notice('Full screen unavailable')
+}
 el('mini299').onclick=el('appFull').onclick=el('full').onclick=async()=>{
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:"hide"})}
- catch{notice('Full screen unavailable')}
+ const [enter,leave]=methods2910();
+ try{
+  if(fullElement2910()){
+   const exit=document.fullscreenElement?document.exitFullscreen:document.webkitExitFullscreen||document.webkitCancelFullScreen||leave;
+   await exit.call(document)
+  }else if(enter){
+   if(ipad2910||enter!==document.documentElement.requestFullscreen)await enter.call(document.documentElement);
+   else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+  }else unavailable2910()
+ }catch{unavailable2910()}
+ syncFull()
 };
-document.addEventListener('fullscreenchange',()=>{syncFull();showTools()});syncFull();
+for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,()=>{syncFull();showTools()});
+window.addEventListener('pageshow',syncFull);window.addEventListener('resize',syncFull);syncFull();
 swapView('scoring');eventMode(false);el('start').showModal();watchStart();
 </script></body></html>
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
