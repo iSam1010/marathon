@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.9.8</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.9</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2307,8 +2307,8 @@ return qrcode;
 #tv:not(.casting) #paceTV,#tv:not(.casting) #full{display:none}
 html:fullscreen{overflow:auto}
 @media(max-width:620px){#tv.casting .tv-title{flex-wrap:wrap;gap:6px}#tv.casting .tv-title button{font-size:12px;padding:8px}}
-#preferences #appFull,#tv.casting #full{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:13px;color:var(--blue);flex:none;box-shadow:none}
-#preferences #appFull[hidden],#tv #full[hidden]{display:none!important}
+#live299 #appFull,#tv.casting #full{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:13px;color:var(--blue);flex:none;box-shadow:none}
+#live299 #appFull[hidden],#tv #full[hidden]{display:none!important}
 #tv.casting #full{width:clamp(44px,3vw,115px);height:clamp(44px,3vw,115px)}
 #appFull svg,#full svg{width:52%;height:52%}
 #preferences .prefgrid{margin-top:9px;gap:10px;align-items:start}
@@ -2358,9 +2358,20 @@ html:fullscreen{overflow:auto}
 #boardFoot #save{flex:1.5}
 @media(max-width:360px){#board{padding:10px}.member26 .avatar{display:none}#boardTools button{font-size:12px}}
 </style><style>#start{max-height:94dvh;overflow:auto}#start [hidden]{display:none!important}#admin293{margin:10px 0;width:100%}#scanOptions293 button{flex:1}</style>
-<script defer src="./jsQR.js?v=295"></script></head>
+<script defer src="./jsQR.js?v=295"></script><style>
+#live299{display:flex;align-items:center;gap:6px;min-width:0}
+#live299 #appFull{width:40px;height:40px;background:var(--card);border:1px solid var(--border)}
+#live299 #live{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#mini299{display:none}
+@media(max-width:400px){#live299{gap:3px}#live299 #live{padding:4px;font-size:10px}#live299 #live:before{margin-right:3px}}
+@media(max-width:345px){#live299 #appFull{width:33px;height:34px}#live299 #live:before{display:none}}
+@media(orientation:landscape) and (max-height:580px),(orientation:portrait) and (max-height:665px){
+ body[data-view=scoring] #mini299:not([hidden]){display:grid;place-items:center;color:var(--blue);padding:0;flex:0 0 38px}
+ #mini299 svg{width:21px;height:21px}
+}
+</style></head>
 <body>
-<header><small id="live">Connecting</small><button id="menu" class="secondary" aria-label="Menu">☰</button>
+<header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
 <button id="station" class="secondary" title="Select or rename board">Board 1</button>
 <nav hidden><button id="timing">Marathon clock</button><button data-view="scoring">Scoring</button><button data-view="tv">Leaderboard</button><button class="secondary" id="settings">⚙　Setup</button><button class="secondary" id="refresh">↻　Refresh</button><button class="secondary" id="voice"></button><button class="secondary" id="theme">Light mode</button></nav></header>
@@ -2397,7 +2408,7 @@ html:fullscreen{overflow:auto}
 <div class="tvHero"><div><small>Team score</small><div class="tv-score"></div></div><div class="tvDetail"><strong id="percentage"></strong><div id="tvpace"></div><small id="screenMeta"></small></div><div class="tvTime"><small id="screenCaption"></small><strong id="screenTime"></strong></div></div><div id="ticker"></div><div class="progress"><div></div></div><div class="small summary"></div>
 <div id="broadcast" hidden></div><div class="tv-grid-wrap"><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
 <section hidden id="preferences">
-<div class="row spread"><h2>Settings</h2><button class="secondary" id="appFull" hidden></button></div>
+<div class="row spread"><h2>Settings</h2></div>
 <div class="prefgrid">
 <div class="card"><div class="eventHead"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Event</h3><small class="badge" role="status"></small></div><div class="row"><button id="changeEvent">Switch event</button><button id="copyCode" class="secondary">Copy code</button></div><button class="secondary" id="share">Share links &amp; QR codes</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h6m-3 0v3m6 2 2-2M12 13l3-4M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Marathon</h3><div class="row spread"><b id="goalLabel"></b><button id="targetBtn" class="secondary">Edit target</button></div><small id="clockLabel"></small><div id="timeSlot"></div><label class="paceOption"><input type="checkbox" role="switch" id="paceSetting"> Show team pace and forecast</label><small>Marathon tab on this device</small></div>
@@ -2414,7 +2425,7 @@ html:fullscreen{overflow:auto}
 <dialog id="undoCheck"><h2>Undo visit?</h2><p id="undoWho"></p><div id="undoThrows"></div><p class="small">A captain must approve changes to a submitted visit in a live event.</p><div class="row"><button class="secondary" data-close autofocus>Keep score</button><button class="warn" id="confirmUndo">Undo visit</button></div></dialog>
 <section hidden id="setup" class="grid"><div class="card"><h2>Administration</h2><small class="badge"></small><input id="code" hidden><div class="row" style="margin:12px 0"><button class="secondary" data-view="preferences">Close administration</button><button id="adjust">Correct scores</button></div><label>Team target</label><input id="goal" type="number" min="1"><div class="progress"><div></div></div><div class="small summary"></div></div>
 <div class="card"><div class="row"><button id="add">Add player</button><button class="warn" id="reset">Reset all scores</button></div><label>Throw order (top throws first)</label><div id="order"></div></div></section>
-</main><footer><button data-page="scoring"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12 22 2 M17 7V3 M17 7H21"/></svg>Scoring</button><button data-page="tv"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 21V11H9V21 M9 21V4H15V21 M15 21V14H21V21 M2 21H22"/></svg>Leaderboard</button><button data-page="marathon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 17a10 10 0 1 1 18 0 M12 15l5-6 M5 20h14"/></svg>Marathon</button><button data-page="players"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 14q4 1 3 6"/></svg>Players</button><button data-page="preferences"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2 M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Settings</button></footer>
+</main><footer><button data-page="scoring"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12 22 2 M17 7V3 M17 7H21"/></svg>Scoring</button><button data-page="tv"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 21V11H9V21 M9 21V4H15V21 M15 21V14H21V21 M2 21H22"/></svg>Leaderboard</button><button data-page="marathon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 17a10 10 0 1 1 18 0 M12 15l5-6 M5 20h14"/></svg>Marathon</button><button data-page="players"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 14q4 1 3 6"/></svg>Players</button><button data-page="preferences"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2 2 M16.4 16.4l2 2 M5.6 18.4l2-2 M16.4 7.6l2-2 M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Settings</button><button id="mini299" hidden></button></footer>
 <dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus>
 <input type="password" id="admin293" autocomplete="off" placeholder="Admin password" aria-label="Admin password" hidden>
 <div id="scanOptions293" style="margin:12px 0"><div class="row"><button type="button" class="secondary" id="scan293">Scan QR code</button><button class="secondary" type="button" id="image293">Choose QR image</button></div>
@@ -3504,8 +3515,10 @@ function dmMountBoard(){
       const mid=(18*dmSectors.indexOf(hit.base)-90)*rad;
       g.arc(0,0,outer,mid-9*rad,mid+9*rad);g.arc(0,0,inner,mid+9*rad,mid-9*rad,true);g.closePath()
     }
-    g.lineJoin='round';g.strokeStyle='#08112385';g.lineWidth=unit*2.65;g.stroke();
-    g.strokeStyle='#fff';g.lineWidth=unit*1.65;g.stroke();g.restore()
+    const magnified=g===zoom;
+    if(magnified){g.fillStyle='rgba(255,219,100,.14)';g.fill('evenodd')}
+    g.lineJoin='round';g.strokeStyle='#08112385';g.lineWidth=unit*(magnified?3.65:2.65);g.stroke();
+    g.strokeStyle=magnified?'#fff5cf':'#fff';g.lineWidth=unit*(magnified?2.55:1.65);g.stroke();g.restore()
   }
   function follow(e){
     const w=scope.offsetWidth,gap=Math.min(46,w*.27);
@@ -4552,16 +4565,16 @@ window.addEventListener('resize',fit27);requestAnimationFrame(fit27);
 
 function syncFull(){
  const active=!!document.fullscreenElement;
- for(const id of ['appFull','full']){
- const btn=el(id);btn.hidden=!document.fullscreenEnabled;
+ for(const id of ['appFull','full','mini299']){
+ const btn=el(id);btn.hidden=!document.fullscreenEnabled||(!active&&matchMedia('(display-mode: fullscreen)').matches);
  btn.title=active?'Exit full screen':'Enter full screen';
  btn.setAttribute('aria-label',btn.title);
  const path=active?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6';
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>' 
  }
 }
-el('appFull').onclick=el('full').onclick=async()=>{
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+el('mini299').onclick=el('appFull').onclick=el('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen({navigationUI:"hide"})}
  catch{notice('Full screen unavailable')}
 };
 document.addEventListener('fullscreenchange',()=>{syncFull();showTools()});syncFull();
