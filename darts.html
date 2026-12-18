@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V2.8</title>
+<meta charset="utf-8"><title>Darts Marathon V2.9.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2361,10 +2361,10 @@ html:fullscreen{overflow:auto}
 <body>
 <header><small id="live">Connecting</small><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
-<button id="station" class="secondary" title="Board settings">Board 1</button>
+<button id="station" class="secondary" title="Board management">Board 1</button>
 <nav hidden><button id="timing">Marathon clock</button><button data-view="scoring">Scoring</button><button data-view="tv">Leaderboard</button><button class="secondary" id="settings">⚙　Setup</button><button class="secondary" id="refresh">↻　Refresh</button><button class="secondary" id="voice"></button><button class="secondary" id="theme">Light mode</button></nav></header>
 <main>
-<section id="players" hidden class="card"><div class="row spread"><h2>Players</h2><button id="quick">+ Add player</button></div><div class="row spread"><small id="count"></small><button id="manage" class="secondary">Board players</button></div><input id="filterPeople" placeholder="Find a player…" aria-label="Find a player"><p class="small" id="breakHelp">Tap a name for stats. Use Board players to change the line-up without losing scores. Skip misses just one turn.</p><div id="lineup"></div></section>
+<section id="players" hidden class="card"><div class="row spread"><h2>Players</h2><button id="quick">+ Add player</button></div><small id="count"></small><input id="filterPeople" placeholder="Find a player…" aria-label="Find a player"><div class="pair29"><button class="secondary" id="everyone29">All players</button><button class="secondary" id="here29">This board</button></div><button hidden id="manage">Board players</button><div id="lineup"></div></section>
 <section id="marathon" hidden><div class="hero card"><div><small>Team challenge</small><h1 id="team"></h1><p id="remain"></p><small id="clockStatus" role="status"></small><button id="clockBtn">Set clock</button> <button id="pause" class="secondary">Pause clock</button></div><div id="gauge"><strong id="pct"></strong></div></div><label class="paceOption"><input type="checkbox" role="switch" id="paceHere"> Show team pace and forecast</label><div class="card" id="paceCard"><div class="row spread"><h3>Team pace</h3></div><b id="gap"></b><div class="paceTrack"><i id="actual"></i><i id="expected"></i></div><div class="row spread small"><span id="actualLabel"></span><span id="expectedLabel"></span></div><small id="observed"></small><canvas width="1200" height="225" id="chart" aria-label="Observed points and scheduled progress"></canvas></div><div id="metrics"></div><div class="card"><h2>Recent high scores</h2><small>100+ visits seen on this device since joining</small><div id="highs"></div></div></section>
 <dialog id="clock"><form id="clockForm"><h2>Marathon clock</h2><p class="small"><span id="clockHint"></span></p><label id="shareLine"><input type="checkbox" id="shareClock"> Share this clock with the whole event</label><label>Start time<input type="datetime-local" required id="when"></label><label>Duration in hours<input type="number" step=".25" min=".25" max="168" required id="hours" value="12"></label><div class="row"><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="secondary" id="now">Start now</button><button>Save</button></div></form></dialog>
 <section id="scoring" class="grid">
@@ -2401,7 +2401,7 @@ html:fullscreen{overflow:auto}
 <div class="card"><div class="eventHead"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Event</h3><small class="badge" role="status"></small></div><div class="row"><button id="changeEvent">Switch event</button><button id="copyCode" class="secondary">Copy code</button></div><button class="secondary" id="share">Share links &amp; QR codes</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2h6m-3 0v3m6 2 2-2M12 13l3-4M20 13a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Marathon</h3><div class="row spread"><b id="goalLabel"></b><button id="targetBtn" class="secondary">Edit target</button></div><small id="clockLabel"></small><div id="timeSlot"></div><label class="paceOption"><input type="checkbox" role="switch" id="paceSetting"> Show team pace and forecast</label><small>Marathon tab on this device</small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20v-1a7 5 0 0 1 14 0v1M17 4q6 4 0 8m2 3q3 1 3 5"/></svg>Players</h3><small id="rosterLabel"></small><div class="row"><button id="addHere">Add player</button><button class="secondary" id="chooseHere">Board players</button></div><button class="secondary" id="peopleHere">Photos, names &amp; throw order</button></div>
-<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20H6zM10 19h4"/></svg>This device</h3><button class="secondary" id="boardSettings">Board name &amp; players</button><label for="inputMode">Scoring preference</label><select id="inputMode"><option value="board">Dartboard</option><option value="keys">Keypad</option></select><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
+<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20H6zM10 19h4"/></svg>This device</h3><button class="secondary" id="boardSettings">Board management</button><label for="inputMode">Scoring preference</label><select id="inputMode"><option value="board">Dartboard</option><option value="keys">Keypad</option></select><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M12 3v18M15 7v10m3-7v4"/></svg>Appearance</h3><label><input type="checkbox" id="splitStats"> Show visits and team share in detailed tables</label><div id="themeSlot"></div><button class="secondary" id="large">Large leaderboard text</button><button class="secondary" data-view="tv">Open leaderboard</button></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Audio</h3><div id="voiceSlot"></div><button class="secondary" id="taps"></button><button class="secondary" id="testAudio">Test score call · 180</button><small id="audioHint"></small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2zM12 17v3m-5 0h10"/></svg>Spectator display</h3><label>Pace rotation on this display<select id="interval"><option value="0">Off · Standings only</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Event or sponsor name<input type="text" id="sponsor" maxlength="56" placeholder="Optional"></label><label>Amount raised (£)<input id="raised" type="number" min="0" step="0.01" placeholder="Optional"></label><small>For this display only. Updated manually.</small><button id="showNow">Launch show mode</button></div><div class="card sensitive"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Administration</h3><small>Score corrections, player removal and score resets. Captains only. Score changes, submitted visit undos, shared settings and permanent removal need the password.</small><button id="adminAccess" class="secondary">Captain controls</button></div>
@@ -2413,9 +2413,17 @@ html:fullscreen{overflow:auto}
 <dialog id="start"><form id="joinForm"><div class="joinLogo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></div><div class="joinTabs"><button type="button" id="existing">Join event</button><button type="button" id="fresh">Create event</button></div><h2 id="joinTitle">Join an event</h2><p class="small" id="joinHelp">Enter the code from your organiser.</p><input placeholder="Enter an event code…" id="startCode" required autofocus><div class="row"><button id="goEvent">Join event</button><button type="button" id="backEvent" hidden class="secondary">Cancel</button><button type="button" class="secondary" id="practice">Try practice mode</button></div><p id="issue"></p></form></dialog>
 <dialog id="password"><form id="unlock"><h3>Captain password</h3><input type="password" id="pw" placeholder="Password" required><p id="bad"></p><div class="row"><button>Unlock</button><button type="button" class="secondary" data-close>Cancel</button></div></form></dialog>
 <dialog id="newPlayer"><form id="newForm"><h3>Add player</h3><label>Name</label><input id="name" placeholder="Player name" required maxlength="64"><label>Photo (recommended)</label><input type="file" accept="image/*" id="photo"><div id="preview" class="row"></div><p id="photoError"></p><div class="row"><button type="button" data-close class="secondary">Cancel</button><button id="addConfirm">Add player</button></div></form></dialog>
+<dialog id="hub29" aria-label="Board management">
+<div class="row spread"><h2>Board management</h2><button data-close class="secondary">Done</button></div>
+<small>THIS DEVICE</small><h3 id="active29"></h3>
+<p id="hint29" class="small"></p>
+<div id="actions29"><button id="line29">Board players &amp; order</button>
+<div class="pair29"><button id="rename29" class="secondary">Rename</button><button id="lock29" class="secondary"></button></div>
+<button class="secondary" id="release29">Release this device</button></div>
+<button id="resume29"></button><button id="new29">Assign board</button>
+<small id="note29"></small></dialog>
 <dialog id="board" aria-labelledby="boardTitle"><div class="row spread"><h2 id="boardTitle">Board players</h2><small id="boardTotal" aria-live="polite"></small></div>
-<label>Board name on this device<input type="text" id="boardName" maxlength="20" placeholder="Board 1"></label>
-<p class="small">Tick to join, untick to leave. Scores stay in the event. Arrows change the throw order on this device only.</p>
+<small id="boardName"></small><p class="small">Tick to join, untick to leave. Scores stay in the event. Arrows change the throw order on this device only.</p>
 <input id="findBoard" type="search" placeholder="Find a player…" aria-label="Find a board player">
 <div class="row" id="boardTools"><button id="all26" autofocus class="secondary">Select all</button><button class="secondary" id="clear">Clear all</button><button class="secondary" id="default26">Event order</button></div>
 <div id="boardList"></div><small id="boardNote" role="status"></small>
@@ -2452,6 +2460,13 @@ function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{notice('Device storage full. Check cloud sync.')}}
 let timer;
 function notice(msg){el('notice').textContent=msg;el('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>el('notice').hidden=true,3600)}
+let saved29=null,active29=null,started29=false,boardFilter=false,tabLost=false;
+const token29=Date.now()+'-'+Math.random();
+const key29=()=> 'dm_single291_'+code;
+const own29=()=> 'dm_scoring29_'+code;
+function reset29(){
+ saved29=active29=null;started29=tabLost=boardFilter=false
+}
 let players={},throwOrder=[],boardPlayers=[],goal=100000,showExtra=false,currentThrowerId='',actionStack=[],visit=[],mult=1,editing=false,practice=false,eventRef=null,code='',unsubscribe=null,ready=false;
 // Until this device saves a selection, follow the event's default order.
 let customBoard=false,legacyBreak=[];
@@ -2470,7 +2485,7 @@ const boardKey=()=> 'dm_board_players_v1_'+code;
 function persist(){
  if(practice||!code||!ready)return;
  save(baseKey(),{players,throwOrder,goal,showExtra,currentIndex:0,actionStack,currentThrowerId});
- if(customBoard)save(localBoardKey(),boardPlayers);
+ save29();
 }
 function badge(text,colour='var(--green)'){
  el('live').textContent=practice?'Practice':text.includes('Synced')?'Live':text.includes('Saving')?'Saving':text.includes('error')?'Error':'Waiting';
@@ -2632,18 +2647,18 @@ function enter(id,offline=false){
  el('issue').textContent=msg;notice(msg);return}
  endClock();if(unsubscribe)unsubscribe();
  resetScreen();customBoard=false;legacyBreak=[];
- unsubscribe=null;eventRef=null;practice=offline;code=id;displayPrefs();stationName=get('dm_station_'+(practice?'practice':code),'Board 1');recent=[];clockData=practice?{start:Date.now()-7800000,hours:12}:get('dm_clock_'+code,null);ready=false;editing=false;el('edit').textContent='Edit';
+ unsubscribe=null;eventRef=null;practice=offline;code=id;reset29();displayPrefs();stationName=get('dm_station_'+(practice?'practice':code),'Board 1');recent=[];clockData=practice?{start:Date.now()-7800000,hours:12}:get('dm_clock_'+code,null);ready=false;editing=false;el('edit').textContent='Edit';
  players={};throwOrder=[];boardPlayers=[];currentThrowerId='';actionStack=[];goal=100000;showExtra=false;
  visit=[];setMult(1);renderVisit();el('start').close();el('backEvent').hidden=false;el('code').value=id;swapView('scoring');render();
  if(practice){
  ['Sam','Alex','Jo','Chris','Charlie','Morgan'].forEach((name,i)=>{
  const [score,darts,tonPlus,oneEighties]=[[4260,228,8,1],[3890,180,10,2],[3472,213,5,0],[3240,162,8,1],[2776,150,4,0],[2400,144,2,0]][i];
  players['p'+i]={name,score,darts,tonPlus,oneEighties,photo:null};throwOrder.push('p'+i)});
- ready=true;showExtra=true;currentThrowerId='p0';badge('Practice · Sample scores · No cloud writes');render();return;
+ active29={name:stationName,ids:throwOrder.slice(),next:'p0',locked:false};ready=true;showExtra=true;currentThrowerId='p0';badge('Practice · Sample scores · No cloud writes');render();return;
  }
  badge('Connecting · '+id,'#eab308');
  const cache=get(baseKey(),{});
- loadBoard();actionStack=[]; // Only this tab’s successful session can supply undo candidates
+ if(!watchOnly)loadBoard();actionStack=[]; // Only this tab’s successful session can supply undo candidates
  try{
  const db=firebase.firestore(),ref=db.collection('events').doc(id);
  eventRef=ref;startClock(ref);
@@ -2677,8 +2692,9 @@ function enter(id,offline=false){
  boardPlayers=throwOrder.filter(x=>(!boardPlayers.length||boardPlayers.includes(x))&&!legacyBreak.includes(x));customBoard=true;legacyBreak=[]
  }
  if(customBoard&&!snap.metadata.hasPendingWrites)boardPlayers=boardPlayers.filter(x=>Object.hasOwn(players,x));
- ready=true;
+ ready=true;boot29();
  }
+ if(active29&&!currentThrowerId&&active29.next&&rosterIds().includes(active29.next))currentThrowerId=active29.next;
  if(currentThrowerId&&!rosterIds().includes(currentThrowerId)){currentThrowerId='';visit=[];renderVisit()}
  const pending=snap.metadata.hasPendingWrites||snap.metadata.fromCache;
  badge('Cloud: '+id+' · '+(snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Cached · waiting for server':'Synced'),pending?'#eab308':'var(--green)');
@@ -2770,11 +2786,11 @@ function setMult(m){mult=m;all('.toggles button').forEach((b,i)=>b.classList.tog
 let replaceDart=-1;
 function stateControls(){
  const full=visit.length===3,editingDart=replaceDart>=0;
- const valid=ready&&rosterIds().includes(currentThrowerId);
+ const valid=ready&&!!active29&&rosterIds().includes(currentThrowerId);
  el('submit').disabled=!valid||!full||editingDart;
  el('submit').textContent=!valid?'Select a player':editingDart?'Replace dart '+(replaceDart+1):'Submit visit';
  el('undo').disabled=!ready||(!visit.length&&!actionStack.length);
- all('.dm-shot button,.seg,.toggles button').forEach(b=>b.disabled=full&&!editingDart);
+ all('.dm-shot button,.seg,.toggles button').forEach(b=>b.disabled=!active29||full&&!editingDart);
  all('.chip').forEach((b,i)=>{
  b.disabled=!visit[i];b.classList.toggle('target',i===replaceDart||(!editingDart&&i===visit.length));
  b.classList.toggle('filled',!!visit[i]);b.setAttribute('aria-pressed',String(i===replaceDart));
@@ -2788,6 +2804,7 @@ function renderVisit(){
  el('total').textContent='Total: '+visit.reduce((n,d)=>n+d.score,0);el('total').dataset.value=visit.reduce((n,d)=>n+d.score,0)
 }
 function addDart(base,isBull=false){
+ if(!active29||!currentThrowerId){notice('Choose a board and thrower first');return}
  if(visit.length>=3&&replaceDart<0)return;
  const dart={base,mult:isBull?(base===50?2:1):mult,isBull,score:isBull?base:base*mult};
  if(replaceDart>=0){visit[replaceDart]=dart;replaceDart=-1}
@@ -2802,7 +2819,7 @@ function advance(){
  currentThrowerId=pool[(pool.indexOf(currentThrowerId)+1)%pool.length]||'';
  visit=[];setMult(1);renderVisit();el('thrower').value=currentThrowerId
 }
-el('skip').onclick=()=>{if(!rosterIds().length)return el('boardLink').click();if(!visit.length||confirm('Discard these darts and skip?'))advance()};
+el('skip').onclick=()=>{if(!rosterIds().length)return el('boardLink').click();if(!visit.length||confirm('Discard these darts and skip?')){advance();save29()}};
 function upNext(){
  refreshPlayer();stateControls();
  const pool=rosterIds(),next=pool[(pool.indexOf(currentThrowerId)+1)%pool.length];
@@ -2818,9 +2835,10 @@ function upNext(){
 el('thrower').onchange=()=>{
  const next=el('thrower').value;
  if(visit.length&&currentThrowerId&&next!==currentThrowerId&&!confirm('Move the current darts to a different player?')){el('thrower').value=currentThrowerId;return}
- currentThrowerId=next;upNext();lineup()
+ currentThrowerId=next;save29();upNext();lineup()
 };
 function applyVisit(a,sign){
+ if(lose29()||!active29||watchOnly)return false;
  const p=players[a.playerId],diff={score:a.total,darts:a.dartsUsed,tonPlus:+a.plus100,oneEighties:+a.max180},fields={};
  if(!p||Object.entries(diff).some(([k,v])=>(p[k]||0)+sign*v<0)){notice('Cannot undo this visit. Check the player totals.');return false}
  for(const [k,v] of Object.entries(diff)){
@@ -3091,9 +3109,9 @@ function drawBoard(focusId,action){
  box.scrollTop=scroll;
  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
 }
-el('manage').onclick=()=>{
+function openBoard29(){
  if(!ready)return notice('Wait for the event to connect.');
- draft26=rosterIds();el('boardName').value=stationName;el('findBoard').value='';
+ draft26=rosterIds();el('boardName').textContent=stationName;el('findBoard').value='';
  el('board').showModal();drawBoard();el('boardList').scrollTop=0;el('all26').focus({preventScroll:true})
 };
 el('findBoard').oninput=()=>drawBoard();
@@ -3105,7 +3123,7 @@ el('save').onclick=()=>{
  const ids=draft26.filter(id=>Object.hasOwn(players,id));
  if(ids.length!==draft26.length){drawBoard();el('boardNote').textContent='The event roster changed. Check the list and save again.';return}
  if(visit.length&&!ids.includes(currentThrowerId)&&!confirm('Discard the unsubmitted darts and change the board?'))return;
- stationName=el('boardName').value.trim()||'Board 1';save('dm_station_'+code,stationName);el('station').textContent=stationName;
+ if(!active29||lose29())return;
  const before=rosterIds(),pos=before.indexOf(currentThrowerId);
  customBoard=true;boardPlayers=ids;
  if(!ids.includes(currentThrowerId)){
@@ -3177,7 +3195,7 @@ el('newForm').onsubmit=e=>{
  e.preventDefault();const name=el('name').value.trim();if(!ready||!name||el('addConfirm').disabled)return;
  const match=Object.keys(players).find(id=>players[id].name.trim().toLowerCase()===name.toLowerCase());
  if(match){
- if(!onBoard(match)){el('newPlayer').close();el('manage').click();el('findBoard').value=players[match].name;drawBoard();return}
+ if(!onBoard(match)){el('newPlayer').close();el('manage').click();return}
  if(confirm(name+' is already registered. Select the existing player?')){
  if(visit.length&&currentThrowerId!==match&&!confirm('Discard the current darts?'))return;
  if(currentThrowerId!==match){visit=[];renderVisit()}
@@ -3236,38 +3254,35 @@ el('reset').onclick=()=>protect(()=>{
  actionStack=[];recent=[];visit=[];renderVisit();update(fields);persist();render()
 });
 all('footer button').forEach(b=>b.onclick=e=>{e.stopPropagation();swapView(b.dataset.page)});
-el('boardLink').onclick=()=>!Object.keys(players).length?el('quick').click():el('manage').click();
+el('boardLink').onclick=()=>!active29?hub29():!Object.keys(players).length?el('quick').click():el('manage').click();
 el('details').onclick=()=>swapView('marathon');
 function refreshPlayer(){
  const p=players[currentThrowerId];
- el('station').textContent=stationName;
+ el('station').textContent=active29?stationName:'Unassigned';
  el('personal').textContent=p?fmt(p.score)+' pts · '+fmt(p.darts)+' darts':'';
  el('portrait').replaceChildren(p?avatar(p):elem('span','?','avatar'));
  el('playerAvg').textContent=p?.darts?threeDA(p).toFixed(1):'–';
- el('who28').textContent=p?p.name:rosterIds().length?'Select player':'No players';
- el('label28').textContent=Object.keys(players).length?'Board players ('+rosterIds().length+')':'Add player';
+ el('who28').textContent=!active29?'Unassigned':p?p.name:rosterIds().length?'Select player':'No players';
+ el('label28').textContent=!active29?'Assign board':Object.keys(players).length?'Board players ('+rosterIds().length+')':'Add player';
  if(!rosterIds().length)el('pass28').textContent='Set up';else if(!currentThrowerId)el('pass28').textContent='Start';
  else el('pass28').textContent='Skip';
 }
 function lineup(){
+ el('everyone29').setAttribute('aria-pressed',String(!boardFilter));el('here29').setAttribute('aria-pressed',String(boardFilter));
+
  const list=el('lineup');list.replaceChildren();
  for(const id of throwOrder){
  const p=players[id],r=elem('div','','athlete'),stats=elem('div');
  stats.append(elem('b',fmt(p.score)+' pts'),elem('small',fmt(p.darts)+' darts'));
- const pick=button(id===currentThrowerId?'Active':'Select',()=>{
- if(visit.length&&id!==currentThrowerId&&!confirm('Discard the current darts?'))return;
- if(id!==currentThrowerId){visit=[];setMult(1);renderVisit()}
- currentThrowerId=id;render();swapView('scoring')
- });
  const active=onBoard(id);
- const tools=elem('div','','actions25');
- if(active&&id!==currentThrowerId)tools.append(pick);
- stats.lastChild.textContent=fmt(p.darts)+' darts · '+(!active?'Off board':id===currentThrowerId?'At the oche':'On board');
+ const tools=elem('div','›','actions25');
+ stats.append(elem('small',' · '+threeDA(p).toFixed(1)+' avg'));
+ stats.lastElementChild.textContent+=' · '+(!active?'Off board':id===currentThrowerId?'At the oche':'On board');
  r.classList.toggle('rest25',!active);
  const who=person(p);who.tabIndex=0;who.setAttribute('role','button');who.onclick=()=>profile(id);who.onkeydown=e=>{if(e.key==='Enter')profile(id)};
- r.append(who,stats,tools);r.hidden=!p.name.toLowerCase().includes(el('filterPeople').value.trim().toLowerCase());list.append(r)
+ r.append(who,stats,tools);r.onclick=e=>{if(!who.contains(e.target))profile(id)};r.hidden=(boardFilter&&!active)||!p.name.toLowerCase().includes(el('filterPeople').value.trim().toLowerCase());list.append(r)
  }
- if(list.children.length&&![...list.children].some(row=>!row.hidden))list.append(elem('p','No matching player. Check the spelling before adding someone new.','small'));
+ if(list.children.length&&![...list.children].some(row=>!row.hidden))list.append(elem('p','No players in this view. Check the filter or board line-up.','small'));
  if(!list.children.length)list.append(elem('p','Add your first player to get started.','small'))
 }
 function highlight(id,total){
@@ -4075,6 +4090,20 @@ body.broadcastMode main{padding:0;max-width:none}
 @media(orientation:portrait) and (max-width:599px){
  #scoring .surface .dm-face{margin-top:0}
 }
+#station:after{content:' ▾'}
+#players #count{display:block;margin:4px 0 14px}
+.pair29{display:flex;gap:8px;margin:10px 0}
+.pair29 button{flex:1;min-height:42px;font-size:14px}
+#players .pair29 [aria-pressed=true]{background:var(--panel);color:var(--green);box-shadow:inset 0 0 0 1px #57dbb26b}
+#players .athlete{cursor:pointer}
+#players .athlete .actions25{font-size:28px;color:var(--blue);min-width:18px}
+#players .athlete small{font-size:13px}
+#hub29{max-height:92dvh;overflow:auto;width:min(94vw,470px)}
+#hub29 h2{font-size:20px;margin:0}
+#hub29 .row{margin-bottom:12px}
+#note29{display:block;color:var(--muted);line-height:1.5;margin-top:9px}#active29{color:var(--green);margin:5px 0}
+#hub29 .small{line-height:1.45}
+#actions29>button,#hub29>button{width:100%;margin:4px 0;min-height:45px}
 `;document.head.append(skin);
 const side=button('',()=>el('undo').click(),'secondary');
 side.id='sideUndo';
@@ -4139,7 +4168,7 @@ renderOrder=function(){
  }
  list.append(row)
  }
- if(list.children.length&&![...list.children].some(row=>!row.hidden))list.append(elem('p','No matching player. Check the spelling before adding someone new.','small'));
+ if(list.children.length&&![...list.children].some(row=>!row.hidden))list.append(elem('p','No players in this view. Check the filter or board line-up.','small'));
  if(!list.children.length)list.append(elem('p','Add players to set the throw order.','small'))
 };
 function prefLabels(){
@@ -4174,7 +4203,100 @@ document.addEventListener('visibilitychange',wake);
 wake();prefLabels();upNext();
 
 
-el('station').onclick=()=>el('manage').click();
+function save29(){
+ if(!active29||watchOnly||practice||tabLost||get(own29(),token29)!==token29)return;
+ active29.ids=rosterIds();active29.next=currentThrowerId;
+ save(key29(),active29)
+}
+function lose29(){
+ if(!active29||practice||watchOnly||get(own29(),token29)===token29)return false;
+ active29=null;tabLost=true;stationName='Unassigned';boardPlayers=[];customBoard=true;currentThrowerId='';
+ visit=[];actionStack=[];setMult(1);renderVisit();render();
+ for(const id of ['board','hub29','undoCheck'])if(el(id).open)el(id).close();
+ notice('Scoring stopped. Another tab took over this event.');return true
+}
+window.addEventListener('storage',e=>{if(e.key===own29())lose29()});
+window.addEventListener('pageshow',lose29);
+window.addEventListener('pagehide',e=>{if(!e.persisted&&active29&&!practice&&get(own29(),null)===token29)save(own29(),null)});
+function boot29(){
+ if(started29||watchOnly||practice)return;
+ started29=true;
+ const old=get('dm_profiles29_'+code,[]);
+ if(get(key29(),null)===null){
+ const previous=old.length===1?old[0]:!old.length&&(customBoard||get('dm_station_'+code,''))?{name:stationName,ids:rosterIds(),next:'',locked:false}:false;
+ save(key29(),previous)
+ }
+ stationName='Unassigned';customBoard=true;boardPlayers=[];currentThrowerId='';
+ queueMicrotask(()=>{if(ready&&!watchOnly)hub29()})
+}
+function hub29(){
+ if(!ready||watchOnly)return notice('Wait for the event to connect.');
+ if(!practice)saved29=get(key29(),false);
+ const panel=el('hub29');
+ el('active29').textContent=active29?stationName+' · '+rosterIds().length+' on board'+(active29.locked?' · Locked':''):'Unassigned';
+ el('actions29').hidden=!active29;
+ el('lock29').textContent=active29?.locked?'Unlock line-up':'Lock line-up';
+ el('hint29').textContent=active29?'Use Skip for a missed turn. Change the line-up here when someone joins or leaves.':'One scorer per board. Check the other device has stopped before starting.';
+ el('resume29').hidden=!!active29||!saved29;
+ el('resume29').textContent=saved29?'Resume '+saved29.name:'Resume';
+ el('new29').textContent=active29||saved29?'Assign a different board':'Assign board';
+ el('new29').className=active29||saved29?'secondary':'';
+ el('note29').textContent=active29?'Renaming keeps the line-up. Reassigning or releasing clears it on this device. Event scores stay saved.':'This browser remembers one board per event. It cannot detect scorers on other devices.';
+ if(!panel.open)panel.showModal()
+}
+function canMove29(){
+ if(visit.length){alert('Finish or clear the current darts first.');return false}
+ if(!practice&&(!ready||el('live').textContent!=='Live'||!navigator.onLine)){alert('Wait until the event shows Live and scores are synced.');return false}
+ return true
+}
+function activate29(resume){
+ if(!canMove29())return;
+ protect(()=>{
+ if(!canMove29())return;
+ let p=practice?saved29:get(key29(),false);
+ if(resume&&!p)return hub29();
+ if(!resume){
+ const name=prompt('Board name on this device',active29||p?'':'Board 1')?.trim();
+ if(!name)return;
+ if(name.length>20)return alert('Use up to 20 characters.');
+ if(p&&p.name.toLowerCase()===name.toLowerCase())return alert('Use Resume to keep the saved line-up or enter a different board name.');
+ p={name,ids:[],locked:false,next:''}
+ }
+ const owner=get(own29(),null);
+ const clash=!practice&&owner&&owner!==token29;
+ if(!confirm((clash?'Another tab may be scoring this event. Continuing stops it.\n\n':'')+
+ (!resume&&(active29||saved29)?'This replaces the saved line-up on this device. Event scores are kept.\n\n':'')+
+ 'Start scoring on '+p.name+'? Confirm no other device is scoring this board.'))return;
+ if(!practice){save(own29(),token29);if(get(own29(),null)!==token29)return alert('Cannot save assignment. Check browser storage.')}
+ tabLost=false;active29=saved29=p;stationName=p.name;customBoard=true;boardPlayers=p.ids.filter(id=>Object.hasOwn(players,id));
+ currentThrowerId=boardPlayers.includes(p.next)?p.next:boardPlayers[0]||'';
+ actionStack=[];seenVisits=seenVisits.filter(v=>!v.local);visit=[];setMult(1);renderVisit();save29();render();
+ el('hub29').close();swapView('scoring');
+ if(!boardPlayers.length&&throwOrder.length&&!p.locked)openBoard29();
+ else notice('Scoring on '+stationName)
+ })
+}
+el('new29').onclick=()=>activate29(false);
+el('resume29').onclick=()=>activate29(true);
+el('rename29').onclick=()=>protect(()=>{
+ if(!active29||lose29())return;
+ const name=prompt('Rename this board and keep the line-up',stationName)?.trim();
+ if(!name)return;
+ if(name.length>20)return alert('Use up to 20 characters.');
+ active29.name=stationName=name;save29();render();hub29()
+});
+el('lock29').onclick=()=>protect(()=>{if(active29){active29.locked=!active29.locked;save29();hub29()}});
+el('release29').onclick=()=>protect(()=>{
+ if(!active29||lose29()||!canMove29()||!confirm('Stop scoring and forget '+stationName+' and its line-up on this device? Event scores are kept.'))return;
+ if(!practice){save(key29(),false);save(own29(),null)}
+ active29=saved29=null;stationName='Unassigned';boardPlayers=[];customBoard=true;currentThrowerId='';actionStack=[];visit=[];setMult(1);
+ el('hub29').close();renderVisit();render();swapView('tv');notice('Released. This device is no longer scoring.')
+});
+el('line29').onclick=()=>{el('hub29').close();el('manage').click()};
+el('station').onclick=el('boardSettings').onclick=hub29;
+el('manage').onclick=()=>{if(!active29)return hub29();if(active29.locked)protect(openBoard29);else openBoard29()};
+for(const id of ['everyone29','here29'])el(id).onclick=()=>{boardFilter=id==='here29';lineup()};
+
 el('filterPeople').oninput=lineup;
 el('pause').onclick=()=>{
  if(!clockData)return;
@@ -4254,7 +4376,8 @@ el('share').onclick=()=>{
  shareRole('watch');el('sharePanel').showModal()
 };
 async function watchStart(){
- const params=new URLSearchParams(location.hash.slice(1)),watch=params.get('watch'),id=watch||params.get('score');
+ const params=new URLSearchParams(location.hash.slice(1)),watch=params.get('watch');
+ let id=watch||params.get('score');
  if(!id||id.includes('/'))return;
  try{
  const snap=await firebase.firestore().collection('events').doc(id).get({source:'server'});
