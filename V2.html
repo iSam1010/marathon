@@ -1,7 +1,7 @@
 <!-- Copyright © [17/11/2025]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon V3</title>
+<meta charset="utf-8"><title>Darts Marathon V2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,13 +47,13 @@ header img{max-width:min(40vw,180px);object-fit:contain}header strong{font-size:
 <section id="marathon" hidden><div class="hero card"><div><small>Team challenge</small><h1 id="team"></h1><p id="remain"></p><button id="clockBtn">Set clock</button></div><div id="gauge"><strong id="pct"></strong></div></div><div id="metrics"></div><div class="card"><h2>Recent high scores</h2><small>100+ visits seen on this device since joining</small><div id="highs"></div></div></section>
 <dialog id="clock"><form id="clockForm"><h2>Marathon clock</h2><p class="small">Set the same start time on each display. This clock is saved on this device only.</p><label>Start time<input type="datetime-local" required id="when"></label><label>Duration in hours<input type="number" step=".25" min=".25" max="168" required id="hours" value="12"></label><div class="row"><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="secondary" id="now">Start now</button><button>Save</button></div></form></dialog>
 <section id="scoring" class="grid">
-<div class="card">
+<div class="card scorepad">
 <div class="throwline"><div id="portrait"></div><div class="identity"><label for="thrower">At the oche</label><select id="thrower"></select></div><div class="average"><small>3-dart avg</small><b id="playerAvg">–</b></div><button class="secondary" id="skip">Skip ▸</button></div>
 <div class="queue"><small id="upnext"></small><button id="boardLink">Board players</button></div>
 <div class="toggles"><button id="single">Single</button><button>Double</button><button>Treble</button></div>
 <div id="segGrid" class="seg-grid"></div><div id="bullRow" class="bulls-row"></div>
-<div class="visit"><span class="chip"></span><span class="chip"></span><span class="chip"></span><strong id="total"></strong></div>
-<div class="actions"><button class="secondary" id="undo">Undo</button><button id="submit">Submit visit</button></div>
+<div class="dock"><div class="visit" aria-live="polite"><span class="chip"></span><span class="chip"></span><span class="chip"></span><strong id="total"></strong></div>
+<div class="actions"><button class="secondary" id="undo">Undo</button><button id="submit">Submit visit</button></div></div>
 </div>
 <div class="card">
 <div id="strip"><small>Team total</small><b id="running"></b><button id="details">Marathon ↗</button></div><div class="row spread"><h2>Leaderboard</h2><button class="secondary" id="edit">Edit</button></div>
@@ -215,14 +215,32 @@ function callScore(value){
  a.onerror=fallback;a.play()?.catch(fallback)
 }
 function setMult(m){mult=m;all('.toggles button').forEach((b,i)=>b.classList.toggle('active',m===i+1))}
+let replaceDart=-1;
+function stateControls(){
+ const full=visit.length===3,editingDart=replaceDart>=0;
+ const valid=ready&&!!players[currentThrowerId];
+ el('submit').disabled=!valid||!full||editingDart;
+ el('submit').textContent=!valid?'Select a player':editingDart?'Replace dart '+(replaceDart+1):'Submit visit';
+ el('undo').disabled=!ready||(!visit.length&&!actionStack.length);
+ all('.dm-shot button,.seg,.toggles button').forEach(b=>b.disabled=full&&!editingDart);
+ all('.chip').forEach((b,i)=>{
+ b.disabled=!visit[i];b.classList.toggle('target',i===replaceDart||(!editingDart&&i===visit.length));
+ b.classList.toggle('filled',!!visit[i]);b.setAttribute('aria-pressed',String(i===replaceDart));
+ b.title='Tap to replace dart '+(i+1);
+ });
+}
 function renderVisit(){
+ if(!visit.length)replaceDart=-1;
  upNext();
  all('.chip').forEach((e,i)=>{const d=visit[i];e.textContent=!d?'–':!d.base?'MISS':d.isBull?d.base:['','','D','T'][d.mult]+d.base});
- el('total').textContent='Total: '+visit.reduce((n,d)=>n+d.score,0)
+ el('total').textContent='Total: '+visit.reduce((n,d)=>n+d.score,0);el('total').dataset.value=visit.reduce((n,d)=>n+d.score,0)
 }
 function addDart(base,isBull=false){
- if(visit.length>=3)return;
- visit.push({base,mult:isBull?(base===50?2:1):mult,isBull,score:isBull?base:base*mult});renderVisit()
+ if(visit.length>=3&&replaceDart<0)return;
+ const dart={base,mult:isBull?(base===50?2:1):mult,isBull,score:isBull?base:base*mult};
+ if(replaceDart>=0){visit[replaceDart]=dart;replaceDart=-1}
+ else {visit.push(dart);if(visit.length===3&&get('dm_v2_buzz',true))try{navigator.vibrate?.(24)}catch{}}
+ renderVisit();return dart
 }
 all('.toggles button').forEach((b,i)=>b.onclick=()=>{playTap();setMult(i+1)});
 for(let n=20;n>=1;n--)segGrid.append(button(n,()=>{playTap();addDart(n)},'seg'));
@@ -234,12 +252,16 @@ function advance(){
 }
 el('skip').onclick=()=>{if(!visit.length||confirm('Discard these darts and skip?'))advance()};
 function upNext(){
- refreshPlayer();
+ refreshPlayer();stateControls();
  const pool=rosterIds(),next=pool[(pool.indexOf(currentThrowerId)+1)%pool.length];
  el('upnext').textContent=currentThrowerId&&pool.length>1?'Next · '+players[next].name:'';
- el('undo').textContent=visit.length?'Undo dart':actionStack.length?'Undo visit':'Undo';
+ el('undo').textContent=replaceDart>=0?'Cancel':visit.length?'Undo dart':actionStack.length?'Undo visit':'Undo';
 }
-el('thrower').onchange=()=>{currentThrowerId=el('thrower').value;upNext()};
+el('thrower').onchange=()=>{
+ const next=el('thrower').value;
+ if(visit.length&&currentThrowerId&&next!==currentThrowerId&&!confirm('Move the current darts to a different player?')){el('thrower').value=currentThrowerId;return}
+ currentThrowerId=next;upNext();lineup()
+};
 function applyVisit(a,sign){
  const p=players[a.playerId],diff={score:a.total,darts:a.dartsUsed,tonPlus:+a.plus100,oneEighties:+a.max180},fields={};
  if(!p||Object.entries(diff).some(([k,v])=>(p[k]||0)+sign*v<0)){notice('Cannot undo this visit. Check the player totals.');return false}
@@ -253,7 +275,7 @@ function applyVisit(a,sign){
 let flash;
 el('submit').onclick=()=>{
  if(!ready||!players[currentThrowerId])return notice('Select a player first');
- if(visit.length!==3)return notice('Enter all three darts, including misses');
+ if(visit.length!==3||replaceDart>=0)return notice('Enter all three darts, including misses');
  const total=visit.reduce((s,d)=>s+d.score,0);
  const a={playerId:currentThrowerId,darts:visit.slice(),total,dartsUsed:3,plus100:total>=100,max180:total===180&&visit.every(d=>d.base===20&&d.mult===3)};
  if(!applyVisit(a,1))return;
@@ -261,6 +283,7 @@ el('submit').onclick=()=>{
  if(a.max180){clearTimeout(flash);el('big180').hidden=false;flash=setTimeout(()=>el('big180').hidden=true,4500)}
 };
 el('undo').onclick=()=>{
+ if(replaceDart>=0){replaceDart=-1;renderVisit();return}
  if(visit.length){visit.pop();renderVisit();return}
  const a=actionStack.at(-1);if(!a||!ready)return notice('Nothing to undo');
  if(!rosterIds().includes(a.playerId))return notice('Select this player on your board first');
@@ -571,6 +594,8 @@ function refreshPlayer(){
  el('portrait').replaceChildren(p?avatar(p):elem('span','?','avatar'));
  el('playerAvg').textContent=p?.darts?threeDA(p).toFixed(1):'–';
  el('boardLink').textContent=Object.keys(players).length?'Board players':'＋ Add player';
+ if(!currentThrowerId&&Object.keys(players).length)el('skip').textContent='Start';
+ else el('skip').textContent='Skip ▸';
 }
 function lineup(){
  const list=el('lineup');list.replaceChildren();
@@ -701,7 +726,8 @@ function dmMountBoard(){
       ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.fillStyle='#ffdc52';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#131722';ctx.stroke();
       ctx.fillStyle='#101420';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,p.x,p.y+.4);
     });
-    status.textContent=visit.length===3?'Visit ready':'Dart '+(visit.length+1);
+    panel.querySelector('.dm-aim span').textContent=replaceDart>=0?'Tap a new landing spot':visit.length===3?'Tap a dart below to correct it':'Drag to aim · Release to score';
+    status.textContent=replaceDart>=0?'Replace '+(replaceDart+1):visit.length===3?'Visit ready':'Dart '+(visit.length+1);
   }
   function cancel(){
     pointer=null;lens.hidden=true;draw();
@@ -717,10 +743,10 @@ function dmMountBoard(){
   }
   keys.onclick=()=>mode(false);board.onclick=()=>mode(true);
   function score(hit,point){
-    if(visit.length>=3)return;
+    if(visit.length>=3&&replaceDart<0)return;
     playTap();setMult(hit.mult);
-    addDart(hit.base,!!hit.bull);
-    if(point)positions.set(visit[visit.length-1],point);
+    const dart=addDart(hit.base,!!hit.bull);
+    if(point&&dart)positions.set(dart,point);
     setMult(1);draw();
   }
   panel.querySelector('.dm-shot button').onclick=()=>score({base:0,mult:1});
@@ -738,7 +764,7 @@ function dmMountBoard(){
   }
   face.oncontextmenu=e=>e.preventDefault();
   face.onpointerdown=e=>{
-    if(!active||pointer!==null||e.button!==0||!e.isPrimary||visit.length>=3)return;
+    if(!active||pointer!==null||e.button!==0||!e.isPrimary||(visit.length>=3&&replaceDart<0))return;
     e.preventDefault();face.setPointerCapture(e.pointerId);pointer=e.pointerId;
     // Choose once per dart. Crossing the centre never moves the magnifier.
     const rect=face.getBoundingClientRect();
@@ -758,7 +784,18 @@ function dmMountBoard(){
   try{saved=localStorage.getItem('dm_touch_board_v1')==='1'}catch{}
   mode(saved);
 }
+all('.chip').forEach((span,i)=>{
+ const b=button('–',()=>{if(!visit[i])return;replaceDart=replaceDart===i?-1:i;setMult(1);renderVisit()},'chip');
+ b.setAttribute('aria-label','Change dart '+(i+1));span.replaceWith(b)
+});
 dmMountBoard();
+$('.dm-face').append($('.dm-shot'));
+$('.dm-shot button').setAttribute('aria-label','Miss');
+$('.dm-shot button').innerHTML='<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>MISS';
+const buzz=button('',()=>{save('dm_v2_buzz',!get('dm_v2_buzz',true));buzzLabel()});
+function buzzLabel(){buzz.textContent='Third dart vibration · '+(get('dm_v2_buzz',true)?'On':'Off')}
+buzzLabel();if(navigator.vibrate)$('nav').append(buzz);
+renderVisit();
 const skin=elem('style');skin.textContent=`:root{--bg:#090f20;--card:#101b33;--row:#192640;--muted:#a3b5d4;--accent:#397bfc;--chip:#0b1429;--green:#53efad;--panel:#1d3052;--blue:#8cb8ff;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 html[data-theme=light]{--panel:#e3edff;--blue:#1657bf;--row:#f0f5ff}
 body{padding:calc(62px + env(safe-area-inset-top)) 0 calc(78px + env(safe-area-inset-bottom))}
@@ -815,6 +852,84 @@ main{padding:9px}.card{padding:13px;border-radius:15px}
 footer button{font-size:clamp(9px,2.75vw,12px)}.tv-title .row{gap:6px}.tv-title .row button{font-size:12px}.tv-title label{font-size:12px}#tvpace{font-size:12px}#metrics{gap:8px}#metrics small{letter-spacing:.6px}#metrics b{font-size:18px}
 .athlete{font-size:14px;gap:8px}.athlete button{padding:9px}
 }
+:root{--bg:#080f1d;--card:#101c30;--row:#15233a;--panel:#1d304d;--chip:#0b1628;--blue:#91bdff;--green:#60efb6;--border:#91b9ff24}
+header,footer{background:var(--bg)}
+header #live{justify-self:start;padding:5px 9px;border:1px solid var(--border);border-radius:18px}
+#swap{background:var(--card);border:1px solid var(--border);padding:8px 10px;border-radius:10px}
+.throwline{padding:4px 0 9px}.queue{border-top:1px solid var(--border);padding:4px 0;margin-bottom:3px}
+#portrait .avatar{border-color:var(--green);background:var(--panel);color:var(--green)}
+#skip{font-size:13px;border:1px solid var(--border)}
+.dm-switch{border:none;background:var(--panel);margin-top:0;padding:3px}
+.dm-switch button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 2px 6px #0002}
+.dm-switch button[aria-pressed=true]:before{content:'●';color:var(--green);font-size:11px;vertical-align:2px;margin-right:7px}
+.dm-aim{min-height:25px;margin:5px 0}
+.dm-face{width:min(100%,450px,calc(100svh - 450px))}
+.dm-face .dm-shot{position:absolute;bottom:0;left:0;margin:0;width:clamp(44px,15%,60px);aspect-ratio:1;z-index:1}
+.dm-face .dm-shot button{display:flex;flex-flow:column;align-items:center;justify-content:center;padding:0;gap:2px;letter-spacing:.5px;font-size:10px;border-radius:50%;border:1px solid #fb947779;color:#ffac99;background:#321e28}
+.dm-shot button:disabled{opacity:.3;filter:grayscale(1)}
+.dm-shot button:active{transform:scale(.94)}
+.dock{padding-top:4px}
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.45fr;gap:7px;margin:7px 0 9px}
+.visit .chip,.visit #total{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--chip);height:59px;font-size:21px;line-height:1.1;font-weight:800;color:var(--text);padding:0;opacity:1;filter:none}
+.visit .chip:before,.visit #total:before{font:700 10px system-ui;letter-spacing:1px;color:var(--muted)}
+.visit .chip:first-child:before{content:'DART 1'}.visit .chip:nth-child(2):before{content:'DART 2'}.visit .chip:nth-child(3):before{content:'DART 3'}
+.visit .chip.target{border-color:var(--blue);background:var(--panel);color:var(--blue)}
+.visit #total{font-size:0;background:var(--panel);border:0;color:var(--green)}
+.visit #total:before{content:'VISIT'}.visit #total:after{content:attr(data-value);font-size:24px}
+.actions{margin:0;grid-template-columns:1fr 1.85fr;gap:9px}.actions button{height:51px;transition:background .16s,color .16s}
+#submit{background:#5bf0ae;color:#052818}
+#submit:enabled:after{content:'  ✓';margin-left:5px}
+#submit:disabled{background:var(--row);opacity:1;filter:none;color:var(--muted);border:1px solid var(--border)}
+#undo{background:var(--panel);color:var(--text)}
+#undo:before{content:'↶';margin-right:6px;font-size:18px}
+#marathon .hero{border-color:#4795ff44}.hero small,#metrics small{color:var(--blue)}
+#metrics>div:nth-child(4) b{color:var(--green)}
+#highs .athlete b,.tv-score{font-variant-numeric:tabular-nums}
+#players .athlete{padding:15px 5px}.athlete .avatar{width:43px;height:43px}
+#tv .tv-score{color:var(--green)}#tvpace{font-weight:700}
+#tv .tvHero{background:var(--chip);border-radius:14px;margin:12px 0;padding:8px 16px}
+#tv .tv-score{margin:0}
+#tv:fullscreen .tv-grid-wrap{max-height:calc(100dvh - 390px);min-height:145px}
+@media(max-width:700px) and (orientation:portrait){
+:root{--foot:calc(67px + env(safe-area-inset-bottom))}
+footer{height:var(--foot);align-items:center}
+body[data-view=scoring]{padding-bottom:calc(var(--foot) + 149px)}
+.dock{position:fixed;bottom:var(--foot);left:0;right:0;z-index:8;background:var(--bg);padding:2px 14px 9px;border-top:1px solid var(--border)}
+.dm-face{width:min(100%,calc(100svh - 444px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:min(100%,265px)}
+#scoring{gap:18px}#scoring>.scorepad{min-height:calc(100svh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.dm-board{display:flex;flex-direction:column}
+.dm-face{margin-top:clamp(0px,calc((100svh - 100vw - 412px)/2),46px)}
+#notice{bottom:calc(var(--foot) + 143px)}
+.seg-grid .seg{padding:clamp(9px,1.65svh,19px) 3px}
+#live{font-size:10px}header #swap{font-size:11px;padding:7px}
+#tv .tvHero{padding:10px;flex-wrap:wrap}#tv .tv-score{font-size:30px}
+}
+@media(max-height:735px) and (orientation:portrait){
+.throwline{padding:0}.queue{padding:0;border:0}.dm-aim{margin:1px 0}
+.visit #total,.visit .chip{height:47px}.actions button{height:44px;padding:8px 4px}
+.dm-face{width:min(100%,calc(100svh - 393px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(max-width:700px) and (orientation:portrait){
+ .dm-face{width:min(100%,calc(100svh - 457px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+ .seg-grid .seg{padding-block:clamp(8px,calc(1.65svh - 2px),19px)}
+}
+@media(max-height:735px) and (orientation:portrait){
+ .dm-face{width:min(100%,calc(100svh - 407px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:min(100%,250px)}
+ .seg-grid .seg,.bulls-row .seg{padding-block:8px}
+}
+@media(max-height:665px) and (orientation:portrait){
+ body[data-view=scoring] header{display:none}
+ body[data-view=scoring]{padding-top:env(safe-area-inset-top)}
+ .dm-face{width:min(100%,calc(100svh - 344px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:min(100%,225px)}
+ .dm-switch button{padding:5px}.seg-grid,.toggles,.bulls-row{gap:4px;margin-top:5px}
+ .toggles button,.seg-grid .seg,.bulls-row .seg{padding:5px;font-size:17px}
+ .dm-aim{min-height:20px}.dm-aim span{font-size:11px}
+ #scoring>.scorepad{padding-block:0}
+}
+.actions{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
+@media(max-width:359px){#undo{font-size:12px;padding-inline:3px}#undo:before{font-size:14px}#submit{font-size:14px}}
+
 `;document.head.append(skin);
 el('full').hidden=!document.fullscreenEnabled;
 el('full').onclick=async()=>{
