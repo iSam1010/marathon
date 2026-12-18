@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon 2.0.7</title>
+<meta charset="utf-8"><title>Darts Marathon 2.0.8</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1821,7 +1821,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 #wall15 .name15{overflow:hidden;text-overflow:ellipsis}
 #page15{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-weight:bold;font-size:clamp(14px,1vw,32px)}
 #page15 button{padding:2px 14px;font-size:1.3em}
-</style><style>.visitLabel205{display:block;color:var(--muted);font-size:.72em;font-weight:700;letter-spacing:.06em;margin:8px 0}.visitTiles205{display:flex;gap:7px}.visitTile205{flex:1;min-width:0;background:var(--chip);border-radius:12px;padding:8px 10px;display:grid;gap:3px;color:var(--text)}.visitTile205 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.visitTile205 b{font-size:1.3em}.mint205{color:var(--green)}.gold205{color:#ffce73}</style></head>
+</style><style>.visitLabel205{display:block;color:var(--muted);font-size:.72em;font-weight:700;letter-spacing:.06em;margin:8px 0}.visitTiles205{display:flex;gap:7px}.visitTile205{flex:1;min-width:0;background:var(--chip);border-radius:12px;padding:8px 10px;display:grid;gap:3px;color:var(--text)}.visitTile205 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.visitTile205 b{font-size:1.3em}.mint205{color:var(--green)}.gold205{color:#ffce73}</style><style>#join208{width:min(94vw,460px);max-height:90dvh;overflow:auto}#joinList208{display:grid;gap:10px;margin:14px 0}.choice208{display:flex!important;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:14px!important}.choice208>span:first-child{display:grid;gap:4px}.status208{font-size:.78rem;color:var(--green);white-space:nowrap}.status208.occupied208{color:#e9b56c}#watch208{width:100%}</style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
@@ -1891,6 +1891,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <label for="layout15">Player layout</label><select id="layout15"><option value="auto">Auto · fit players</option><option value="large">Large</option><option value="compact">Compact</option><option value="split">Split · two columns</option></select>
 <label for="flow15">When players overflow</label><select id="flow15"><option value="pages">Turn pages every 12 seconds</option><option value="scroll">Auto-scroll</option><option value="manual">Manual pages</option></select>
 <p class="small">Split uses one column on narrow screens to keep stats readable. Saved for this event on this device.</p></dialog>
+<dialog id="join208" aria-labelledby="joinTitle208"><h2 id="joinTitle208">Choose your board</h2><p class="small">Select the board you want to score on.</p><div id="joinList208"></div><button type="button" class="secondary" id="watch208">Join as spectator</button></dialog>
 <dialog id="hub29" aria-labelledby="board295">
 <div class="row spread"><h2 id="board295">Select board</h2><button data-close class="secondary">Done</button></div>
 <small><span id="scope17"></span></small><button id="publish17" hidden>Share these boards with event</button><div id="choices15"></div>
@@ -1988,8 +1989,8 @@ if(!id)return!secure18||practice||!!active29;
 if(busy18||!ready||lose29()||!navigator.onLine||offline18){if(!heartbeat)notice('Wait for a live connection.');return false}
 const last=sessions18[id],rev=shared17.rev;
 if(heartbeat&&(!owned18||last?.token!==token29))return false;
-if(!heartbeat&&!visitData&&last?.token&&last.token!==token29){
-const text=active18(last)?'Another device is scoring on '+stationName+'.':'The previous scorer on '+stationName+' may be offline.';
+if(!heartbeat&&!visitData&&active18(last)&&last.token!==token29){
+const text='Another device is scoring on '+stationName+'.';
 if(!await ask201('Take over '+stationName+'?',text+' Continue with '+(players[player]?.name||'this board')+' on this device?','Take over'))return false;
 if(id!==current18()||rev!==shared17?.rev||ref!==eventRef||!rosterIds().includes(player))return false
 }
@@ -2045,12 +2046,12 @@ checkIn18()
 }
 setInterval(beat18,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat18()});
-let saved29=null,active29=null,started29=false,boardFilter=false,tabLost=false;
+let saved29=null,active29=null,started29=false,boardFilter=false,tabLost=false,joinCheck208=false;
 const token29=Date.now()+'-'+Math.random();
 const key29=()=>'dm_single291_'+code;
 const own29=()=>'dm_scoring29_'+code;
 function reset29(){demoBoards15=[];shared17=null;busy17=false;for(const id of["save","accept15","publish17"])el(id).disabled=false;
-saved29=active29=null;started29=tabLost=boardFilter=false
+saved29=active29=null;started29=tabLost=boardFilter=joinCheck208=false; if(el("join208").open)el("join208").close()
 }
 let players={},throwOrder=[],boardPlayers=[],goal=100000,showExtra=false,currentThrowerId='',actionStack=[],visit=[],mult=1,editing=false,practice=false,eventRef=null,code='',unsubscribe=null,ready=false;
 let customBoard=false,legacyBreak=[];
@@ -2274,7 +2275,7 @@ ready=true;boot29();if(!snap.metadata.hasPendingWrites){apply17(data.boards17);s
 if(currentThrowerId&&!rosterIds().includes(currentThrowerId)){currentThrowerId='';visit=[];renderVisit()}
 const pending=snap.metadata.hasPendingWrites||snap.metadata.fromCache;
 badge('Cloud: '+id+' · '+(snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Cached · waiting for server':'Synced'),pending?'#eab308':'var(--green)');
-persist();render();if(!pending)syncMax206(data,ref)
+persist();render();if(!pending){syncMax206(data,ref);checkJoin208()}
 },e=>{if(eventRef===ref){ready=false;fail(e);render()}});
 }catch(e){fail(e)}
 }
@@ -4097,13 +4098,7 @@ if(started29||watchOnly||practice)return;
 started29=true;
 const p=get(key29(),null);
 const owner=get(own29(),null);
-if(owner&&owner!==token29){
-const ref=eventRef;tabLost=true;stationName='Unassigned';
-if(!await ask201('Take over scoring?','Another tab may be scoring.','Take over')||ref!==eventRef)return;
-tabLost=false;save(own29(),token29);
-if(shared17){load15(shared17.list.find(b=>b.id===p?.id)||shared17.list.find(b=>b.name.toLowerCase()==='board 1')||shared17.list[0]);return}
-started29=false;boot29();render();return
-}
+if(owner&&owner!==token29){tabLost=true;stationName='Unassigned';return}
 save(own29(),token29);
 if(get(own29(),null)!==token29){tabLost=true;notice('Enable browser storage to score.');return}
 customBoard=!!p&&p.all!==true;
@@ -4239,6 +4234,36 @@ tabLost=false;save29();load15(item);
 el('hub29').close();swapView('scoring');
 if(!rosterIds().length&&throwOrder.length)openBoard29()
 }
+function checkJoin208(){
+ if(practice||watchOnly||!ready||offline18)return; if(joinCheck208){if(el("join208").open&&!el("ask201").open)openJoin208();return}
+ joinCheck208=true;
+ const session=sessions18[active29?.id];
+ if(tabLost||active18(session)&&session.token!==token29)openJoin208();
+}
+function openJoin208(){
+ const dlg=el('join208'),root=el('joinList208');root.replaceChildren();
+ const list=boards15();
+ if(!list.length)list.push({name:'Board 1',ids:throwOrder.slice(),all:true});
+ for(const item of list){
+  const session=sessions18[item.id],occupied=active18(session)&&session.token!==token29;
+  const b=button('',async()=>{
+   if(busy18||busy17||!canMove29())return;
+   const ref=eventRef,owner=get(own29(),null);
+   if(owner&&owner!==token29&&!await ask201('Switch scoring tab?','Another tab on this device may be scoring. Continue here instead?','Continue here'))return;
+   if(ref!==eventRef)return;
+   const fresh=boards15().find(x=>item.id?x.id===item.id:x.name===item.name)||(!shared17?item:null);
+   if(!fresh){openJoin208();return}
+   save(own29(),token29);if(get(own29(),null)!==token29)return notice('Enable browser storage to score.');
+   tabLost=false;load15(fresh);dlg.close();swapView('scoring');
+   if(!rosterIds().length&&throwOrder.length)openBoard29();
+  },'secondary');
+  b.classList.add('choice208');const label=elem('span');label.append(elem('b',item.name),elem('small',(item.all?throwOrder.length:item.ids.filter(id=>Object.hasOwn(players,id)).length)+' players assigned'));
+  const status=elem('span',occupied?'Scorer connected':'Available','status208');status.classList.toggle('occupied208',occupied);b.append(label,status);root.append(b);
+ }
+ if(!dlg.open)dlg.showModal();
+}
+el('join208').addEventListener('cancel',e=>e.preventDefault());
+el('watch208').onclick=()=>{clear18();if(get(own29(),null)===token29)save(own29(),null);active29=null;currentThrowerId='';watchOnly=true;document.body.classList.add('watch');el('join208').close();swapView('tv');render();showMode(true)};
 function hub29(){
 if(!ready||watchOnly)return notice('Wait for the event to connect.');
 list15();el('rename29').hidden=!active29;el('form15').hidden=true;
@@ -4551,7 +4576,7 @@ syncFull()
 for(const type of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,()=>{syncFull();showTools()});
 window.addEventListener('pageshow',syncFull);window.addEventListener('resize',syncFull);syncFull();
 function installExport207(){
-const card=elem('div','','card');card.append(elem('h3','Event report'),elem('small','Export a branded PDF with event honours and the full leaderboard. No admin password required.'));const btn=button('Export event report · PDF',async()=>{if(!ready)return notice('Join an event and wait for scores to load.');if(btn.disabled)return;const ref=eventRef,ev=code;const total=Object.values(players).reduce((s,p)=>s+(p.score||0),0);if(total<goal&&!await ask201('Export interim report?','The marathon target has not been reached. The report will be marked as interim.','Export PDF anyway'))return;if(ref!==eventRef||ev!==code||!ready)return;btn.disabled=true;try{await export207()}catch(e){console.error(e);notice('Could not create report. Please try again.')}finally{btn.disabled=false}});card.append(btn);return card;
+const card=elem('div','','card');card.append(elem('h3','Event report'),elem('small','Export a branded PDF with event honours and the full leaderboard.'));const btn=button('Export event report · PDF',async()=>{if(!ready)return notice('Join an event and wait for scores to load.');if(btn.disabled)return;const ref=eventRef,ev=code;const total=Object.values(players).reduce((s,p)=>s+(p.score||0),0);if(total<goal&&!await ask201('Export interim report?','The marathon target has not been reached. The report will be marked as interim.','Export PDF anyway'))return;if(ref!==eventRef||ev!==code||!ready)return;btn.disabled=true;try{await export207()}catch(e){console.error(e);notice('Could not create report. Please try again.')}finally{btn.disabled=false}});card.append(btn);return card;
 }
 async function export207(){
 const rows=Object.entries(players).map(([id,p])=>({...p,id,score:p.score||0,darts:p.darts||0,tonPlus:p.tonPlus||0,oneEighties:p.oneEighties||0})).sort(dmRanks.compare),sum=k=>rows.reduce((s,p)=>s+p[k],0),score=sum('score'),darts=sum('darts'),target=goal,complete=score>=target,stamp=new Date(),event=code, sponsor=el('sponsor').value.trim(),clock=clockData?{...clockData}:null, observedFinish=finishAt;
@@ -4586,7 +4611,7 @@ cap.querySelector('h3').textContent='Admin controls';
 cap.querySelector('small').textContent='Correct scores, remove players, delete boards or reset the event. Approval required.';
 cap.append(el('manageRoster'));el('adminAccess').textContent='Open administration';
 el('manageRoster').textContent='Profiles & event order';
-const info=elem('small','Version: 2.0.7 · '+(secure18?'Firebase admin sign-in':'Local admin password'));
+const info=elem('small','Version: 2.0.8 · '+(secure18?'Firebase admin sign-in':'Local admin password'));
 cap.append(info);
 const pace=el('paceSetting').closest('label');panels[4].append(pace,pace.nextElementSibling);
 panels[3].querySelector('h3').textContent='Scoring';
