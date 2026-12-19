@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon 2.0.10</title>
+<meta charset="utf-8"><title>Darts Marathon 2.0.11</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2038,11 +2038,18 @@ if(ref===eventRef&&!heartbeat)tell(e.message==='changed'?'Board changed. Check t
 return false
 }finally{busy18=false;stateControls()}
 }
+let picked211=false;
+function prime211(){
+ if(muted210||!voiceOn)return;
+ prepareGameOn();ctx?.resume().catch(()=>{})
+}
 async function select18(next){
 if(busy18)return;
 if(!next){clear18();currentThrowerId='';visit=[];renderVisit();render();return}
+if(!picked211)prime211();
 if(!await turn18(next)){render();return}
-currentThrowerId=next;save29();render()
+currentThrowerId=next;save29();render();
+if(!picked211){picked211=true;callScore('gameon')}
 }
 let beating18=false;
 async function checkIn18(){
@@ -2449,7 +2456,7 @@ if(gameSource){try{gameSource.stop()}catch{}gameSource=null}
 async function announceGameOn(){
 const run=gameRun;
 const fallback=()=>{
-if(muted210||run!==gameRun||!voiceOn||practice)return;
+if(muted210||run!==gameRun||!voiceOn)return;
 const a=audio=new Audio(SOUND_PATH+'gameon.mp3');
 a.play().catch(()=>{})
 };
@@ -2458,7 +2465,7 @@ const clip=prepareGameOn();
 if(!clip)return fallback();
 await ctx.resume();
 const buffer=await clip;
-if(muted210||run!==gameRun||!voiceOn||practice)return;
+if(muted210||run!==gameRun||!voiceOn)return;
 if(!buffer)return fallback();
 const source=ctx.createBufferSource();
 source.buffer=buffer;source.connect(ctx.destination);
@@ -2468,7 +2475,7 @@ source.start(ctx.currentTime+0.45,0)
 }catch{fallback()}
 }
 function callScore(value,test=false){
-if(muted210||(!test&&(!voiceOn||practice)))return;
+if(muted210||(!test&&(!voiceOn||(practice&&value!=='gameon'))))return;
 stopGameOn();audio?.pause();window.speechSynthesis?.cancel();
 if(value==='gameon')return announceGameOn();
 const a=audio=new Audio(SOUND_PATH+value+'.mp3');let spoken=false;
@@ -2879,7 +2886,7 @@ box.scrollTop=scroll;
 if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
 }
 function openBoard29(){
-if(voiceOn&&!practice)prepareGameOn();
+if(voiceOn&&!muted210)prepareGameOn();
 if(!ready)return notice('Wait for the event to connect.');
 draftStamp17=shared17?.rev||'';draftBoard17=stationName;
 draft26=rosterIds();el('boardName').textContent=stationName;el('findBoard').value='';
@@ -2905,9 +2912,9 @@ else b.ids=b.ids.filter(id=>{if(!ids.includes(id))return true;const row=person(p
 }
 if(moving.length&&!await ask201(moving.length===1?'Move player?':'Move players?','Scores and statistics stay with each player.',moving.length===1?'Move player':'Move players',moving))return;
 if(draftStamp17!==(shared17?.rev||'')||draftBoard17!==stationName||!active29||lose29()){el('boardNote').textContent='Boards changed. Reopen Board players.';return}
-if(ids.length&&voiceOn){prepareGameOn();ctx?.resume().catch(()=>{})}
+prime211()
 if(!await commit17(next))return;
-el('board').close();if(ids.length)callScore('gameon');else notice('Board cleared. Event scores kept.');return
+el('board').close();callScore('gameon');if(!ids.length)notice('Board cleared. Event scores kept.');return
 }
 const before=rosterIds(),pos=before.indexOf(currentThrowerId);
 customBoard=true;boardPlayers=ids;
@@ -2915,7 +2922,7 @@ if(!ids.includes(currentThrowerId)){
 currentThrowerId='';
 visit=[];setMult(1);renderVisit()
 }
-el('board').close();persist();render();if(ids.length)callScore('gameon');else notice('Board cleared. Event scores kept.')
+el('board').close();persist();render();callScore('gameon');if(!ids.length)notice('Board cleared. Event scores kept.')
 };
 function cropImage(img){
 return new Promise(resolve=>{
