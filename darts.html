@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon 2.0.8</title>
+<meta charset="utf-8"><title>Darts Marathon 2.0.9</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1821,7 +1821,12 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 #wall15 .name15{overflow:hidden;text-overflow:ellipsis}
 #page15{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-weight:bold;font-size:clamp(14px,1vw,32px)}
 #page15 button{padding:2px 14px;font-size:1.3em}
-</style><style>.visitLabel205{display:block;color:var(--muted);font-size:.72em;font-weight:700;letter-spacing:.06em;margin:8px 0}.visitTiles205{display:flex;gap:7px}.visitTile205{flex:1;min-width:0;background:var(--chip);border-radius:12px;padding:8px 10px;display:grid;gap:3px;color:var(--text)}.visitTile205 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.visitTile205 b{font-size:1.3em}.mint205{color:var(--green)}.gold205{color:#ffce73}</style><style>#join208{width:min(94vw,460px);max-height:90dvh;overflow:auto}#joinList208{display:grid;gap:10px;margin:14px 0}.choice208{display:flex!important;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:14px!important}.choice208>span:first-child{display:grid;gap:4px}.status208{font-size:.78rem;color:var(--green);white-space:nowrap}.status208.occupied208{color:#e9b56c}#watch208{width:100%}</style></head>
+</style><style>.visitLabel205{display:block;color:var(--muted);font-size:.72em;font-weight:700;letter-spacing:.06em;margin:8px 0}.visitTiles205{display:flex;gap:7px}.visitTile205{flex:1;min-width:0;background:var(--chip);border-radius:12px;padding:8px 10px;display:grid;gap:3px;color:var(--text)}.visitTile205 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.visitTile205 b{font-size:1.3em}.mint205{color:var(--green)}.gold205{color:#ffce73}</style><style>#join208{width:min(94vw,460px);max-height:90dvh;overflow:auto}#joinList208{display:grid;gap:10px;margin:14px 0}.choice208{display:flex!important;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:14px!important}.choice208>span:first-child{display:grid;gap:4px}.status208{font-size:.78rem;color:var(--green);white-space:nowrap}.status208.occupied208{color:#e9b56c}#watch208{width:100%}</style><style>
+#scopes209:not([hidden]){position:relative;display:flex;flex:none;gap:.45em;overflow-x:auto;padding:3px;scrollbar-width:thin}
+#scopes209 button{flex:none;min-height:38px;border-radius:99px;padding:.48em 1em;font-size:clamp(14px,1.2vw,36px);background:var(--chip);color:var(--text);border:1px solid #8199b755}
+#scopes209 button[aria-pressed=true]{background:#58edc2;color:#06291f}
+#scopes209 button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+</style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
 <img src="media/images/logo.png" alt="Darts Marathon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><strong hidden><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M32 17a15 15 0 1 1-9-9M25 20a8 8 0 1 1-6-6M17 23L35 5M28 12V7l6-6v5h5l-6 6Z"/></svg><b>Darts<br>Marathon</b></strong>
@@ -1858,7 +1863,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <div class="scroll"><table><thead><tr id="inlineHead"></tr></thead><tbody id="ptable"></tbody></table></div>
 <p class="small empty">Add a player to start scoring.</p></div>
 </dialog>
-<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button class="secondary" id="layoutBtn15">Layout</button><button type="button" id="stats2914" class="secondary" aria-pressed="false">Stats off</button><button type="button" id="clock2914" class="secondary" aria-pressed="false">Clock off</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div>
+<section hidden id="tv" class="card"><div class="tv-title"><div><h2>Leaderboard</h2><small class="badge"></small></div><div class="row"><label><input type="checkbox" id="extra"> Show extra stats</label><button class="secondary" id="cast">Show mode</button><button class="secondary" id="auto">Auto-scroll</button><button class="secondary" id="layoutBtn15">Layout</button><button type="button" id="stats2914" class="secondary" aria-pressed="false">Stats off</button><button type="button" id="clock2914" class="secondary" aria-pressed="false">Clock off</button><button id="paceTV" class="secondary">Pace off</button><button class="secondary" id="full">Full screen</button></div></div><div id="scopes209" role="group" aria-label="Leaderboard view" hidden></div>
 <div class="tvHero"><div><small>Team score</small><div class="tv-score"></div></div><div class="tvDetail"><strong id="percentage"></strong><div id="tvpace"></div><small id="screenMeta"></small></div><div class="tvTime"><small id="screenCaption"></small><strong id="screenTime"></strong></div></div><div id="ticker"></div><div id="tv204"></div><div class="progress"><div></div></div><div class="small summary"></div>
 <div id="broadcast" hidden></div><div id="page15" hidden><button id="prev15" class="secondary" aria-label="Previous page">‹</button><span id="range15"></span><button id="next15" class="secondary" aria-label="Next page">›</button></div><div class="tv-grid-wrap"><div id="wall15"></div><table class="tv-grid"><thead><tr id="tvHeadRow"></tr></thead><tbody id="tvBody"></tbody></table></div><p class="small empty">Waiting for players…</p></section>
 <section hidden id="preferences">
@@ -2219,6 +2224,7 @@ notice('Shared clock unchanged. Check your connection or permissions.')
 }
 let clockData=null,recent=[],scrollOn=false;
 function enter(id,offline=false){
+liveBoards209=null;signature209='';scope209='';maxEvent206=null;clear209();
 id=id.trim().toLowerCase();
 if(!offline&&(!id||id.includes('/')||!window.firebase?.firestore)){
 const msg=!window.firebase?.firestore?'Firebase unavailable. Check your connection.':'Enter an event code without slashes.';
@@ -2275,6 +2281,7 @@ ready=true;boot29();if(!snap.metadata.hasPendingWrites){apply17(data.boards17);s
 if(currentThrowerId&&!rosterIds().includes(currentThrowerId)){currentThrowerId='';visit=[];renderVisit()}
 const pending=snap.metadata.hasPendingWrites||snap.metadata.fromCache;
 badge('Cloud: '+id+' · '+(snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Cached · waiting for server':'Synced'),pending?'#eab308':'var(--green)');
+if(!pending){liveBoards209=data.boards17?.list||[];scopes209()}
 persist();render();if(!pending){syncMax206(data,ref);checkJoin208()}
 },e=>{if(eventRef===ref){ready=false;fail(e);render()}});
 }catch(e){fail(e)}
@@ -2553,8 +2560,34 @@ let flash, submitting204=false;
 function buzz204(ms=12){if(get("dm_v2_buzz",true))try{navigator.vibrate?.(ms)}catch{}}
 function pulse204(node){if(node?.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)node.animate([{opacity:.65,transform:"scale(.98)"},{opacity:1,transform:"scale(1)"}],{duration:220,easing:"ease-out"})}
 function celebration204(id,board){const p=players[id],b=(shared17?.list||boards15()).find(x=>x.ids?.includes(id)),root=el('big180');const content=elem('div','','max206');content.append(elem('small','MAXIMUM'),elem('strong','180'));if(p)content.append(avatar(p));content.append(elem('span',p?.name||''),elem('small',board||b?.name||(!watchOnly?stationName:'')));const fx=elem('div','','fx206');for(let i=0;i<28;i++){const dot=elem('i');dot.style.setProperty('--angle',i*360/28+'deg');dot.style.setProperty('--distance',(95+i%5*22)+'px');dot.style.setProperty('--delay',i%4*45+'ms');fx.append(dot)}root.replaceChildren(fx,content);root.hidden=false;clearTimeout(flash);flash=setTimeout(()=>root.hidden=true,4500)}
+let liveBoards209=null,scope209='',signature209='';
+function scopeKey209(){return 'dm_tv209_'+(practice?'practice':code)}
+function list209(){return liveBoards209??(practice?boards15():shared17?.list||[])}
+function selected209(){return showing&&scope209?list209().find(b=>(b.id||b.name)===scope209):null}
+function matches209(v){const b=selected209();return !b||v.board===b.name}
+function clear209(){clearTimeout(flash);el('big180').hidden=true}
+function scopes209(){
+ const bar=el('scopes209');bar.hidden=!showing;
+ if(!showing)return;
+ const list=list209();
+ if(scope209&&!selected209()&&liveBoards209!==null){scope209='';save(scopeKey209(),'');clear209()}
+ const items=[['','Overall'],...list.map(b=>[b.id||b.name,b.name])];
+ const sig=JSON.stringify([scope209,items]);
+ if(sig===signature209)return;
+ signature209=sig;bar.replaceChildren();
+ for(const [id,label] of items){
+  const btn=elem('button',label);btn.setAttribute('aria-pressed',String(id===scope209));
+  btn.onclick=()=>{
+   if(id===scope209)return;
+   clear209();scope209=id;save(scopeKey209(),id);
+   page15=0;wrap.scrollTop=0;lastStep15=Date.now();scopes209();dashboard();redraw15();
+   bar.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  };bar.append(btn)
+ }
+ requestAnimationFrame(()=>{const active=bar.querySelector('[aria-pressed=true]');if(active)bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.offsetWidth)/2})
+}
 let seenMax206=new Set(),maxEvent206=null;
-function syncMax206(data,ref){const rows=Object.values(data.visits205||{}).flat().filter(v=>v.total===180&&v.key);if(maxEvent206!==ref){maxEvent206=ref;seenMax206=new Set(rows.map(v=>v.key));return}const fresh=rows.filter(v=>!seenMax206.has(v.key));rows.forEach(v=>seenMax206.add(v.key));if(fresh.length){const v=fresh.sort((a,b)=>b.at-a.at)[0];celebration204(v.id,v.board)}}
+function syncMax206(data,ref){const rows=Object.values(data.visits205||{}).flat().filter(v=>v.total===180&&v.key);if(maxEvent206!==ref){maxEvent206=ref;seenMax206=new Set(rows.map(v=>v.key));return}const fresh=rows.filter(v=>showing&&matches209(v)&&!seenMax206.has(v.key));rows.forEach(v=>seenMax206.add(v.key));if(fresh.length){const v=fresh.sort((a,b)=>b.at-a.at)[0];celebration204(v.id,v.board);callScore(180)}}
 el('submit').onclick=async()=>{if(busy18||submitting204)return;
 if(!practice&&(!navigator.onLine||offline18||el('live').textContent!=='Live'))return notice('Waiting for live sync. Your darts are retained.');
 if(!ready||!rosterIds().includes(currentThrowerId))return el('choose28').click();
@@ -2562,13 +2595,14 @@ if(visit.length!==3||replaceDart>=0)return notice('Enter all three darts, includ
 submitting204=true;try{
 const total=visit.reduce((s,d)=>s+d.score,0);
 const a={key205:fresh17(),at205:Date.now(),board205:stationName,playerId:currentThrowerId,darts:visit.slice(),total,dartsUsed:3,plus100:total>=100,max180:total===180&&visit.every(d=>d.base===20&&d.mult===3)};
+if(a.max180)seenMax206.add(a.key205);
 if(current18()){
 const pool=rosterIds(),next=pool[(pool.indexOf(a.playerId)+1)%pool.length];
 if(!await turn18(next,{visitData:a}))return;
 }else if(secure18&&!practice){tell('Share your boards before scoring.');return}
 else if(!await applyVisit(a,1))return;
 recordSeen(a.playerId,total,true);if(a.plus100)highlight(a.playerId,total);actionStack.push(a);advance();persist();render();showReceipt(a);callScore(total);
-buzz204(30);pulse204(el('personal'));if(a.max180&&!seenMax206.has(a.key205)){seenMax206.add(a.key205);celebration204(a.playerId,a.board205)}
+buzz204(30);pulse204(el('personal'));if(a.max180){celebration204(a.playerId,a.board205)}
 }finally{submitting204=false;stateControls()}
 };
 el('undo').onclick=()=>{if(busy18)return;
@@ -3127,9 +3161,9 @@ el('deskTotal').textContent=fmt(score);
 el('deskGoal').textContent='of '+fmt(goal)+' pts';
 el('deskProgress').style.width=Math.min(100,pct)+'%';
 el('deskRemaining').textContent=left?pct.toFixed(1)+'% · '+fmt(left)+' left':'Target reached';el('history27').hidden=!el('boardHistory').children.length;
-const latest205=history205(visits205),top=latest205.filter(v=>v.total>=100).slice(0,3);
+const latest205=history205(visits205).filter(matches209),top=latest205.filter(v=>v.total>=100).slice(0,3);
 const ticker=el('ticker');ticker.replaceChildren(elem('small','LAST 3 VISITS','visitLabel205'));const tiles=elem('div','','visitTiles205');for(const v of latest205.slice(0,3)){const tile=elem('div','','visitTile205');tile.append(elem('small',players[v.id].name),elem('b',v.total,v.total===180?'gold205':v.total>=100?'mint205':''),elem('small',v.board));tiles.append(tile)}if(!tiles.children.length)tiles.append(elem('small','Waiting for visits…'));ticker.append(tiles);
-const max204=latest205.find(r=>r.total===180);const board204=max204&&(shared17?.list||boards15()).find(b=>b.ids?.includes(max204.id));el('tv204').textContent=[eta&&left?'Estimated finish '+values[4][1]:'',max204?'Latest 180 · '+players[max204.id].name+(board204?' · '+board204.name:''):''].filter(Boolean).join('  |  ');
+const max204=latest205.find(r=>r.total===180);const board204=max204&&{name:max204.board};el('tv204').textContent=[eta&&left?'Estimated finish '+values[4][1]:'',max204?'Latest 180 · '+players[max204.id].name+(board204?' · '+board204.name:''):''].filter(Boolean).join('  |  ');
 el('highs').replaceChildren(...top.map(r=>{const row=elem('div','','athlete');row.append(person(players[r.id]),elem('small',new Date(r.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})),elem('b',r.total));return row}));
 if(!top.length)el('highs').append(elem('p','Waiting for the first ton…','small'))
 }
@@ -4365,7 +4399,9 @@ frame15=requestAnimationFrame(paint15)
 }
 function paint15(){
 if(!showing||slide||!wrap.clientWidth||!wrap.clientHeight)return;
-const rows=Array.from(tvBody.rows),n=rows.length,w=wrap.clientWidth,h=wrap.clientHeight;
+scopes209();
+const board=selected209(),ids=new Set(board?.all?throwOrder:board?.ids||[]);
+const rows=Array.from(tvBody.rows).filter(r=>!board||ids.has(r.dataset.id)),n=rows.length,w=wrap.clientWidth,h=wrap.clientHeight;
 const mode=layout15.value,count=tvHeadRow.cells.length;
 const wide=w>=(count>7?1560:count>=7?1190:920);
 const split=n>1&&wide&&(mode==='split'||mode==='auto'&&n>14);
@@ -4382,7 +4418,11 @@ const font=Math.max(15,Math.floor(Math.min(span/(count>7?39:count>=7?31:22),heig
 wall.style.setProperty('--sz',font+'px');
 wall.style.setProperty('--rh',Math.max(32,Math.min(height,Math.floor(font*2.4)))+'px');
 wall.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
-const parts=[];
+const parts=[],ranks=new Map();
+if(board){
+ if(!n)parts.push(elem('p','No players on this board yet.'));
+ rows.forEach((row,i)=>{const rank=row.cells[0].textContent;if(rank!=='–'&&!ranks.has(rank))ranks.set(rank,String(i+1))})
+}
 for(let col=0;col<cols&&size;col++){
 const table=elem('table'),head=table.createTHead(),body=table.createTBody();
 const tr=tvHeadRow.cloneNode(true);tr.removeAttribute('id');head.append(tr);
@@ -4392,6 +4432,7 @@ if(b)b.onclick=()=>{page15=0;wrap.scrollTop=0;tvHeadRow.cells[i].querySelector('
 });
 for(const source of rows.slice(start+col*size,Math.min(end,start+(col+1)*size))){
 const r=source.cloneNode(true),who=r.cells[1].firstChild;
+if(board){const rank=ranks.get(r.cells[0].textContent);if(rank){r.cells[0].textContent=rank;if(r.dataset.medal)r.dataset.medal=rank}}
 const name=who.lastChild.textContent;who.lastChild.replaceWith(elem('span',name,'name15'));who.title=name;
 who.onclick=()=>profile(source.dataset.id);
 who.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();who.click()}};
@@ -4430,7 +4471,7 @@ el(id).onchange=()=>{save(pref23(id),el(id).value);displayLabels();if(id==='inte
 displayLabels();}
 displayPrefs();
 function showMode(on){
-page15=0;lastStep15=Date.now();wrap.scrollTop=0;wall.replaceChildren();showing=on;syncStats2914();showTools();
+page15=0;lastStep15=Date.now();wrap.scrollTop=0;wall.replaceChildren();showing=on;clear209();if(on)scope209=get(scopeKey209(),'');scopes209();dashboard();syncStats2914();showTools();
 const sec=+el('interval').value;
 el('paceTV').textContent=sec?'Pace · '+sec+'s':'Pace off';
 el('paceTV').setAttribute('aria-pressed',String(!!sec));
@@ -4611,7 +4652,7 @@ cap.querySelector('h3').textContent='Admin controls';
 cap.querySelector('small').textContent='Correct scores, remove players, delete boards or reset the event. Approval required.';
 cap.append(el('manageRoster'));el('adminAccess').textContent='Open administration';
 el('manageRoster').textContent='Profiles & event order';
-const info=elem('small','Version: 2.0.8 · '+(secure18?'Firebase admin sign-in':'Local admin password'));
+const info=elem('small','Version: 2.0.9 · '+(secure18?'Firebase admin sign-in':'Local admin password'));
 cap.append(info);
 const pace=el('paceSetting').closest('label');panels[4].append(pace,pace.nextElementSibling);
 panels[3].querySelector('h3').textContent='Scoring';
