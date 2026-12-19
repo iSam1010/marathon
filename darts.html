@@ -1,7 +1,7 @@
 <!-- Copyright © [18/12/2026]. [Sam Harper]. All rights reserved. -->
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="utf-8"><title>Darts Marathon 2.0.9</title>
+<meta charset="utf-8"><title>Darts Marathon 2.0.10</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1826,6 +1826,19 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 #scopes209 button{flex:none;min-height:38px;border-radius:99px;padding:.48em 1em;font-size:clamp(14px,1.2vw,36px);background:var(--chip);color:var(--text);border:1px solid #8199b755}
 #scopes209 button[aria-pressed=true]{background:#58edc2;color:#06291f}
 #scopes209 button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+</style><style>
+#preferences .credit210{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;padding:20px 4px 14px;letter-spacing:.015em}
+@media(min-width:701px){
+#preferences .scoring210{grid-column:1;grid-row:1/span 2}
+#preferences .display210{grid-column:1/-1}
+}
+#preferences #mute210{display:flex;align-items:center;gap:10px;min-height:48px}
+#mute210 span{margin-left:auto;width:42px;height:24px;border-radius:20px;background:#65788c;padding:3px;box-sizing:border-box}
+#mute210 span:before{display:block;content:"";width:18px;height:18px;border-radius:50%;background:white}
+#mute210[aria-checked=true] span{background:var(--green)}
+#mute210[aria-checked=true] span:before{transform:translateX(18px);background:#06291f}
+#mute210[aria-checked=true] .sound210,#mute210[aria-checked=false] .silent210{display:none}
+#preferences #audioHint:empty{display:none}
 </style></head>
 <body>
 <header><div id="live299"><button class="secondary" id="appFull" hidden></button><small id="live">Connecting</small></div><button id="menu" class="secondary" aria-label="Menu">☰</button>
@@ -1878,7 +1891,7 @@ html.ipad2912 #tv.casting.quiet .tv-title>.row{opacity:1}
 <label id="buzzLabel296"><input type="checkbox" id="buzz296"> Vibrate on segment changes</label>
 <small>Tap to score or hold and drag to aim. Slide past the numbers to cancel.</small></fieldset><div id="vibrateSlot"></div><button class="secondary" id="awake">Keep screen awake</button><small id="wakeState"></small><div id="reloadSlot"></div></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M12 3v18M15 7v10m3-7v4"/></svg>Appearance</h3><label><input type="checkbox" id="splitStats"> Show visits and team share in detailed tables</label><div id="themeSlot"></div><button class="secondary" id="large">Large leaderboard text</button><button class="secondary" data-view="tv">Open leaderboard</button></div>
-<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Audio</h3><div id="voiceSlot"></div><button class="secondary" id="taps"></button><button class="secondary" id="testAudio">Test score call · 180</button><small id="audioHint"></small></div>
+<div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Audio</h3><button type="button" id="mute210" class="secondary" role="switch" aria-checked="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent210" d="m16 9 6 6m0-6-6 6"/><path class="sound210" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Mute all<span aria-hidden="true"></span></button><div id="voiceSlot"></div><button class="secondary" id="taps"></button><button class="secondary" id="testAudio">Test score call · 180</button><small id="audioHint"></small></div>
 <div class="card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2zM12 17v3m-5 0h10"/></svg>Spectator display</h3><label>Pace rotation on this display<select id="interval"><option value="0">Off · Standings only</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label><label>Event or sponsor name<input type="text" id="sponsor" maxlength="56" placeholder="Optional"></label><label>Amount raised (£)<input id="raised" type="number" min="0" step="0.01" placeholder="Optional"></label><small>For this display only. Updated manually.</small><button id="showNow">Launch show mode</button></div><div class="card sensitive"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Administration</h3><small>Score corrections, player removal and score resets. Admins only. Score changes, submitted visit undos, shared settings and permanent removal need the password.</small><button id="adminAccess" class="secondary">Admin controls</button></div>
 </div></section>
 <dialog id="undoCheck"><h2>Undo visit?</h2><p id="undoWho"></p><div id="undoThrows"></div><p class="small">An admin must approve changes to a submitted visit in a live event.</p><div class="row"><button class="secondary" data-close autofocus>Keep score</button><button class="warn" id="confirmUndo">Undo visit</button></div></dialog>
@@ -2089,7 +2102,7 @@ const ref=eventRef;
 const dest=fields.register18?ref:adminRef18(ref);
 dest.update({...fields,updated:Date.now()}).catch(e=>{if(ref===eventRef)fail(e)});
 }
-function swapView(view){if(view==='preferences'&&el('activity18'))paint18();if(view==='setup')list15();
+function swapView(view){if(view==='preferences')document.querySelector('.tabs18 button:nth-child(2)')?.click();if(view==='setup')list15();
 for(const id of['setup','tv','scoring','players','marathon','preferences'])el(id).hidden=id!==view;
 all('footer button').forEach(b=>b.classList.toggle('selected',b.dataset.page===(view==='setup'?'preferences':view)));
 if(view!=='tv'&&showing)showMode(false);document.body.dataset.view=view;
@@ -2396,12 +2409,24 @@ el('password').close();el('pw').value='';el('unlock').onsubmit=null;fn()}
 }
 el('password').addEventListener('close',()=>{el('pw').value='';el('unlock').onsubmit=null});
 el('settings').onclick=()=>protect(()=>swapView('setup'));
+let muted210=get('dm_mute_all',false);
+function paintMute210(){
+ el('mute210').setAttribute('aria-checked',String(muted210));
+ for(const id of ['voice','taps','testAudio'])el(id).disabled=muted210;
+ el('audioHint').textContent=muted210?'All sounds muted on this device.':''
+}
+el('mute210').onclick=()=>{
+ muted210=!muted210;save('dm_mute_all',muted210);
+ if(muted210){stopGameOn();audio?.pause();audio=null;window.speechSynthesis?.cancel()}
+ paintMute210()
+};
+paintMute210();
 let voiceOn=get('dm_voice_on',true),audio=null,ctx=null;
 function voiceLabel(){el('voice').textContent='Score announcements · '+(voiceOn?'On':'Off')}
 voiceLabel();
 el('voice').onclick=()=>{voiceOn=!voiceOn;save('dm_voice_on',voiceOn);voiceLabel();if(!voiceOn){stopGameOn();audio?.pause();window.speechSynthesis?.cancel()}};
 function playTap(){
-if(!get('dm_tap_v2',true))return;
+if(muted210||!get('dm_tap_v2',true))return;
 try{ctx||=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=550;g.gain.setValueAtTime(.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.035);osc.connect(g);g.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.04)}catch{}
 }
 const SOUND_PATH='media/sounds/';
@@ -2424,7 +2449,7 @@ if(gameSource){try{gameSource.stop()}catch{}gameSource=null}
 async function announceGameOn(){
 const run=gameRun;
 const fallback=()=>{
-if(run!==gameRun||!voiceOn||practice)return;
+if(muted210||run!==gameRun||!voiceOn||practice)return;
 const a=audio=new Audio(SOUND_PATH+'gameon.mp3');
 a.play().catch(()=>{})
 };
@@ -2433,7 +2458,7 @@ const clip=prepareGameOn();
 if(!clip)return fallback();
 await ctx.resume();
 const buffer=await clip;
-if(run!==gameRun||!voiceOn||practice)return;
+if(muted210||run!==gameRun||!voiceOn||practice)return;
 if(!buffer)return fallback();
 const source=ctx.createBufferSource();
 source.buffer=buffer;source.connect(ctx.destination);
@@ -2443,11 +2468,11 @@ source.start(ctx.currentTime+0.45,0)
 }catch{fallback()}
 }
 function callScore(value,test=false){
-if(!test&&(!voiceOn||practice))return;
+if(muted210||(!test&&(!voiceOn||practice)))return;
 stopGameOn();audio?.pause();window.speechSynthesis?.cancel();
 if(value==='gameon')return announceGameOn();
 const a=audio=new Audio(SOUND_PATH+value+'.mp3');let spoken=false;
-const fallback=()=>{if(spoken||(!voiceOn&&!test)||a!==audio||typeof value!=='number'||!window.speechSynthesis)return;spoken=true;
+const fallback=()=>{if(muted210||spoken||(!voiceOn&&!test)||a!==audio||typeof value!=='number'||!window.speechSynthesis)return;spoken=true;
 const msg=new SpeechSynthesisUtterance(String(value));msg.lang='en-GB';speechSynthesis.speak(msg)};
 a.onerror=fallback;a.play()?.catch(fallback)
 }
@@ -4652,7 +4677,7 @@ cap.querySelector('h3').textContent='Admin controls';
 cap.querySelector('small').textContent='Correct scores, remove players, delete boards or reset the event. Approval required.';
 cap.append(el('manageRoster'));el('adminAccess').textContent='Open administration';
 el('manageRoster').textContent='Profiles & event order';
-const info=elem('small','Version: 2.0.9 · '+(secure18?'Firebase admin sign-in':'Local admin password'));
+const info=elem('small',(secure18?'Firebase admin sign-in':'Local admin password'));
 cap.append(info);
 const pace=el('paceSetting').closest('label');panels[4].append(pace,pace.nextElementSibling);
 panels[3].querySelector('h3').textContent='Scoring';
@@ -4666,7 +4691,11 @@ paint18()
 });
 tabs.append(tab);for(const card of cards)if(card)root.append(card)
 }
-tabs.firstChild.click();
+panels[3].classList.add('scoring210');
+ display?.classList.add('display210');
+ const version=document.title.split(' ').pop();
+ root.after(elem('div','Version '+version+'  ·  © '+new Date().getFullYear()+' Sam Harper','credit210'));
+ tabs.children[1].click();
 const style=elem('style',`
  .tabs18{display:flex;gap:4px;padding:4px;background:var(--row);border:1px solid var(--border);border-radius:14px;margin:12px 0}
  .tabs18 button{flex:1;padding:12px 3px;background:transparent;color:var(--muted);box-shadow:none;font-size:14px}
@@ -4679,6 +4708,26 @@ const style=elem('style',`
  `);document.head.append(style)
 }
 layout18();
+// Only a complete backdrop tap counts. Keep mandatory entry and join gates intact.
+let outside210=null;
+function backdrop210(e){
+ const d=e.target;
+ if(!(d instanceof HTMLDialogElement)||!d.open||d.id==='start'||d.id==='join208')return null;
+ const r=d.getBoundingClientRect();
+ return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom?d:null
+}
+document.addEventListener('pointerdown',e=>{
+ outside210=e.isPrimary&&e.button===0&&backdrop210(e)?{d:e.target,x:e.clientX,y:e.clientY}:null
+},true);
+document.addEventListener('pointercancel',()=>outside210=null,true);
+document.addEventListener('click',e=>{
+ const tap=outside210;outside210=null;
+ if(!tap||backdrop210(e)!==tap.d||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const d=tap.d;
+ if(d.requestClose)d.requestClose('cancel');
+ else if(d.dispatchEvent(new Event('cancel',{cancelable:true}))&&d.open)d.close('cancel')
+},true);
 window.addEventListener('offline',()=>{badge('Offline · waiting for connection','#fbbf24');stateControls()});window.addEventListener('online',()=>{if(!practice){badge('Reconnecting · '+code,'#fbbf24');stateControls()}});
 swapView('scoring');eventMode(false);el('start').showModal();watchStart();</script><style>html:root{
  --bg:#080f1b;--card:#101d30;--row:#142337;--panel:#1c314b;--chip:#0b1626;--border:#94bde52b;--text:#f5f8ff;--muted:#a7bad1;--green:#58edbd;--blue:#a7d2ff;--active:#123b39;--ink:#052721;--start:#5aefbe;--mint:#4cdcb21f;--gold:#ffcf67
